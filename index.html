@@ -1,1 +1,252 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>The Wall of Stars</title> </head> <body> <h1>The Wall of Stars</h1> <p>Coming soon.</p> </body> </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wall of Stars</title>
+<meta name="description" content="An archive of spy stories, read through the lens of international relations.">
+<style>
+  :root{
+    --bg:#0f1117;
+    --panel:#161925;
+    --ink:#e8e9ee;
+    --muted:#9aa0b0;
+    --line:#262a38;
+    --gold:#d9b35a;
+    --link:#9ec1ff;
+    --maxw:960px;
+    --stars:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='78'%3E%3Ctext%20x='48'%20y='54'%20font-family='serif'%20font-size='34'%20text-anchor='middle'%20fill='%23d9b35a'%20fill-opacity='0.17'%3E%E2%98%85%3C/text%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    background:var(--stars),var(--bg);
+    font:17px/1.6 Georgia,"Times New Roman",serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  h1,h2,h3,nav,.meta,.tag,.btn{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+
+  /* Header */
+  header{
+    border-bottom:1px solid var(--line);
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(180deg, rgba(15,17,23,.72), rgba(15,17,23,.90)),
+      url('assets/memorial-wall.jpg'),
+      var(--stars),
+      radial-gradient(130% 150% at 50% 0%,#1b1e2b 0%,#141722 55%,#0f1117 100%);
+    background-size:cover,cover,auto,auto;
+    background-position:center,center,top left,top;
+    background-repeat:no-repeat,no-repeat,repeat,no-repeat;
+  }
+  .brand{display:flex;align-items:center;gap:12px;padding:56px 0 8px}
+  .star{color:var(--gold);font-size:30px;line-height:1}
+  h1{margin:0;font-size:30px;letter-spacing:.5px}
+  .tagline{color:var(--muted);margin:2px 0 26px;font-style:italic}
+  nav{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:18px;font-size:15px}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--ink);text-decoration:none}
+
+  /* Sections */
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:22px;margin:0 0 4px;color:var(--gold)}
+  .section-note{color:var(--muted);font-size:14px;margin:0 0 22px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .lead{font-size:18px;color:var(--ink)}
+  .lead .muted{color:var(--muted)}
+
+  /* Story cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:flex;flex-direction:column}
+  .card h3{margin:0 0 6px;font-size:18px;font-family:Georgia,serif}
+  .card h3 a{color:var(--ink)}
+  .meta{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+  .card p{margin:0 0 14px;font-size:15px;color:#cfd3df}
+  .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;color:var(--gold);border:1px solid #3a3522;background:#1c1b12;border-radius:999px;padding:2px 9px;letter-spacing:.4px}
+  .btn{margin-top:12px;align-self:flex-start;font-size:13px;color:var(--link)}
+
+  /* Simple index lists */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .cols h3{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;color:var(--ink);margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .cols ul{list-style:none;margin:0;padding:0;font-size:15px}
+  .cols li{padding:3px 0;color:var(--muted)}
+
+  footer{padding:34px 0 60px;color:var(--muted);font-size:13px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="star">★</span>
+      <h1>The Wall of Stars</h1>
+    </div>
+    <p class="tagline">Spy stories, read through the lens of international relations.</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#latest">Latest</a>
+      <a href="#themes">Collections</a>
+      <a href="#regions">By region</a>
+      <a href="#sources">How this archive works</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ABOUT (edit this blurb freely) ============ -->
+<section id="about">
+  <div class="wrap">
+    <p class="lead">
+      Espionage is where history, diplomacy, and human nature meet. This archive collects
+      true stories of spies and the operations around them, and asks what each one reveals
+      about the way states compete, cooperate, and keep secrets.
+      <span class="muted">Written and maintained by Kate Choi.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ LATEST WRITING ============ -->
+<section id="latest">
+  <div class="wrap">
+    <h2>Latest writing</h2>
+    <p class="section-note">New pieces appear here first, then move into the collections below.</p>
+    <div class="cards">
+
+      <!-- REAL ENTRY: Kate's Echo article -->
+      <article class="card">
+        <h3><a href="https://thetenaflyecho.com/33262/opinion/international-affairs/love-lies-and-the-global-chip-war/" target="_blank" rel="noopener">Love, Lies, and the Global Chip War</a></h3>
+        <div class="meta">The Echo · 2026</div>
+        <p>How an alleged honey-trap operation around Nvidia's CEO revived one of the oldest tactics in espionage, aimed at the newest strategic resource: AI chips.</p>
+        <div class="tags">
+          <span class="tag">Honey traps</span>
+          <span class="tag">China</span>
+        </div>
+        <a class="btn" href="https://thetenaflyecho.com/33262/opinion/international-affairs/love-lies-and-the-global-chip-war/" target="_blank" rel="noopener">Read on The Echo →</a>
+      </article>
+
+      <!-- TEMPLATE ENTRY: copy this whole <article> block to add a new story.
+           - Change the title and the link (href). For a story hosted on this site,
+             make a page like stories/mata-hari.html and use href="stories/mata-hari.html".
+           - Update the meta line (source or era) and the one-line summary.
+           - Keep one theme tag and one region tag so it shows up in both indexes below. -->
+      <article class="card">
+        <h3><a href="#">Story title goes here</a></h3>
+        <div class="meta">Era or source · year</div>
+        <p>One or two sentences on who this was, what happened, and why it matters.</p>
+        <div class="tags">
+          <span class="tag">Theme</span>
+          <span class="tag">Region</span>
+        </div>
+        <a class="btn" href="#">Read →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS BY THEME ============ -->
+<section id="themes">
+  <div class="wrap">
+    <h2>Collections</h2>
+    <p class="section-note">Stories grouped by the kind of operation. This is the archive's main spine.</p>
+    <div class="cards">
+
+      <article class="card">
+        <h3>Honey traps</h3>
+        <p>Romance and seduction used to reach secrets, from Mata Hari to the present.</p>
+        <div class="tags"><span class="tag">1 story</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Moles &amp; defectors</h3>
+        <p>Agents who betrayed from within, and the ones who crossed over.</p>
+        <div class="tags"><span class="tag">0 stories</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Technology &amp; industrial espionage</h3>
+        <p>Stealing or diverting the tools of economic and military power.</p>
+        <div class="tags"><span class="tag">0 stories</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Codebreaking</h3>
+        <p>Winning wars by reading the other side's mail.</p>
+        <div class="tags"><span class="tag">0 stories</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Memorials &amp; ethics</h3>
+        <p>What a country owes the people who serve, and sometimes die, in secret.</p>
+        <div class="tags"><span class="tag">0 stories</span></div>
+      </article>
+
+      <!-- Add a new collection by copying one <article class="card"> block above. -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BROWSE BY REGION ============ -->
+<section id="regions">
+  <div class="wrap">
+    <h2>By region</h2>
+    <p class="section-note">The same stories, sorted by where they happened. Add each title under its region as you publish it.</p>
+    <div class="cols">
+      <div>
+        <h3>United States</h3>
+        <ul><li>(add stories)</li></ul>
+      </div>
+      <div>
+        <h3>China</h3>
+        <ul><li>Love, Lies, and the Global Chip War</li></ul>
+      </div>
+      <div>
+        <h3>Russia / USSR</h3>
+        <ul><li>(add stories)</li></ul>
+      </div>
+      <div>
+        <h3>Europe</h3>
+        <ul><li>(add stories)</li></ul>
+      </div>
+      <div>
+        <h3>Middle East</h3>
+        <ul><li>(add stories)</li></ul>
+      </div>
+      <div>
+        <h3>Rest of the world</h3>
+        <ul><li>(add stories)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOURCING NOTE ============ -->
+<section id="sources">
+  <div class="wrap">
+    <h2>How this archive works</h2>
+    <p class="section-note">A short statement of method, which is what separates an archive from a fan page.</p>
+    <p class="lead" style="font-size:16px">
+      Every entry is built from the most reliable sources available: declassified documents,
+      court records, memoirs, and reporting from established outlets. Where an account is
+      disputed or unproven, the entry says so. The aim is not to glamorize spycraft but to
+      understand it as an instrument of statecraft.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    The Wall of Stars · an independent student project, not affiliated with the CIA · <span id="year"></span><br>
+    Memorial Wall photograph: Central Intelligence Agency (public domain).
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
