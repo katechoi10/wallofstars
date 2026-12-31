@@ -15,6 +15,15 @@ layout: default
       {% for t in page.tags %}{% unless t == page.region %}<span class="tag">{{ t }}</span>{% endunless %}{% endfor %}
     </div>
 
+    <div class="rec-head">Record &amp; Context</div>
+    <dl class="record">
+      <div class="rec-row"><dt>Years</dt><dd>{{ page.years | replace: "-", "–" }}</dd></div>
+      {% if page.region %}<div class="rec-row"><dt>Theater</dt><dd>{{ page.region }}</dd></div>{% endif %}
+      {% if page.service %}<div class="rec-row"><dt>Service</dt><dd>{{ page.service }}</dd></div>{% endif %}
+      <div class="rec-row"><dt>Status</dt><dd>{% if page.memorial %}&#9733; Memorial Wall officer{% else %}&#9679; Beyond the Wall{% endif %}</dd></div>
+      {% if page.sources %}<div class="rec-row"><dt>Sources</dt><dd>{{ page.sources | size }} linked</dd></div>{% endif %}
+    </dl>
+
     <div class="profilebody">
       {{ content }}
     </div>

@@ -235,6 +235,8 @@
       '<div class="drawer-meta" id="dmeta"></div>' +
       '<h2 class="drawer-name" id="dname"></h2>' +
       '<div class="drawer-role" id="drole"></div>' +
+      '<div class="rec-head">Record &amp; Context</div>' +
+      '<dl class="drawer-record" id="drecord"></dl>' +
       '<div class="drawer-tabs" id="dtabs"></div>' +
       '<div class="drawer-body" id="dbody"></div>' +
       '<a class="drawer-full" id="dfull" href="#">Open full dossier page &rarr;</a>';
@@ -257,11 +259,13 @@
   function openDrawer(slug) {
     var f = BY[slug]; if (!f) return;
     current = slug;
-    var cls = f.memorial ? '\u2605 Memorial Wall' : '\u2022 Wider archive';
-    qs('#dmeta').textContent = [f.region, endash(f.years), f.service, cls].filter(Boolean).join('   \u00b7   ');
+    var cls = f.memorial ? '\u2605 Memorial Wall officer' : '\u2022 Beyond the Wall';
+    qs('#dmeta').textContent = cls;
     qs('#dname').textContent = f.name;
     qs('#drole').textContent = f.role || '';
     qs('#dfull').setAttribute('href', f.url);
+    var recRows = [['Years', endash(f.years)], ['Theater', f.region], f.service ? ['Service', f.service] : null, ['Sources', (f.sources || []).length ? (f.sources.length + ' linked') : 'On page']].filter(Boolean);
+    qs('#drecord').innerHTML = recRows.map(function (r) { return '<div class="rec-row"><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
     var dp = qs('#dportrait');
     var pimg = (window.PORTRAITS || {})[slug];
     dp.innerHTML = pimg ? '<img class="drawer-portrait" src="' + esc(pimg) + '" alt="' + esc(f.name) + '" loading="lazy">' : '';
