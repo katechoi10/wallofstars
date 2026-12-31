@@ -5,7 +5,7 @@ role: "MI6 / Soviet mole · United Kingdom"
 region: "Europe"
 service: "NKVD / KGB"
 memorial: false
-date: 1963
+tyear: 1963
 tags: ["Soviet Union", "Cambridge Five", "Double agent", "Defector"]
 events: ["cambridge-five-flight", "cold-war"]
 sources:

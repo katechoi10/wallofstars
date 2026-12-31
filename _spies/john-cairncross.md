@@ -5,7 +5,7 @@ role: "Bletchley Park / Soviet mole · United Kingdom"
 region: "Europe"
 service: "NKVD / KGB"
 memorial: false
-date: 1943
+tyear: 1943
 tags: ["Soviet Union", "Cambridge Five", "Codebreaking"]
 events: ["world-war-ii", "bletchley-ultra", "battle-of-kursk", "german-soviet-war"]
 sources:

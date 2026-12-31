@@ -5,7 +5,7 @@ role: "Near East chief · Beirut"
 region: "Middle East"
 service: "CIA"
 memorial: true
-date: 1983
+tyear: 1983
 tags: ["Lebanon"]
 events: ["lebanon-beirut", "cold-war"]
 lat: 33.95

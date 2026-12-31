@@ -5,7 +5,7 @@ role: "Station chief · Athens"
 region: "Europe"
 service: "CIA"
 memorial: true
-date: 1975
+tyear: 1975
 tags: ["Greece", "Assassinated"]
 events: ["cold-war"]
 lat: 37.98

@@ -5,7 +5,7 @@ role: "SOE / OSS / CIA · France"
 region: "Europe"
 service: "SOE / OSS"
 memorial: false
-date: 1944
+tyear: 1944
 tags: ["United States", "Resistance", "Survived"]
 events: ["world-war-ii", "soe-france"]
 sources:

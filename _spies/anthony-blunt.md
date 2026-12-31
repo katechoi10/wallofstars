@@ -5,7 +5,7 @@ role: "MI5 / art historian · United Kingdom"
 region: "Europe"
 service: "NKVD / KGB"
 memorial: false
-date: 1951
+tyear: 1951
 tags: ["Soviet Union", "Cambridge Five"]
 events: ["world-war-ii", "cambridge-five-flight"]
 sources:

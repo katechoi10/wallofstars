@@ -5,7 +5,7 @@ role: "Manhattan Project physicist · Los Alamos"
 region: "United States"
 service: "NKVD / KGB"
 memorial: false
-date: 1950
+tyear: 1950
 tags: ["Soviet Union", "Atomic Spies"]
 events: ["world-war-ii", "manhattan-project", "soviet-atomic-bomb", "rosenberg-case"]
 sources:

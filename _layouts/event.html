@@ -11,12 +11,12 @@ layout: default
       {{ content }}
     </div>
 
-    {% assign linked = site.spies | where_exp: "s", "s.events contains page.slug" | sort: "date" %}
+    {% assign linked = site.spies | where_exp: "s", "s.events contains page.slug" | sort: "tyear" %}
     {% if linked.size > 0 %}
     <div class="eventspies"><span class="lbl">On this wall</span>
       <ul>
       {% for s in linked %}
-        <li><a href="{{ s.url | relative_url }}">{{ s.name }}</a>{% if s.date %} <span class="yr">{{ s.date }}</span>{% endif %}{% if s.role %} &mdash; {{ s.role }}{% endif %}</li>
+        <li><a href="{{ s.url | relative_url }}">{{ s.name }}</a>{% if s.tyear %} <span class="yr">{{ s.tyear }}</span>{% endif %}{% if s.role %} &mdash; {{ s.role }}{% endif %}</li>
       {% endfor %}
       </ul>
     </div>

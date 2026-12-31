@@ -5,7 +5,7 @@ role: "Officer · Beirut"
 region: "Middle East"
 service: "CIA"
 memorial: true
-date: 1988
+tyear: 1988
 tags: ["Lockerbie"]
 events: ["lockerbie"]
 lat: 55.12

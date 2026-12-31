@@ -5,7 +5,7 @@ role: "First star · China"
 region: "East Asia"
 service: "CIA"
 memorial: true
-date: 1950
+tyear: 1950
 tags: ["China", "First star"]
 events: ["chinese-revolution", "cold-war"]
 lat: 34.2

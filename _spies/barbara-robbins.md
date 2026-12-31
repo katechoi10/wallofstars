@@ -5,7 +5,7 @@ role: "Secretary · Saigon"
 region: "Southeast Asia"
 service: "CIA"
 memorial: true
-date: 1965
+tyear: 1965
 tags: ["Vietnam"]
 events: ["vietnam-war", "cold-war"]
 lat: 10.78

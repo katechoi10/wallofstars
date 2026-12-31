@@ -5,7 +5,7 @@ role: "Soviet spy ring · New York"
 region: "United States"
 service: "NKVD / KGB"
 memorial: false
-date: 1953
+tyear: 1953
 tags: ["Soviet Union", "Atomic Spies", "Executed"]
 events: ["soviet-atomic-bomb", "rosenberg-case"]
 sources:

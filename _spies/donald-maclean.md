@@ -5,7 +5,7 @@ role: "Foreign Office / Soviet mole · United Kingdom"
 region: "Europe"
 service: "NKVD / KGB"
 memorial: false
-date: 1951
+tyear: 1951
 tags: ["Soviet Union", "Cambridge Five", "Defector"]
 events: ["cambridge-five-flight", "soviet-atomic-bomb", "cold-war"]
 sources:

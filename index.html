@@ -43,6 +43,21 @@ layout: default
   </div>
 </section>
 
+<!-- ================= TIMELINE ================= -->
+<section id="timeline">
+  <div class="wrap">
+    <h2>Timeline</h2>
+    <p class="section-note">The archive set against the history it belongs to. Each bar is an era and each diamond a dated event; the dots are the figures above, placed at the year they are remembered for. <span style="color:var(--gold)">&#9679;</span> marks a CIA Memorial Wall officer, <span style="color:#8b8f9b">&#9679;</span> the wider archive. One figure can sit under several events. Click an event to open it, or a dot to open that person.</p>
+    <div class="tl-legend">
+      <span><i class="bar"></i> Era</span>
+      <span><i class="pt"></i> Dated event</span>
+      <span><i class="gold"></i> Memorial officer</span>
+      <span><i class="muted"></i> Wider archive</span>
+    </div>
+    <div id="timeline-graph" data-src="{{ '/assets/events.json' | relative_url }}"></div>
+  </div>
+</section>
+
 <!-- ================= BEYOND THE WALL ================= -->
 <section id="archive">
   <div class="wrap">

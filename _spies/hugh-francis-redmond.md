@@ -5,7 +5,7 @@ role: "Officer · China"
 region: "East Asia"
 service: "CIA"
 memorial: true
-date: 1951
+tyear: 1951
 tags: ["China", "Captivity"]
 events: ["chinese-revolution", "cold-war"]
 lat: 31.23
