@@ -128,7 +128,7 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 /* 140-star Memorial Wall field (Module 2) */
 .wallfield-wrap{margin:.4rem 0 2.4rem}
 .wall-h{margin:0 0 .2rem}
-.wallfield{display:grid;grid-template-columns:repeat(14,1fr);gap:clamp(3px,.6vw,8px);place-items:center;background:#0B0F17;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:clamp(14px,2vw,22px);margin:1rem 0 .85rem}
+.wallfield{display:grid;grid-template-columns:repeat(14,1fr);gap:clamp(3px,.6vw,8px);place-items:center;background:#0D121C;border:0;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);border-radius:0;padding:clamp(16px,2.2vw,24px) clamp(8px,1.6vw,18px);margin:1rem 0 .85rem}
 .wstar{appearance:none;background:transparent;border:0;padding:3px;font-size:clamp(12px,1.5vw,18px);line-height:1;cursor:default;border-radius:6px;transition:transform .14s ease,color .14s ease,background .14s ease}
 .wstar.gold{color:#D4AF5A}
 .wstar.slate{color:#7C8596}
@@ -141,6 +141,18 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 @media (max-width:860px){.wallfield{grid-template-columns:repeat(10,1fr)}}
 @media (max-width:520px){.wallfield{grid-template-columns:repeat(7,1fr)}}
 @media (prefers-reduced-motion:reduce){.wstar{transition:none}.wstar:hover,.wstar:focus-visible{transform:none}}
+/* companion Beyond the Wall field (diamonds) */
+.beyondfield-wrap{margin:.4rem 0 2.4rem}
+.beyondfield{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.9vw,12px);place-items:center;background:#0D121C;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);padding:clamp(18px,2.4vw,26px) clamp(10px,2vw,20px);margin:1rem 0 .85rem}
+.bstar{appearance:none;background:transparent;border:0;padding:5px;font-size:clamp(15px,1.8vw,22px);line-height:1;color:#C8D0DF;cursor:pointer;border-radius:6px;transition:transform .14s ease,color .14s ease,background .14s ease}
+.bstar:hover,.bstar:focus-visible{background:rgba(255,255,255,.06);transform:scale(1.18);color:#FFFFFF;outline:none}
+.bstar:focus-visible{box-shadow:0 0 0 2px rgba(200,208,223,.85)}
+.bstar.dim{opacity:.3}
+@media (max-width:620px){.beyondfield{grid-template-columns:repeat(5,1fr)}}
+@media (prefers-reduced-motion:reduce){.bstar{transition:none}.bstar:hover,.bstar:focus-visible{transform:none}}
+/* masthead emblem (star + diamond) */
+.emblem{display:flex;align-items:center;flex:0 0 auto}
+.emblem svg{display:block}
 .idx-name{font-family:var(--serif);font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .idx-row:hover .idx-name{color:var(--gold)}
 .idx-meta{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;text-align:right}
@@ -243,14 +255,14 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 .era-rail button:hover{color:var(--ink);border-color:var(--gold)}
 .era-rail button.active{color:var(--ink);border-color:var(--gold);background:rgba(212,175,90,.08)}
 /* diplomatic milestones track (Module 3) */
-.dip-track{margin:0 0 26px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
+.dip-track{margin:0 0 26px;padding:16px 0 2px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
 .dip-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:12px}
 .dip-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
 .dip-sub{font-size:12.5px;line-height:1.4;color:var(--muted);flex:1 1 220px}
 .dip-reset{margin-left:auto;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;transition:color .15s,border-color .15s}
 .dip-reset:hover,.dip-reset:focus-visible{color:var(--ink);border-color:var(--gold);outline:none}
 .dip-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.dip-era{display:flex;flex-direction:column;gap:5px;border-left:1px solid var(--line);padding-left:14px}
+.dip-era{display:flex;flex-direction:column;gap:5px;border-left:0;padding-left:0}
 .dip-era-lbl{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:#6B7280;margin-bottom:2px}
 .dipmile{display:flex;align-items:baseline;gap:9px;text-align:left;background:transparent;border:0;border-radius:7px;padding:5px 7px;font-family:var(--serif);font-size:14px;line-height:1.25;color:var(--muted);cursor:pointer;transition:color .15s ease,background .15s ease,opacity .15s ease}
 .dipmile .dm-yr{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:#6B7280;font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:30px}
@@ -573,12 +585,15 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 }
 
 /* ===== by the numbers (stats band) ===== */
-.statgrid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;margin-top:14px}
+.statgrid{display:grid;gap:0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;overflow:visible;margin-top:14px}
 .statgrid-4{grid-template-columns:repeat(4,1fr);margin-top:22px}
-.statgrid-3{grid-template-columns:repeat(3,1fr)}
+.statgrid-3{grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
 @media(max-width:640px){.statgrid-4,.statgrid-3{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--panel);padding:26px 18px;text-align:center}
-.stat-n{display:block;font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.75rem);font-weight:600;color:var(--gold);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat{background:transparent;padding:22px 20px;text-align:left;border-left:1px solid var(--line)}
+.statgrid-4 .stat:nth-child(4n+1){border-left:0}
+.statgrid-3 .stat:nth-child(3n+1){border-left:0}
+@media(max-width:640px){.statgrid-4 .stat:nth-child(4n+1),.statgrid-3 .stat:nth-child(3n+1){border-left:1px solid var(--line)}.statgrid-4 .stat:nth-child(2n+1),.statgrid-3 .stat:nth-child(2n+1){border-left:0}}
+.stat-n{display:block;font-family:var(--serif);font-size:clamp(2.1rem,3.6vw,2.9rem);font-weight:600;color:var(--ink);line-height:1;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
 .stat-l{display:block;margin-top:11px;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);line-height:1.4}
 .stat-foot{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6;max-width:70ch}
 .stat-foot a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}

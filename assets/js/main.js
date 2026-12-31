@@ -25,6 +25,7 @@
       buildDrawer();
       buildSearch();
       buildWall();
+      buildBeyond();
       wireFilters();
       wireClicks();
       updateCounts('all');
@@ -258,6 +259,10 @@
         show = true;
       }
       item.style.display = show ? '' : 'none';
+    });
+    qsa('.beyondfield .bstar').forEach(function (b) {
+      var f = BY[b.getAttribute('data-slug')];
+      b.classList.toggle('dim', !(f && matchFig(f, flt)));
     });
   }
   function updateCounts(flt) {
@@ -507,7 +512,6 @@
           var msg = '<strong>' + esc(o.name) + '</strong> \u00b7 ' + esc(endash(o.years)) + (o.region ? ' \u00b7 ' + esc(o.region) : '') + ' \u2014 open dossier';
           b.addEventListener('mouseenter', function () { setRead(msg); });
           b.addEventListener('focus', function () { setRead(msg); });
-          b.addEventListener('click', function (e) { e.preventDefault(); openDrawer(o.slug); });
         })(of);
       } else {
         b.setAttribute('aria-label', NOTE_NAMED);
@@ -530,6 +534,34 @@
       b.addEventListener('blur', clearRead);
       frag.appendChild(b);
     }
+    field.appendChild(frag);
+    field.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { clearRead(); if (document.activeElement && field.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur(); }
+    });
+  }
+
+  // ---------------- companion Beyond the Wall field (diamonds) ----------------
+  function buildBeyond() {
+    var field = document.getElementById('beyondfield');
+    if (!field || field.childElementCount) return;
+    var readout = document.getElementById('beyondreadout');
+    var DEFAULT = readout ? readout.textContent : '';
+    function setRead(m) { if (readout) readout.innerHTML = m; }
+    function clearRead() { if (readout) readout.textContent = DEFAULT; }
+    var figs = FIG.filter(function (f) { return !f.memorial; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    var frag = document.createDocumentFragment();
+    figs.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'bstar'; b.textContent = '\u25C6';
+      b.setAttribute('data-slug', f.slug);
+      b.setAttribute('aria-label', f.name + ', ' + endash(f.years) + (f.region ? ', ' + f.region : '') + '. Open dossier.');
+      var msg = '<strong>' + esc(f.name) + '</strong> \u00b7 ' + esc(endash(f.years)) + (f.region ? ' \u00b7 ' + esc(f.region) : '') + ' \u2014 open dossier';
+      b.addEventListener('mouseenter', function () { setRead(msg); });
+      b.addEventListener('focus', function () { setRead(msg); });
+      b.addEventListener('mouseleave', clearRead);
+      b.addEventListener('blur', clearRead);
+      frag.appendChild(b);
+    });
     field.appendChild(frag);
     field.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { clearRead(); if (document.activeElement && field.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur(); }

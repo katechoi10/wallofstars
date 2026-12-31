@@ -124,6 +124,12 @@ layout: default
       <div class="wallfield" id="wallfield" role="group" aria-label="The 140 stars of the CIA Memorial Wall"></div>
       <p class="wall-readout" id="wallreadout" aria-live="polite">Hover or focus a star to read it.</p>
     </div>
+    <div class="beyondfield-wrap">
+      <h2 class="wall-h">Beyond the Wall</h2>
+      <p class="section-note">The {{ site.spies | where_exp: "s", "s.memorial != true" | size }} figures beyond the Memorial Wall: agents who survived, and the operatives and adversaries of other states. Hover or focus a diamond to read it; open it for the dossier. Use the era filter above the map to narrow by period.</p>
+      <div class="beyondfield" id="beyondfield" role="group" aria-label="Beyond the Wall figures"></div>
+      <p class="wall-readout" id="beyondreadout" aria-live="polite">Hover or focus a diamond to read it.</p>
+    </div>
     <div class="roster-cols">
       <div id="officers" class="roster-col">
         <h2>The named stars</h2>
