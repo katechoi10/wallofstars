@@ -274,6 +274,14 @@
     currentFilter = flt;
     qsa('#filterbar .fb').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === flt); });
     qsa('.ep').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === flt); });
+    qsa('.era-rail button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === flt); });
+    var isEra = (flt === 'wwii' || flt === 'coldwar' || flt === 'modern');
+    qsa('.dipmile').forEach(function (b) {
+      var era = b.getAttribute('data-filter');
+      b.classList.toggle('on', isEra && era === flt);
+      b.classList.toggle('dim', isEra && era !== flt);
+    });
+    var dr = document.getElementById('dipreset'); if (dr) dr.hidden = !isEra;
     applyFilter(flt);
     updateCounts(flt);
   }
@@ -283,6 +291,14 @@
     qsa('.era-rail button').forEach(function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); scrollToId('timeline'); }); });
     var r = document.getElementById('fbreset'); if (r) r.addEventListener('click', function () { setFilter('all'); });
     var es = document.getElementById('esreset'); if (es) es.addEventListener('click', function () { setFilter('all'); });
+    qsa('.dipmile').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var era = b.getAttribute('data-filter');
+        setFilter(currentFilter === era ? 'all' : era);
+        scrollToId('timeline');
+      });
+    });
+    var dr = document.getElementById('dipreset'); if (dr) dr.addEventListener('click', function () { setFilter('all'); });
   }
 
   // ---------------- drawer ----------------

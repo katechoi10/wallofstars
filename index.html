@@ -208,6 +208,31 @@ layout: default
       <button data-filter="modern">Modern</button>
       <button data-filter="all">All eras</button>
     </div>
+    <div class="dip-track" aria-label="Diplomatic milestones">
+      <div class="dip-head"><span class="dip-lbl">Diplomatic milestones</span><span class="dip-sub">Public history behind the archive. Select one to filter the chronology to its era.</span><button type="button" class="dip-reset" id="dipreset" hidden>Reset</button></div>
+      <div class="dip-rows">
+        <div class="dip-era">
+          <span class="dip-era-lbl">World War II</span>
+          <button type="button" class="dipmile" data-filter="wwii"><span class="dm-yr">1945</span> Yalta Conference</button>
+          <button type="button" class="dipmile" data-filter="wwii"><span class="dm-yr">1945</span> UN Charter signed</button>
+          <button type="button" class="dipmile" data-filter="wwii"><span class="dm-yr">1945</span> Potsdam Conference</button>
+        </div>
+        <div class="dip-era">
+          <span class="dip-era-lbl">Cold War</span>
+          <button type="button" class="dipmile" data-filter="coldwar"><span class="dm-yr">1947</span> Truman Doctrine</button>
+          <button type="button" class="dipmile" data-filter="coldwar"><span class="dm-yr">1949</span> NATO founded</button>
+          <button type="button" class="dipmile" data-filter="coldwar"><span class="dm-yr">1962</span> Cuban Missile Crisis</button>
+          <button type="button" class="dipmile" data-filter="coldwar"><span class="dm-yr">1975</span> Helsinki Accords</button>
+          <button type="button" class="dipmile" data-filter="coldwar"><span class="dm-yr">1989</span> Berlin Wall falls</button>
+        </div>
+        <div class="dip-era">
+          <span class="dip-era-lbl">Modern</span>
+          <button type="button" class="dipmile" data-filter="modern"><span class="dm-yr">1991</span> Soviet Union dissolved</button>
+          <button type="button" class="dipmile" data-filter="modern"><span class="dm-yr">2001</span> September 11 attacks</button>
+          <button type="button" class="dipmile" data-filter="modern"><span class="dm-yr">2003</span> Iraq War begins</button>
+        </div>
+      </div>
+    </div>
     {% assign evs = site.events | sort: "year" %}
     <div class="vtimeline">
       {% for ev in evs %}

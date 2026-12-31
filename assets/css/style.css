@@ -241,6 +241,25 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 .era-rail{display:flex;gap:6px;margin:0 0 24px;flex-wrap:wrap}
 .era-rail button{appearance:none;background:transparent;border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;padding:8px 13px;min-height:38px;border-radius:9999px;cursor:pointer;transition:color .15s,border-color .15s}
 .era-rail button:hover{color:var(--ink);border-color:var(--gold)}
+.era-rail button.active{color:var(--ink);border-color:var(--gold);background:rgba(212,175,90,.08)}
+/* diplomatic milestones track (Module 3) */
+.dip-track{margin:0 0 26px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
+.dip-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:12px}
+.dip-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+.dip-sub{font-size:12.5px;line-height:1.4;color:var(--muted);flex:1 1 220px}
+.dip-reset{margin-left:auto;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;transition:color .15s,border-color .15s}
+.dip-reset:hover,.dip-reset:focus-visible{color:var(--ink);border-color:var(--gold);outline:none}
+.dip-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dip-era{display:flex;flex-direction:column;gap:5px;border-left:1px solid var(--line);padding-left:14px}
+.dip-era-lbl{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:#6B7280;margin-bottom:2px}
+.dipmile{display:flex;align-items:baseline;gap:9px;text-align:left;background:transparent;border:0;border-radius:7px;padding:5px 7px;font-family:var(--serif);font-size:14px;line-height:1.25;color:var(--muted);cursor:pointer;transition:color .15s ease,background .15s ease,opacity .15s ease}
+.dipmile .dm-yr{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:#6B7280;font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:30px}
+.dipmile:hover,.dipmile:focus-visible{color:var(--ink);background:rgba(255,255,255,.04);outline:none}
+.dipmile:hover .dm-yr,.dipmile:focus-visible .dm-yr,.dipmile.on .dm-yr{color:var(--gold)}
+.dipmile.on{color:var(--ink);background:rgba(212,175,90,.1)}
+.dipmile.dim{opacity:.4}
+@media (max-width:760px){.dip-rows{grid-template-columns:1fr;gap:12px}.dip-era{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:10px}}
+@media (prefers-reduced-motion:reduce){.dipmile,.dip-reset,.era-rail button{transition:none}}
 .vtimeline{position:relative;margin-top:26px}
 .vtimeline::before{content:"";position:absolute;top:6px;bottom:6px;left:14px;width:2px;background:linear-gradient(180deg,rgba(212,175,90,.6),rgba(212,175,90,.2) 60%,var(--line))}
 .vt-item{position:relative;margin:0 0 18px 46px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rc);padding:20px 22px}
