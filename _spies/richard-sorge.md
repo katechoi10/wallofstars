@@ -6,7 +6,7 @@ region: "East Asia"
 service: "GRU"
 memorial: false
 tyear: 1941
-tags: ["Soviet Union", "Network", "Executed"]
+tags: ["Soviet Union", "Network"]
 events: ["world-war-ii", "operation-barbarossa", "pearl-harbor", "german-soviet-war"]
 lat: 35.68
 lon: 139.76

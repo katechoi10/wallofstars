@@ -11,7 +11,7 @@ layout: default
     <div class="tags">
       {% if page.memorial %}<span class="tag mem">CIA Memorial Wall</span>{% endif %}
       {% if page.region %}<span class="tag">{{ page.region }}</span>{% endif %}
-      {% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+      {% for t in page.tags %}{% unless t == page.region %}<span class="tag">{{ t }}</span>{% endunless %}{% endfor %}
     </div>
 
     <div class="profilebody">

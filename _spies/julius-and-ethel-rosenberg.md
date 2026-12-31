@@ -6,7 +6,7 @@ region: "United States"
 service: "NKVD / KGB"
 memorial: false
 tyear: 1953
-tags: ["Soviet Union", "Atomic Spies", "Executed"]
+tags: ["Soviet Union", "Atomic Spies"]
 events: ["soviet-atomic-bomb", "rosenberg-case"]
 lat: 40.71
 lon: -74.01
