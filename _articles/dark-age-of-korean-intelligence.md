@@ -21,9 +21,11 @@ A country in that position needs a strong intelligence service. But the same fea
 
 ## An agency without edges
 
-Park had taken power in a military coup on May 16, 1961. The KCIA (중앙정보부) was created within weeks, with Kim Jong-pil (김종필), one of the coup's architects, as its first chief. Its official purpose was to coordinate intelligence against the communist threat.
+Park had taken power in a military coup on May 16, 1961. The KCIA (중앙정보부) was created within weeks, with Kim Jong-pil (김종필), one of the coup's architects, as its first chief. Its official purpose was to coordinate intelligence against the communist threat. Kim gave it a motto: "We work in the shade and look toward the light" (우리는 음지에서 일하고 양지를 지향한다).
 
 But the agency's reach went far beyond North Korean spies. It combined roles that the United States divides between the CIA and the FBI, and one American reference history says it held "practically unlimited power to investigate and to detain" anyone accused of acting against the state. Opposition lawmakers complained of tapped phones and opened mail. In practice, an enemy of the president could be treated as an enemy of the country.
+
+The motto turned out to be half true. The agency did work in the shade. But much of what it did there was dark, too.
 
 ## Finding spies, or making them
 
@@ -71,13 +73,9 @@ Boansa's habits outlasted his presidency. In October 1990 a young private named 
 
 Both agencies answered scandal by changing their names. The KCIA became the Agency for National Security Planning (국가안전기획부) in 1981 and the National Intelligence Service (국가정보원) in 1999. Boansa became Gimusa (기무사) after Yun's disclosure. Changing the habits took longer. An internal inquiry later found that at least 30 NIS teams had worked to sway public opinion online between 2009 and 2012, and in 2018 investigators confirmed that Gimusa had monitored the families of students lost in the Sewol ferry disaster. A law passed in 2020 moved the power to investigate North Korean espionage cases from the NIS to the police, starting in 2024. Critics answered that the police were not ready to catch real spies.
 
+Even the motto has been fought over. It was dropped in 1998 under President Kim Dae-jung, the man the KCIA had once kidnapped, in favor of "Information is national power" (정보는 국력이다). A conservative government brought the original back in 2022. In July 2025 a new government removed it again and returned to Kim Dae-jung's version, in his own handwriting.
+
 That debate is the real inheritance of those years. South Korea did face an enemy that sent agents across the border, and it still needs people who can find them. [Another essay in this archive](/articles/spycraft-to-statecraft/) asks what happens when a spy chief becomes a ruler. Chun belongs on that list. But Korea's story also raises the reverse question: what happens when a ruler makes the spy chief his own, and who is left to watch either one?
-
-## Further reading
-
-- [Yun Isang, Media, and the State](https://apjjf.org/2020/19/Chang), *Asia-Pacific Journal: Japan Focus*: how South Korea forgot and remembered the composer taken from West Berlin.
-- [Korea's Rough Road to Democracy](https://www.asianstudies.org/publications/eaa/archives/koreas-rough-road-to-democracy/), Association for Asian Studies: Donald Gregg's account of Seoul in the 1970s.
-- [Washington's Response to Park Chung-hee's Assassination](https://rsaa.org.uk/blog/washingtons-response-to-park-chung-hees-assassination/), Royal Society for Asian Affairs: what declassified U.S. records show.
 
 ## Sources
 
@@ -93,4 +91,11 @@ That debate is the real inheritance of those years. South Korea did face an enem
 - On the torture finding and the arguments at the retrial: [iNews24 (아이뉴스24) (in Korean)](https://www.inews24.com/view/1817569); [Newsis (뉴시스) (in Korean)](https://www.newstong.co.kr/view3.aspx?seq=14717331)
 - On Chun Doo-hwan: [U.S. Army War College, "Korea on the Brink"](https://warroom.armywarcollege.edu/articles/on-the-brink/); [Middle East Institute, on the agency's directors](https://mei.edu/publication/south-koreas-immature-professionalism-security-sector/); [NBC News, obituary](https://www.nbcnews.com/news/obituaries/chun-doo-hwan-ex-south-korean-strongman-dies-90-rcna6424); [CBC, obituary](https://amp.cbc.ca/news/world/chun-doo-hwan-south-korea-obit-1.6259079)
 - On Boansa and Gimusa: [EXiS, on Yun Seok-yang's disclosure (in Korean and English)](https://ex-is.org/screening-2023-1/jywxncs8gyc33myma8ac5r9srnr6z5); [*Kyunghyang Shinmun* (경향신문), November 7, 2018](https://www.khan.co.kr/en/article/201811071721197)
+- On the motto: [*Money Today* (머니투데이), June 24, 2022 (in Korean)](https://news.mt.co.kr/mtview.php?no=2022062415084318822); [*Kyunghyang Shinmun* (경향신문), July 17, 2025 (in Korean)](https://www.khan.co.kr/article/202507172121015)
 - On the modern NIS: [GlobalSecurity.org, "Scandals"](https://www.globalsecurity.org/intell/world/rok/nis-scandal.htm); [NK News, on the 2020 law](https://nknews.org/?p=896117); [*The Korea Herald*, on the 2024 transfer](https://www.koreaherald.com/article/3293206)
+
+## Further reading
+
+- [Yun Isang, Media, and the State](https://apjjf.org/2020/19/Chang), *Asia-Pacific Journal: Japan Focus*: how South Korea forgot and remembered the composer taken from West Berlin.
+- [Korea's Rough Road to Democracy](https://www.asianstudies.org/publications/eaa/archives/koreas-rough-road-to-democracy/), Association for Asian Studies: Donald Gregg's account of Seoul in the 1970s.
+- [Washington's Response to Park Chung-hee's Assassination](https://rsaa.org.uk/blog/washingtons-response-to-park-chung-hees-assassination/), Royal Society for Asian Affairs: what declassified U.S. records show.
