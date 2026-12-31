@@ -8,6 +8,8 @@ memorial: false
 tyear: 1951
 tags: ["Soviet Union", "Cambridge Five", "Defector"]
 events: ["cambridge-five-flight", "soviet-atomic-bomb", "cold-war"]
+lat: 51.52
+lon: -0.11
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Donald_Maclean_(spy)"

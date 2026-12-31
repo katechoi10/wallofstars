@@ -8,6 +8,8 @@ memorial: false
 tyear: 1951
 tags: ["Soviet Union", "Cambridge Five"]
 events: ["world-war-ii", "cambridge-five-flight"]
+lat: 51.5
+lon: -0.1
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Anthony_Blunt"

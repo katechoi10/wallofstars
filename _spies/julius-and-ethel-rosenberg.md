@@ -8,6 +8,8 @@ memorial: false
 tyear: 1953
 tags: ["Soviet Union", "Atomic Spies", "Executed"]
 events: ["soviet-atomic-bomb", "rosenberg-case"]
+lat: 40.71
+lon: -74.01
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Julius_and_Ethel_Rosenberg"

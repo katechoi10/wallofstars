@@ -8,6 +8,8 @@ memorial: false
 tyear: 1943
 tags: ["Soviet Union", "Cambridge Five", "Codebreaking"]
 events: ["world-war-ii", "bletchley-ultra", "battle-of-kursk", "german-soviet-war"]
+lat: 51.997
+lon: -0.74
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/John_Cairncross"

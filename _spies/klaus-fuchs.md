@@ -8,6 +8,8 @@ memorial: false
 tyear: 1950
 tags: ["Soviet Union", "Atomic Spies"]
 events: ["world-war-ii", "manhattan-project", "soviet-atomic-bomb", "rosenberg-case"]
+lat: 35.88
+lon: -106.3
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Klaus_Fuchs"

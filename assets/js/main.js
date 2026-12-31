@@ -22,8 +22,10 @@
       var pts = [];
       data.forEach(function (s) {
         if (s.lat == null || s.lon == null) return;
+        var mem = !!s.memorial;
+        var col = mem ? '#d3a85b' : '#8b8f9b';
         var m = L.circleMarker([s.lat, s.lon], {
-          radius: 7, color: '#d3a85b', weight: 2, fillColor: '#d3a85b', fillOpacity: 0.65
+          radius: mem ? 7 : 5, color: col, weight: 2, fillColor: col, fillOpacity: mem ? 0.65 : 0.5
         }).addTo(map);
         m.bindTooltip(s.name, { direction: 'top', offset: [0, -4] });
         m.on('click', function () { window.location.href = s.url; });

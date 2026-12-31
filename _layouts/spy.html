@@ -4,11 +4,12 @@ layout: default
 <article class="section">
   <div class="wrap narrow">
     <p class="backlink"><a href="{{ '/#officers' | relative_url }}">&larr; The archive</a></p>
-    <div class="meta">{{ page.years }}{% if page.service %} &middot; {{ page.service }}{% endif %}{% if page.memorial %} &middot; CIA Memorial Wall{% endif %}</div>
+    <div class="meta">{{ page.years }}{% if page.service %} &middot; {{ page.service }}{% endif %}</div>
     <h1 class="spytitle">{{ page.name }}</h1>
     <div class="omrole">{{ page.role }}</div>
 
     <div class="tags">
+      {% if page.memorial %}<span class="tag mem">CIA Memorial Wall</span>{% endif %}
       {% if page.region %}<span class="tag">{{ page.region }}</span>{% endif %}
       {% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}
     </div>

@@ -8,6 +8,8 @@ memorial: false
 tyear: 1963
 tags: ["Soviet Union", "Cambridge Five", "Double agent", "Defector"]
 events: ["cambridge-five-flight", "cold-war"]
+lat: 51.515
+lon: -0.13
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Kim_Philby"

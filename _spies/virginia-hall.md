@@ -8,6 +8,8 @@ memorial: false
 tyear: 1944
 tags: ["United States", "Resistance", "Survived"]
 events: ["world-war-ii", "soe-france"]
+lat: 45.76
+lon: 4.84
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Virginia_Hall"

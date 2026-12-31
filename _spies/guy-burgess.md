@@ -8,6 +8,8 @@ memorial: false
 tyear: 1951
 tags: ["Soviet Union", "Cambridge Five", "Defector"]
 events: ["cambridge-five-flight", "cold-war"]
+lat: 51.505
+lon: -0.14
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Guy_Burgess"

@@ -20,65 +20,42 @@ layout: default
   </div>
 </section>
 
-<!-- ================= THE NAMED STARS ================= -->
-<section id="officers">
+<!-- ================= ROSTER: NAMED STARS + BEYOND (side by side) ================= -->
+<section id="roster">
   <div class="wrap">
-    <h2>The named stars</h2>
-    <p class="section-note">The CIA Memorial Wall bears 140 stars; 108 of the officers are publicly named, while 32 remain secret even in death. Each star below opens that officer's page. The stars on the wall carry no names, so these are representative, not a map of the wall.</p>
-    {% assign officers = site.spies | where: "memorial", true | sort: "name" %}
-    <div class="starwall">
-      {% for s in officers %}
-      <a class="starcell" href="{{ s.url | relative_url }}"><span class="st">&#9733;</span><span class="nm">{{ s.name }}</span></a>
-      {% endfor %}
+    <div class="roster-cols">
+      <div id="officers" class="roster-col">
+        <h2>The named stars</h2>
+        <p class="section-note">The CIA Memorial Wall bears 140 stars; 108 officers are publicly named, 32 remain secret even in death. The wall's stars carry no names, so these are representative. Each opens that officer's page.</p>
+        {% assign officers = site.spies | where: "memorial", true | sort: "name" %}
+        <div class="starwall">
+          {% for s in officers %}
+          <a class="starcell" href="{{ s.url | relative_url }}"><span class="st">&#9733;</span><span class="nm">{{ s.name }}</span></a>
+          {% endfor %}
+        </div>
+      </div>
+      <div id="archive" class="roster-col">
+        <h2>Beyond the Wall</h2>
+        <p class="section-note">The Wall honors CIA officers who died in service. The wider history is larger: agents who survived, and the operatives and adversaries of other states. These carry a plain marker, studied on the same footing.</p>
+        {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "name" %}
+        <div class="starwall">
+          {% for s in archive %}
+          <a class="starcell archive" href="{{ s.url | relative_url }}"><span class="st">&#9679;</span><span class="nm">{{ s.name }}</span></a>
+          {% endfor %}
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= MAP ================= -->
-<section id="map">
-  <div class="wrap">
-    <h2>Where they fell</h2>
-    <p class="section-note">The CIA officers above, placed where they died. The geography is the point: it traces where the United States ran its secret conflicts, from Cold War Asia to the Middle East and Afghanistan. Click a marker to open that officer.</p>
-    <div id="starmap" data-src="{{ '/assets/spies.json' | relative_url }}"></div>
-  </div>
-</section>
-
-<!-- ================= TIMELINE ================= -->
-<section id="timeline">
-  <div class="wrap">
-    <h2>Timeline</h2>
-    <p class="section-note">The archive set against the history it belongs to. Each bar is an era and each diamond a dated event; the dots are the figures above, placed at the year they are remembered for. <span style="color:var(--gold)">&#9679;</span> marks a CIA Memorial Wall officer, <span style="color:#8b8f9b">&#9679;</span> the wider archive. One figure can sit under several events. Click an event to open it, or a dot to open that person.</p>
-    <div class="tl-legend">
-      <span><i class="bar"></i> Era</span>
-      <span><i class="pt"></i> Dated event</span>
-      <span><i class="gold"></i> Memorial officer</span>
-      <span><i class="muted"></i> Wider archive</span>
-    </div>
-    <div id="timeline-graph" data-src="{{ '/assets/events.json' | relative_url }}"></div>
-  </div>
-</section>
-
-<!-- ================= BEYOND THE WALL ================= -->
-<section id="archive">
-  <div class="wrap">
-    <h2>Beyond the Wall</h2>
-    <p class="section-note">The Memorial Wall honors CIA officers who died in service. The wider history of espionage is larger: agents who survived, operatives of other nations, and adversaries of the United States. These carry a plain marker, not a star, and the archive studies every service on the same footing.</p>
-    {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "name" %}
-    <div class="starwall">
-      {% for s in archive %}
-      <a class="starcell archive" href="{{ s.url | relative_url }}"><span class="st">&#9679;</span><span class="nm">{{ s.name }}</span></a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- ================= BY REGION (auto-generated) ================= -->
+<!-- ================= MAP & REGIONS ================= -->
 <section id="regions">
   <div class="wrap">
-    <h2>By region</h2>
-    <p class="section-note">Where each figure operated or died. <span style="color:var(--gold)">&#9733;</span> marks a CIA Memorial Wall officer; <span style="color:#7f8696">&#9679;</span> marks the wider archive. This index builds itself from every profile.</p>
+    <h2>Map &amp; regions</h2>
+    <p class="section-note">Every figure in the archive, placed on the map where they operated or fell, then indexed by region below. <span style="color:var(--gold)">&#9733;</span> marks a CIA Memorial Wall officer, <span style="color:#8b8f9b">&#9679;</span> the wider archive. The geography is the point: it traces where states ran their secret conflicts. Click a marker or a name to open that person.</p>
+    <div id="starmap" data-src="{{ '/assets/spies.json' | relative_url }}"></div>
     {% assign groups = site.spies | group_by: "region" | sort: "name" %}
-    <div class="cols">
+    <div class="cols" style="margin-top:30px">
       {% for g in groups %}
       <div>
         <h3>{{ g.name }}</h3>
@@ -88,6 +65,32 @@ layout: default
           <li><a href="{{ s.url | relative_url }}">{% if s.memorial %}<span class="st">&#9733;</span>{% else %}<span class="dt">&#9679;</span>{% endif %}{{ s.name }}</a></li>
           {% endfor %}
         </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE (vertical) ================= -->
+<section id="timeline">
+  <div class="wrap narrow">
+    <h2>Timeline</h2>
+    <p class="section-note">The archive set against the history it belongs to, earliest first. Each node is an era or a dated event; the names beneath are the figures tied to it (<span style="color:var(--gold)">&#9679;</span> a CIA Memorial Wall officer, <span style="color:#8b8f9b">&#9679;</span> the wider archive). One figure can appear under several events. Open an event or a name for more.</p>
+    {% assign evs = site.events | sort: "year" %}
+    <div class="vtimeline">
+      {% for ev in evs %}
+      <div class="vt-item {{ ev.kind }}">
+        <div class="vt-when">{{ ev.when }}{% if ev.kind == "era" %} &middot; era{% endif %}</div>
+        <h3 class="vt-title"><a href="{{ ev.url | relative_url }}">{{ ev.name }}</a></h3>
+        <p class="vt-blurb">{{ ev.content | strip_html | strip_newlines | strip }}</p>
+        {% assign linked = site.spies | where_exp: "s", "s.events contains ev.slug" | sort: "tyear" %}
+        {% if linked.size > 0 %}
+        <div class="vt-spies">
+          {% for s in linked %}
+          <a class="vt-spy" href="{{ s.url | relative_url }}"><span class="d {% if s.memorial %}gold{% else %}muted{% endif %}"></span>{{ s.name }}<span class="vt-yr">{{ s.tyear }}</span></a>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
       {% endfor %}
     </div>
