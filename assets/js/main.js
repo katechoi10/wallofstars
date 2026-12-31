@@ -103,10 +103,10 @@
         var gj = fixAntimeridian(topojson.feature(topo, topo.objects.countries));
         L.geoJSON(gj, {
           noWrap: true,
-          style: function () { return { color: '#3B4963', weight: 0.8, fillColor: '#1B2332', fillOpacity: 1 }; },
+          style: function () { return { color: '#3F4E69', weight: 0.8, fillColor: '#1C2536', fillOpacity: 1 }; },
           onEachFeature: function (feat, layer) {
-            layer.on('mouseover', function () { layer.setStyle({ fillColor: '#222C3E', color: '#4A5A78' }); });
-            layer.on('mouseout', function () { layer.setStyle({ fillColor: '#1B2332', color: '#3B4963' }); });
+            layer.on('mouseover', function () { layer.setStyle({ fillColor: '#263349', color: '#51628A' }); });
+            layer.on('mouseout', function () { layer.setStyle({ fillColor: '#1C2536', color: '#3F4E69' }); });
           }
         }).addTo(map);
       }).catch(function () {});
