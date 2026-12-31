@@ -9,6 +9,16 @@
     ce.innerHTML = '<a href="mailto:' + u + '@' + d + '">' + u + '@' + d + '</a>';
   }
 
+  // render Creative Commons image credits (public-domain images need none)
+  var ic = document.getElementById('img-credits');
+  if (ic && window.PORTRAIT_CREDITS) {
+    var keys = Object.keys(window.PORTRAIT_CREDITS);
+    if (keys.length) {
+      ic.innerHTML = '<span class="ic-h">Image credits</span>' +
+        keys.map(function (k) { return '<span class="ic-i">' + window.PORTRAIT_CREDITS[k] + '</span>'; }).join('');
+    }
+  }
+
   // scroll-progress bar
   var bar = document.getElementById('progress');
   if (bar) {

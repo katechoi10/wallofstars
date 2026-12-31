@@ -260,6 +260,10 @@ body.no-scroll{overflow:hidden}
 footer{padding:40px 0 64px;color:var(--muted);font-size:13px;line-height:1.7;font-family:var(--sans);background:var(--bg)}
 footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 .cmail a{color:var(--gold)}
+.imgcredits{margin-top:14px;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.65}
+.imgcredits .ic-h{display:block;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:4px}
+.imgcredits .ic-i{display:block}
+.imgcredits a{color:var(--muted);text-decoration:underline}
 
 /* hero 3D stage */
 .stage-3d{display:none;position:relative;height:300px;margin:42px auto 0;max-width:var(--maxw);perspective:1100px}
