@@ -24,6 +24,9 @@ culture:
   - work: "Tinker Tailor Soldier Spy (1974)"
     note: "John le Carre's novel and its screen adaptations; the Soviet mole Bill Haydon is widely seen as modelled on Philby, whose betrayal helped end le Carre's own intelligence career."
     url: "https://theconversation.com/john-le-carre-authentic-spy-fiction-that-wrote-the-wrongs-of-post-war-british-intelligence-152055"
+  - work: "Tinker Tailor Soldier Spy (2011)"
+    note: "The film version, with Gary Oldman as George Smiley and Colin Firth as Haydon."
+    url: "https://www.imdb.com/title/tt1340800/"
 ---
 
 A senior British MI6 officer and the most prominent of the Cambridge Five, who passed secrets to the Soviet Union for decades from inside British intelligence. Exposed in 1963, he defected to the USSR, where he lived until his death in 1988.

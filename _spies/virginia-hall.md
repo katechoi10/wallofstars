@@ -21,7 +21,7 @@ sources:
 culture:
   - work: "A Call to Spy (2020)"
     note: "Played by Sarah Megan Thomas in the first feature film about her; a second film, A Woman of No Importance with Daisy Ridley, is in development."
-    url: "https://en.wikipedia.org/wiki/A_Call_to_Spy"
+    url: "https://www.imdb.com/title/tt7698468/"
 ---
 
 An American who ran resistance and sabotage networks in Vichy France, first for Britain's SOE and then the American OSS. The Gestapo called her one of the most dangerous of all Allied spies, and she operated with a prosthetic leg she named Cuthbert. She survived the war and later joined the CIA.
