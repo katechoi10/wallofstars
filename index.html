@@ -118,6 +118,12 @@ layout: default
 <section id="roster" class="band-paper">
   <div class="wrap">
     <span class="kicker"><span class="n">01</span> Named Stars &amp; Beyond</span>
+    <div class="wallfield-wrap">
+      <h2 class="wall-h">The Memorial Wall</h2>
+      <p class="section-note">140 stars stand on the CIA Memorial Wall: 108 officers publicly named, 32 secret even in death. The {{ site.spies | where: "memorial", true | size }} profiled in this archive are marked in gold and open to a dossier. Hover or focus any star to read it.</p>
+      <div class="wallfield" id="wallfield" role="group" aria-label="The 140 stars of the CIA Memorial Wall"></div>
+      <p class="wall-readout" id="wallreadout" aria-live="polite">Hover or focus a star to read it.</p>
+    </div>
     <div class="roster-cols">
       <div id="officers" class="roster-col">
         <h2>The named stars</h2>

@@ -24,6 +24,7 @@
       buildMap();
       buildDrawer();
       buildSearch();
+      buildWall();
       wireFilters();
       wireClicks();
       updateCounts('all');
@@ -329,9 +330,8 @@
     var f = BY[slug]; if (!f) return;
     if (compareA !== null && slug !== compareA) { openCompare(compareA, slug); return; }
     current = slug;
-    var cls = f.memorial ? '\u2605 Memorial Wall officer' : '\u25C6 Beyond the Wall';
-    qs('#dmeta').textContent = cls;
-    qs('#dname').textContent = f.name;
+    qs('#dmeta').innerHTML = f.memorial ? '<span class="meta-mk gold">\u2605</span> Memorial Wall officer' : '<span class="meta-mk dia">\u25C6</span> Beyond the Wall';
+    qs('#dname').innerHTML = '<a class="dname-link" href="' + esc(f.url) + '">' + esc(f.name) + '</a>';
     qs('#drole').textContent = f.role || '';
     qs('#dfull').setAttribute('href', f.url);
     var recRows = [['Years', endash(f.years), 'period'], ['Theater', f.region, 'post'], f.service ? ['Service', f.service, ''] : null, ['Sources', (f.sources || []).length ? (f.sources.length + ' linked') : 'On page', '']].filter(Boolean);
@@ -462,6 +462,62 @@
     m.classList.remove('open'); qs('#cmpback').classList.remove('open');
     document.body.classList.remove('no-scroll');
     if (compareReturn && compareReturn.focus) { try { compareReturn.focus(); } catch (_) {} }
+  }
+
+  // ---------------- 140-star Memorial Wall field (Module 2) ----------------
+  function buildWall() {
+    var field = document.getElementById('wallfield');
+    if (!field || field.childElementCount) return;
+    var readout = document.getElementById('wallreadout');
+    var DEFAULT = readout ? readout.textContent : '';
+    var NAMED = 108, SLATE = 32;
+    function setRead(msg) { if (readout) readout.innerHTML = msg; }
+    function clearRead() { if (readout) readout.textContent = DEFAULT; }
+    var officers = FIG.filter(function (f) { return f.memorial; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    var NOTE_NAMED = 'Named on the Memorial Wall; individual dossier not included in this archive.';
+    var NOTE_SLATE = 'Unnamed star \u2014 this officer remains secret even in death.';
+    var frag = document.createDocumentFragment();
+    var i, b, of;
+    for (i = 0; i < NAMED; i++) {
+      of = officers[i];
+      b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wstar gold' + (of ? ' profiled' : '');
+      b.textContent = '\u2605';
+      if (of) {
+        b.setAttribute('data-slug', of.slug);
+        b.setAttribute('aria-label', of.name + ', ' + endash(of.years) + (of.region ? ', ' + of.region : '') + '. Open dossier.');
+        (function (o) {
+          var msg = '<strong>' + esc(o.name) + '</strong> \u00b7 ' + esc(endash(o.years)) + (o.region ? ' \u00b7 ' + esc(o.region) : '') + ' \u2014 open dossier';
+          b.addEventListener('mouseenter', function () { setRead(msg); });
+          b.addEventListener('focus', function () { setRead(msg); });
+          b.addEventListener('click', function (e) { e.preventDefault(); openDrawer(o.slug); });
+        })(of);
+      } else {
+        b.setAttribute('aria-label', NOTE_NAMED);
+        b.addEventListener('mouseenter', function () { setRead(NOTE_NAMED); });
+        b.addEventListener('focus', function () { setRead(NOTE_NAMED); });
+      }
+      b.addEventListener('mouseleave', clearRead);
+      b.addEventListener('blur', clearRead);
+      frag.appendChild(b);
+    }
+    for (i = 0; i < SLATE; i++) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wstar slate';
+      b.textContent = '\u2606';
+      b.setAttribute('aria-label', NOTE_SLATE);
+      b.addEventListener('mouseenter', function () { setRead(NOTE_SLATE); });
+      b.addEventListener('focus', function () { setRead(NOTE_SLATE); });
+      b.addEventListener('mouseleave', clearRead);
+      b.addEventListener('blur', clearRead);
+      frag.appendChild(b);
+    }
+    field.appendChild(frag);
+    field.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { clearRead(); if (document.activeElement && field.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur(); }
+    });
   }
   function wireClicks() {
     document.addEventListener('click', function (e) {
