@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article class="section">
+  <div class="wrap narrow">
+    <p class="backlink"><a href="{{ '/#officers' | relative_url }}">&larr; The archive</a></p>
+    <div class="meta">{{ page.years }}{% if page.service %} &middot; {{ page.service }}{% endif %}{% if page.memorial %} &middot; CIA Memorial Wall{% endif %}</div>
+    <h1 class="spytitle">{{ page.name }}</h1>
+    <div class="omrole">{{ page.role }}</div>
+
+    <div class="tags">
+      {% if page.region %}<span class="tag">{{ page.region }}</span>{% endif %}
+      {% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+    </div>
+
+    <div class="profilebody">
+      {{ content }}
+    </div>
+
+    {% if page.trivia %}
+    <div class="trivia"><span class="lbl">Trivia</span>{{ page.trivia }}</div>
+    {% endif %}
+
+    {% if page.sources %}
+    <div class="refs"><span class="lbl">Sources</span>
+      {% for src in page.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.label }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>

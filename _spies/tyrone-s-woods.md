@@ -1,0 +1,16 @@
+---
+name: "Tyrone S. Woods"
+years: "1971-2012"
+role: "Security officer · Benghazi"
+region: "North Africa"
+service: "CIA"
+memorial: true
+tags: ["Libya", "Benghazi"]
+lat: 32.18
+lon: 20.0
+sources:
+  - label: "CIA"
+    url: "https://www.cia.gov/legacy/honoring-heroes/heroes/tyrone-s-woods"
+---
+
+A former Navy SEAL and CIA security officer, killed on September 12, 2012 defending the CIA annex in Benghazi, Libya. He died in a mortar strike while holding a position on the annex roof.

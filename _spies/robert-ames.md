@@ -1,0 +1,18 @@
+---
+name: "Robert Ames"
+years: "1934-1983"
+role: "Near East chief · Beirut"
+region: "Middle East"
+service: "CIA"
+memorial: true
+tags: ["Lebanon"]
+lat: 33.95
+lon: 35.45
+sources:
+  - label: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Robert_Ames_(CIA_official)"
+  - label: "Brookings"
+    url: "https://www.brookings.edu/events/2014/05/22-good-spy-life-death-cia-legend-robert-ames"
+---
+
+The CIA's leading Near East expert, known for rare back-channel contacts with the PLO. He was killed on April 18, 1983 in the Hezbollah-linked suicide bombing of the U.S. Embassy in Beirut, which killed 63 people. He is the subject of the biography The Good Spy.

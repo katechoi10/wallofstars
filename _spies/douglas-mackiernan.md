@@ -1,0 +1,18 @@
+---
+name: "Douglas Mackiernan"
+years: "1913-1950"
+role: "First star · China"
+region: "East Asia"
+service: "CIA"
+memorial: true
+tags: ["China", "First star"]
+lat: 34.2
+lon: 84.0
+sources:
+  - label: "CIA"
+    url: "https://www.cia.gov/legacy/honoring-heroes/heroes/douglas-s-mackiernan/"
+  - label: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Douglas_Mackiernan"
+---
+
+The first CIA officer killed in the line of duty. Working under State Department cover in western China, he helped detect the Soviet Union's first atomic test, then set out on a nearly 1,000-mile trek toward India. Tibetan border guards shot him on April 29, 1950, before word of his safe passage reached them.

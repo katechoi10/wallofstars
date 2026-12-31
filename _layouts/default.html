@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.name %}{{ page.name }} &middot; {% endif %}{{ site.title }}</title>
+<meta name="description" content="{% if page.summary %}{{ page.summary | strip_html | truncate: 150 }}{% else %}{{ site.description }}{% endif %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="star">&#9733;</span>
+      <span class="brandname">The Wall of Stars</span>
+    </a>
+    <nav>
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/#officers' | relative_url }}">The stars</a>
+      <a href="{{ '/#map' | relative_url }}">Map</a>
+      <a href="{{ '/#archive' | relative_url }}">Beyond</a>
+      <a href="{{ '/#regions' | relative_url }}">By region</a>
+    </nav>
+  </div>
+</header>
+
+{{ content }}
+
+<footer>
+  <div class="wrap">
+    The Wall of Stars &middot; an independent student project, not affiliated with the CIA &middot; {{ 'now' | date: "%Y" }}<br>
+    Memorial Wall photograph: Central Intelligence Agency (public domain).
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

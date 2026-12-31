@@ -1,0 +1,16 @@
+---
+name: "Theodore Hall"
+years: "1925-1999"
+role: "Manhattan Project physicist · Los Alamos"
+region: "United States"
+service: "NKVD / KGB"
+memorial: false
+tags: ["Soviet Union", "Atomic Spies"]
+sources:
+  - label: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Theodore_Hall"
+  - label: "Smithsonian"
+    url: "https://www.smithsonianmag.com/history/spies-who-spilled-atomic-bomb-secrets-127922660/"
+---
+
+At eighteen, the youngest physicist at Los Alamos, who gave the Soviet Union a description of the plutonium bomb. Identified through the Venona decrypts years later, he was never prosecuted and spent his later career in biological research in Britain.

@@ -1,0 +1,22 @@
+title: The Wall of Stars
+description: Spy stories, read through the lens of international relations.
+url: "https://wallofstars.net"
+baseurl: ""
+
+collections:
+  spies:
+    output: true
+    permalink: /spies/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: spies
+    values:
+      layout: spy
+
+# Keep Jekyll from processing these
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

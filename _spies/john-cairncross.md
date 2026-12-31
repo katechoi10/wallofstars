@@ -1,0 +1,16 @@
+---
+name: "John Cairncross"
+years: "1913-1995"
+role: "Bletchley Park / Soviet mole · United Kingdom"
+region: "Europe"
+service: "NKVD / KGB"
+memorial: false
+tags: ["Soviet Union", "Cambridge Five", "Codebreaking"]
+sources:
+  - label: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/John_Cairncross"
+  - label: "Nuclear Museum"
+    url: "https://ahf.nuclearmuseum.org/ahf/profile/john-cairncross/"
+---
+
+A British civil servant who passed secrets to the Soviet Union from Bletchley Park and later MI6, including raw decrypts that reached Moscow before the Battle of Kursk. Long rumored as the 'fifth man' of the Cambridge ring, he was publicly identified as such in 1990.

@@ -1,0 +1,6 @@
+---
+layout: null
+---
+[
+{% for s in site.spies %}{"name": {{ s.name | jsonify }}, "url": {{ s.url | relative_url | jsonify }}, "region": {{ s.region | jsonify }}, "memorial": {{ s.memorial | default: false }}, "lat": {% if s.lat %}{{ s.lat }}{% else %}null{% endif %}, "lon": {% if s.lon %}{{ s.lon }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]

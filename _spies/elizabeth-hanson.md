@@ -1,0 +1,18 @@
+---
+name: "Elizabeth Hanson"
+years: "1979-2009"
+role: "Targeting analyst · Kabul"
+region: "Afghanistan"
+service: "CIA"
+memorial: true
+tags: ["Afghanistan", "Khost"]
+lat: 33.22
+lon: 70.05
+sources:
+  - label: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Elizabeth_Hanson_(CIA_officer)"
+  - label: "Illinois Legislature"
+    url: "https://www.ilga.gov/legislation/96/HR/09600HR0826.htm"
+---
+
+A 30-year-old targeting analyst who had helped track senior al-Qaeda figures. She was killed in the same Camp Chapman suicide bombing on December 30, 2009.
