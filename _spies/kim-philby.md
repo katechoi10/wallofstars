@@ -19,8 +19,11 @@ sources:
     url: "https://www.ebsco.com/research-starters/history/kim-philby/"
 culture:
   - work: "Cambridge Spies (2003)"
-    note: "The BBC miniseries on the ring, with Toby Stephens as Philby. Philby's betrayal is also widely seen as an influence on John le Carre's Cold War fiction, including Tinker Tailor Soldier Spy."
+    note: "The BBC miniseries on the ring, with Toby Stephens as Philby."
     url: "https://www.imdb.com/title/tt0346223/"
+  - work: "Tinker Tailor Soldier Spy (1974)"
+    note: "John le Carre's novel and its screen adaptations; the Soviet mole Bill Haydon is widely seen as modelled on Philby, whose betrayal helped end le Carre's own intelligence career."
+    url: "https://theconversation.com/john-le-carre-authentic-spy-fiction-that-wrote-the-wrongs-of-post-war-british-intelligence-152055"
 ---
 
 A senior British MI6 officer and the most prominent of the Cambridge Five, who passed secrets to the Soviet Union for decades from inside British intelligence. Exposed in 1963, he defected to the USSR, where he lived until his death in 1988.
