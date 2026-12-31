@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.name %}{{ page.name }} &middot; {% endif %}{{ site.title }}</title>
 <meta name="description" content="{% if page.summary %}{{ page.summary | strip_html | truncate: 150 }}{% else %}{{ site.description }}{% endif %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
+<div id="progress"></div>
 <header>
-  <div class="wrap">
+  <div class="wrap bar">
     <a class="brand" href="{{ '/' | relative_url }}">
       <span class="star">&#9733;</span>
       <span class="brandname">The Wall of Stars</span>
@@ -37,5 +41,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/ui.js' | relative_url }}"></script>
 </body>
 </html>

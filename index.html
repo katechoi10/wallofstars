@@ -80,7 +80,7 @@ layout: default
     <div class="vtimeline">
       {% for ev in evs %}
       <div class="vt-item {{ ev.kind }}">
-        <div class="vt-when">{{ ev.when }}{% if ev.kind == "era" %} &middot; era{% endif %}</div>
+        <div class="vt-when">{{ ev.when | replace: "-", "–" }}{% if ev.kind == "era" %} &middot; era{% endif %}</div>
         <h3 class="vt-title"><a href="{{ ev.url | relative_url }}">{{ ev.name }}</a></h3>
         <p class="vt-blurb">{{ ev.content | strip_html | strip_newlines | strip }}</p>
         {% assign linked = site.spies | where_exp: "s", "s.events contains ev.slug" | sort: "tyear" %}

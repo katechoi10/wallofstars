@@ -10,7 +10,7 @@
     .then(function (topo) {
       if (window.topojson) {
         var gj = topojson.feature(topo, topo.objects.countries);
-        L.geoJSON(gj, { style: { color: '#2b3040', weight: 0.6, fillColor: '#1a1e2b', fillOpacity: 1 } }).addTo(map);
+        L.geoJSON(gj, { style: { color: '#2a2f3b', weight: 0.6, fillColor: '#101219', fillOpacity: 1 } }).addTo(map);
       }
     })
     .catch(function () {});
@@ -23,11 +23,16 @@
       data.forEach(function (s) {
         if (s.lat == null || s.lon == null) return;
         var mem = !!s.memorial;
-        var col = mem ? '#d3a85b' : '#8b8f9b';
+        var col = mem ? '#c5a059' : '#8e94a0';
         var m = L.circleMarker([s.lat, s.lon], {
-          radius: mem ? 7 : 5, color: col, weight: 2, fillColor: col, fillOpacity: mem ? 0.65 : 0.5
+          radius: mem ? 6.5 : 5, color: col, weight: 2, fillColor: col, fillOpacity: mem ? 0.7 : 0.5
         }).addTo(map);
-        m.bindTooltip(s.name, { direction: 'top', offset: [0, -4] });
+        var yrs = (s.years || '').replace('-', '\u2013');
+        var cls = mem ? '\u2605 Memorial Wall' : '\u2022 Wider archive';
+        var html = '<strong>' + s.name + '</strong><br>' +
+          '<span class="tt-meta">' + yrs + (yrs && s.region ? ' \u00b7 ' : '') + (s.region || '') + '</span><br>' +
+          '<span class="tt-cls">' + cls + '</span>';
+        m.bindTooltip(html, { direction: 'top', offset: [0, -6], className: 'spy-tt' });
         m.on('click', function () { window.location.href = s.url; });
         pts.push([s.lat, s.lon]);
       });
