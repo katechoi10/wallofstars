@@ -2,6 +2,13 @@
   var root = document.documentElement;
   root.classList.add('js');
 
+  // assemble the contact address in JS so it isn't plain text in the page source
+  var ce = document.getElementById('contact-email');
+  if (ce) {
+    var u = 'contact', d = 'wallofstars.net';
+    ce.innerHTML = '<a href="mailto:' + u + '@' + d + '">' + u + '@' + d + '</a>';
+  }
+
   // scroll-progress bar
   var bar = document.getElementById('progress');
   if (bar) {
