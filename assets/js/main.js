@@ -31,21 +31,20 @@
     .catch(function () { /* interactive layer unavailable; links still navigate */ });
 
   // ---------------- map ----------------
-  function markerStyle(f, on) {
-    var mem = !!f.memorial, fill = mem ? '#D4AF5A' : '#DCE2EE';
-    return {
-      pane: 'markers',
-      radius: (mem ? 6.5 : 5.5) + (on ? 3 : 0),
-      color: on ? (mem ? '#F4E4B0' : '#FFFFFF') : '#080B12',
-      weight: on ? 3 : 1.5,
-      fillColor: fill,
-      fillOpacity: 1,
-      opacity: 1
-    };
+  function markerIcon(f) {
+    var mem = !!f.memorial, fill = mem ? '#D4AF5A' : '#C8D0DF';
+    var shape = mem
+      ? '<circle cx="11" cy="11" r="6.3" fill="' + fill + '" stroke="#080B12" stroke-width="1.5"/>'
+      : '<rect x="5" y="5" width="12" height="12" rx="1.5" transform="rotate(45 11 11)" fill="' + fill + '" stroke="#080B12" stroke-width="1.5"/>';
+    return L.divIcon({
+      className: 'mk ' + (mem ? 'mk-mem' : 'mk-beyond'),
+      html: '<svg class="mk-svg" viewBox="0 0 22 22" width="22" height="22">' + shape + '</svg>',
+      iconSize: [22, 22], iconAnchor: [11, 11]
+    });
   }
   function highlight(slug, on) {
     var m = MARKERS[slug];
-    if (m && (!map || map.hasLayer(m))) { m.setStyle(markerStyle(BY[slug], on)); if (on) m.bringToFront(); }
+    if (m) { var el = m.getElement && m.getElement(); if (el) el.classList.toggle('hl', on); if (m.setZIndexOffset) m.setZIndexOffset(on ? 1000 : 0); }
     var link = qs('#regions a[data-slug="' + slug + '"]');
     if (link) link.classList.toggle('hl', on);
   }
@@ -117,7 +116,7 @@
     var pts = [];
     FIG.forEach(function (f) {
       if (f.lat == null || f.lon == null) return;
-      var m = L.circleMarker([f.lat, f.lon], markerStyle(f, false)).addTo(map);
+      var m = L.marker([f.lat, f.lon], { icon: markerIcon(f), pane: 'markers', keyboard: false }).addTo(map);
       m.bindTooltip(
         '<strong>' + esc(f.name) + '</strong>' +
         '<span class="tt-meta">' + esc(endash(f.years)) + (f.years && f.region ? ' \u00b7 ' : '') + esc(f.region || '') + '</span>',
@@ -188,7 +187,7 @@
     var card = document.createElement('div'); card.className = 'map-picker'; card.id = 'mappicker'; card.setAttribute('role', 'dialog');
     card.innerHTML = '<div class="mp-head">' + slugs.length + ' figures at this location</div>' +
       slugs.map(function (s) {
-        var g = BY[s]; var mk = g.memorial ? '\u2605' : '\u2022';
+        var g = BY[s]; var mk = g.memorial ? '\u2605' : '\u25C6';
         return '<button type="button" class="mp-item" data-slug="' + esc(s) + '">' +
           '<span class="mp-mark' + (g.memorial ? ' mem' : '') + '">' + mk + '</span>' +
           '<span class="mp-nm">' + esc(g.name) + '</span>' +
@@ -302,6 +301,7 @@
       '<div class="drawer-role" id="drole"></div>' +
       '<div class="rec-head"><span>Record &amp; Context</span><button class="copylink" type="button" id="dcopy">Copy link</button></div>' +
       '<dl class="drawer-record" id="drecord"></dl>' +
+      '<div id="dgap"></div>' +
       '<div class="drawer-tabs" id="dtabs"></div>' +
       '<div class="drawer-body" id="dbody"></div>' +
       '<a class="drawer-full" id="dfull" href="#">Open full dossier page &rarr;</a>';
@@ -326,7 +326,7 @@
   function openDrawer(slug) {
     var f = BY[slug]; if (!f) return;
     current = slug;
-    var cls = f.memorial ? '\u2605 Memorial Wall officer' : '\u2022 Beyond the Wall';
+    var cls = f.memorial ? '\u2605 Memorial Wall officer' : '\u25C6 Beyond the Wall';
     qs('#dmeta').textContent = cls;
     qs('#dname').textContent = f.name;
     qs('#drole').textContent = f.role || '';
@@ -344,6 +344,7 @@
         else if (act === 'period') { scrollToId('timeline'); }
       });
     });
+    var dg = qs('#dgap'); if (dg) dg.innerHTML = f.recordGap ? '<div class="drawer-gap"><span class="gapmark">\u2606</span> ' + esc(f.recordGap) + '</div>' : '';
     var dc = qs('#dcopy'); if (dc) dc.setAttribute('data-url', window.location.origin + f.url);
     var dp = qs('#dportrait');
     var pimg = (window.PORTRAITS || {})[slug];

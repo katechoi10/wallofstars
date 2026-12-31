@@ -122,6 +122,10 @@ layout: default
       <div id="officers" class="roster-col">
         <h2>The named stars</h2>
         <p class="section-note">The CIA Memorial Wall bears 140 stars; 108 officers are publicly named, 32 remain secret even in death. The wall's stars carry no names, so these are representative. Each opens that officer's page.</p>
+        <div class="gaprow">
+          <button type="button" class="gapbtn" id="gapbtn" aria-pressed="false">Highlight record gaps</button>
+        </div>
+        <div class="gapnote" id="wallgap"><span class="gapmark">&#9734;</span> 32 of the Wall's 140 stars are never named; those officers stay secret even in death, so no page can stand for them individually. The 108 named here represent all 140.</div>
         {% assign officers = site.spies | where: "memorial", true | sort: "name" %}
         <div class="fig-index">
           {% for s in officers %}
@@ -140,7 +144,7 @@ layout: default
         <div class="fig-index">
           {% for s in archive %}
           <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}">
-            <span class="idx-mark dot">&#9679;</span>
+            <span class="idx-mark dot">&#9670;</span>
             <span class="idx-name">{{ s.name }}</span>
             <span class="idx-meta">{{ s.years | replace: "-", "–" }} &middot; {{ s.region }}</span>
           </a>
@@ -156,11 +160,11 @@ layout: default
   <div class="wrap">
     <span class="kicker"><span class="n">02</span> Map &amp; Regions</span>
     <h2>Where the secret conflicts ran</h2>
-    <p class="section-note">Every figure in the archive, placed on the map where they operated or fell, then indexed by region below. <span style="color:var(--gold)">&#9733;</span> marks a CIA Memorial Wall officer, <span style="color:var(--muted)">&#9679;</span> the wider archive. Click a marker or a name to open that person.</p>
+    <p class="section-note">Every figure in the archive, placed on the map where they operated or fell, then indexed by region below. <span style="color:var(--gold)">&#9733;</span> marks a CIA Memorial Wall officer, <span style="color:#C8D0DF">&#9670;</span> the wider archive. Click a marker or a name to open that person.</p>
     <div class="filterbar" id="filterbar" aria-label="Filter the archive">
       <button class="fb active" data-filter="all">All</button>
       <button class="fb" data-filter="mem">Memorial Wall <span class="fbm">&#9733;</span></button>
-      <button class="fb" data-filter="beyond">Beyond <span class="fbm">&#9679;</span></button>
+      <button class="fb" data-filter="beyond">Beyond <span class="fbm">&#9670;</span></button>
       <button class="fb" data-filter="wwii">WWII</button>
       <button class="fb" data-filter="coldwar">Cold War</button>
       <button class="fb" data-filter="modern">Modern</button>
@@ -176,7 +180,7 @@ layout: default
         <ul>
           {% assign items = g.items | sort: "name" %}
           {% for s in items %}
-          <li><a href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-mem="{{ s.memorial }}" data-eras="{{ s.eras | join: ' ' }}">{% if s.memorial %}<span class="st">&#9733;</span>{% else %}<span class="dt">&#9679;</span>{% endif %}{{ s.name }}</a></li>
+          <li><a href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-mem="{{ s.memorial }}" data-eras="{{ s.eras | join: ' ' }}">{% if s.memorial %}<span class="st">&#9733;</span>{% else %}<span class="dt">&#9670;</span>{% endif %}{{ s.name }}</a></li>
           {% endfor %}
         </ul>
       </div>
@@ -191,7 +195,7 @@ layout: default
   <div class="wrap">
     <span class="kicker"><span class="n">03</span> Chronology</span>
     <h2>The eras that made them</h2>
-    <p class="section-note">Earliest first. Each node is an era or a dated event; the names beneath are the figures tied to it (<span style="color:var(--gold)">&#9679;</span> a CIA Memorial Wall officer, <span style="color:var(--muted)">&#9679;</span> the wider archive). One figure can appear under several events. Open an event or a name for more.</p>
+    <p class="section-note">Earliest first. Each node is an era or a dated event; the names beneath are the figures tied to it (<span style="color:var(--gold)">&#9733;</span> a CIA Memorial Wall officer, <span style="color:#C8D0DF">&#9670;</span> the wider archive). One figure can appear under several events. Open an event or a name for more.</p>
     <div class="era-rail" aria-label="Jump to an era">
       <button data-filter="wwii">WWII</button>
       <button data-filter="coldwar">Cold War</button>

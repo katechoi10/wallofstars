@@ -124,7 +124,7 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 .idx-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:10px 3px;border-bottom:1px solid var(--line);color:var(--ink);transition:background .12s ease}
 .idx-row:hover{background:var(--elev)}
 .idx-mark{color:var(--gold);font-size:13px;line-height:1}
-.idx-mark.dot{color:var(--muted);font-size:10px}
+.idx-mark.dot{color:#C8D0DF;font-size:11px}
 .idx-name{font-family:var(--serif);font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .idx-row:hover .idx-name{color:var(--gold)}
 .idx-meta{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;text-align:right}
@@ -171,16 +171,33 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 .mp-head{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;color:#8E94A0;padding:7px 9px 8px}
 .mp-item{display:grid;grid-template-columns:16px 1fr;column-gap:9px;row-gap:2px;width:100%;text-align:left;background:transparent;border:none;border-radius:8px;padding:8px 9px;cursor:pointer;align-items:baseline;color:var(--ink)}
 .mp-item:hover,.mp-item:focus-visible{background:#161C28;outline:none}
-.mp-mark{grid-row:span 2;color:#E2E8F4;font-size:10px;line-height:1.4}
+.mp-mark{grid-row:span 2;color:#C8D0DF;font-size:11px;line-height:1.4}
 .mp-mark.mem{color:var(--gold);font-size:12px}
 .mp-nm{font-family:var(--serif);font-size:14px;line-height:1.2;color:#F6F4EF}
 .mp-meta{grid-column:2;font-family:var(--mono);font-size:10px;color:#8E94A0;letter-spacing:.03em;font-variant-numeric:tabular-nums}
 .map-reset{position:absolute;z-index:690;right:12px;bottom:12px;background:rgba(16,21,32,.92);border:1px solid #2F3A4F;border-radius:9999px;color:#F6F4EF;font-family:var(--sans);font-size:.78rem;font-weight:500;padding:8px 14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:border-color .18s ease,color .18s ease}
 .map-reset:hover{border-color:var(--gold);color:var(--gold)}
 .map-reset[hidden]{display:none}
+/* SVG map markers: gold circle = named officer, silver diamond = beyond */
+.mk{background:transparent;border:0}
+.mk-svg{display:block;overflow:visible;transition:transform .15s ease}
+.mk.hl .mk-svg{transform:scale(1.32)}
+.mk-mem.hl circle{stroke:#F4E4B0}
+.mk-beyond.hl rect{stroke:#FFFFFF}
 /* clickable region name + clickable record field */
 .spot-pan{cursor:pointer}
 .spot-pan:hover{color:#F6F4EF}
+/* record gaps toggle + bands */
+.gaprow{margin:.1rem 0 .85rem}
+.gapbtn{font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.gapbtn:hover,.gapbtn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.gapnote{display:none;background:#E4DEC9;border:1px solid var(--line);border-left:3px solid #7C8596;border-radius:6px;padding:12px 15px;font-size:.92rem;line-height:1.55;color:#3A4152;margin:0 0 1.1rem}
+.gapnote .gapmark{color:#7C8596;margin-right:6px}
+.show-gaps .gapnote{display:block}
+.drawer-gap{display:block;background:#1B2333;border:1px solid #2A3346;border-left:3px solid #7C8596;border-radius:6px;padding:11px 13px;font-size:13px;line-height:1.5;color:#C7CEDC;margin:0 0 18px}
+.drawer-gap .gapmark{color:#9AA3B4;margin-right:6px}
+.page-gap{background:#E4DEC9;border:1px solid var(--line);border-left:3px solid #7C8596;border-radius:6px;padding:12px 15px;font-size:.95rem;line-height:1.55;color:#3A4152;margin:0 0 1.4rem}
+.page-gap .gapmark{color:#7C8596;margin-right:6px}
 .rec-link{appearance:none;background:transparent;border:none;padding:0;color:inherit;font:inherit;cursor:pointer;border-bottom:1px dashed rgba(212,175,90,.5);transition:color .15s ease,border-color .15s ease}
 .rec-link:hover,.rec-link:focus-visible{color:var(--gold);border-bottom-color:var(--gold);outline:none}
 
@@ -195,7 +212,7 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 .spot li a{color:var(--muted)}
 .spot li a:hover,#regions a.hl{color:var(--ink)}
 .spot .st{color:var(--gold);margin-right:7px}
-.spot .dt{color:var(--muted);margin-right:7px}
+.spot .dt{color:#C8D0DF;margin-right:7px}
 
 /* statecraft pillars */
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(18px,2.4vw,30px);margin-top:28px}
@@ -346,7 +363,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 .scard-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,15,.94) 0%,rgba(8,10,15,.55) 55%,transparent 100%)}
 .scard-inner{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
 .scard-mark{position:absolute;top:12px;left:14px;font-size:16px;color:var(--gold);line-height:1}
-.scard.archive .scard-mark{font-size:12px;color:#9EA7B8}
+.scard.archive .scard-mark{font-size:12px;color:#C8D0DF}
 .scard-name{position:relative;font-family:var(--serif);font-size:14px;line-height:1.12;color:#F6F4EF;margin-bottom:5px;overflow-wrap:break-word}
 .scard-meta{position:relative;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:#B8C0D0}
 .stage-hint{text-align:center;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:16px 0 0}

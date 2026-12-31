@@ -79,6 +79,16 @@
     else { try { var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); } catch (_) {} }
   });
 
+  // record gaps toggle: surfaces the verified unnamed-stars note (and any figure recordGap)
+  var gapbtn = document.getElementById('gapbtn');
+  if (gapbtn) {
+    gapbtn.addEventListener('click', function () {
+      var on = document.documentElement.classList.toggle('show-gaps');
+      gapbtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      gapbtn.textContent = on ? 'Standard view' : 'Highlight record gaps';
+    });
+  }
+
   // convergence band: draw the triangle on entry, then start ambient motion
   var cv = document.getElementById('converge');
   if (cv) {

@@ -13,7 +13,7 @@
 
   function cardHTML(f) {
     var cls = 'scard' + (f.memorial ? '' : ' archive');
-    var mark = f.memorial ? '\u2605' : '\u2022';
+    var mark = f.memorial ? '\u2605' : '\u25C6';
     var img = P[f.slug] ? '<div class="scard-img" style="background-image:url(' + esc(P[f.slug]) + ')"></div>' : '';
     return '<div class="' + cls + '" data-s="' + esc(f.slug) + '">' + img +
       '<div class="scard-inner">' +
