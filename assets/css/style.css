@@ -143,16 +143,16 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 .empty-state button{background:var(--gold);color:#14171D;border:none;border-radius:9999px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;margin-left:8px;cursor:pointer}
 
 /* map */
-#starmap{position:relative;isolation:isolate;z-index:1;height:clamp(460px,60vh,640px);border:1px solid var(--line);border-radius:var(--rc);margin-top:6px;background:#090D16}
-.leaflet-container{background:#0b0d12;font-family:var(--sans)}
-.leaflet-tooltip.spy-tt{background:#101520;color:#F6F4EF;border:1px solid #232B3B;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);padding:8px 11px;line-height:1.45}
-.leaflet-tooltip.spy-tt strong{font-family:var(--serif);font-size:14px}
-.leaflet-tooltip.spy-tt .tt-meta{font-family:var(--mono);font-size:10.5px;color:#B8C0D0;letter-spacing:.03em}
-.leaflet-tooltip.spy-tt .tt-cls{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+#starmap{position:relative;isolation:isolate;z-index:1;height:clamp(460px,60vh,640px);border:1px solid var(--line);border-radius:var(--rc);margin-top:6px;background:#070A11}
+.leaflet-container{background:#070A11;font-family:var(--sans)}
+.leaflet-interactive{transition:fill .18s ease,stroke .18s ease}
+.leaflet-tooltip.spy-tt{background:#0E121B;color:#F6F4EF;border:1px solid #2F3A4F;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.55);padding:8px 12px;line-height:1.4}
+.leaflet-tooltip.spy-tt strong{display:block;font-family:var(--serif);font-size:14px;margin-bottom:2px}
+.leaflet-tooltip.spy-tt .tt-meta{display:block;font-family:var(--mono);font-size:10.5px;color:#B8C0D0;letter-spacing:.03em;font-variant-numeric:tabular-nums}
 .leaflet-tooltip.spy-tt::before{display:none}
-.leaflet-bar{border:1px solid #2A3244;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.leaflet-bar a,.leaflet-bar a:hover{background:#101520;color:#F6F4EF;border-bottom:1px solid #2A3244}
-.leaflet-bar a:hover{background:#161C28;color:var(--gold)}
+.leaflet-bar{border:1px solid #2F3A4F;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.leaflet-bar a,.leaflet-bar a:hover{background:#101520;color:#F6F4EF;border-bottom:1px solid #2F3A4F}
+.leaflet-bar a:hover{background:#101520;color:#D4AF5A}
 .leaflet-control-attribution{background:rgba(8,10,15,.72)!important;color:#8E94A0!important;font-size:10px;border-radius:8px 0 0 0}
 .leaflet-control-attribution a{color:#8E94A0!important}
 
@@ -339,34 +339,79 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 /* ===== tabular numerals for years, counts, dates (Phase 5 §1) ===== */
 .idx-meta,.vt-yr,.vt-when,.count-badge,.fb-count,.essay-tag,.drawer-meta,.meta,.tt-meta,.kicker .n,.spytitle .yr,.years{font-variant-numeric:tabular-nums}
 
-/* ===== convergence band + archive steps (Phase 5 §6) ===== */
-.converge{margin:14px 0 36px}
-.converge-svg{display:block;width:100%;max-width:600px;height:auto;margin:4px auto 0}
-.cv-vertices circle{fill:var(--gold)}
-.cv-vertices text{font-family:var(--serif);font-size:19px;fill:var(--ink)}
-.cv-ring{fill:rgba(8,10,15,.55);stroke:var(--gold);stroke-width:1.5}
-.cv-word{font-family:var(--serif);font-style:italic;font-size:26px;fill:var(--gold)}
-.converge-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:760px;margin:10px auto 0}
-.cv-axis{text-align:center}
-.cv-axis .cv-h{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold);margin-bottom:5px}
-.cv-axis .cv-sub{color:var(--muted);font-size:13.5px;line-height:1.5}
-.converge-note{max-width:62ch;margin:20px auto 0;text-align:center;color:var(--ink);font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.5}
+/* ===== convergence band (Phase 6 §2) ===== */
+.converge{margin:18px 0 38px}
+.converge-svg{display:block;width:100%;max-width:580px;height:auto;margin:6px auto 4px;overflow:visible}
 
-/* draw-in animation (gated on .js so no-JS shows the final state) */
-.js .cv-line{stroke-dasharray:470;stroke-dashoffset:470}
-.js .cv-ring{stroke-dasharray:302;stroke-dashoffset:302}
+.cv-edge{stroke:rgba(212,175,90,.26);stroke-width:1}
+.cv-spoke{stroke:rgba(212,175,90,.22);stroke-width:1.25;transition:stroke .2s ease,stroke-width .2s ease,stroke-opacity .2s ease}
+.cv-verts circle{fill:var(--gold);transition:r .2s ease,fill .2s ease}
+.cv-verts text{font-family:var(--serif);font-size:18px;fill:var(--ink)}
+.cv-v{cursor:pointer}
+.cv-ring{fill:rgba(8,10,15,.5);stroke:var(--gold);stroke-width:1.5;transition:stroke-width .25s ease,stroke .25s ease}
+.cv-word{font-family:var(--serif);font-style:italic;font-size:25px;fill:var(--gold);transition:fill .25s ease}
+.cv-pulse-ring{fill:none;stroke:var(--gold);stroke-width:1.25;opacity:0;transform-box:fill-box;transform-origin:center}
+.cv-pulse{fill:var(--gold);opacity:0}
+
+/* draw-in (gated on .js so no-JS shows the final state) */
+.js .cv-edge{stroke-dasharray:420;stroke-dashoffset:420}
+.js .cv-spoke{opacity:0}
+.js .cv-ring{stroke-dasharray:300;stroke-dashoffset:300}
 .js .cv-word{opacity:0}
-.converge.in .cv-line{animation:cvdraw 1.05s cubic-bezier(.22,1,.36,1) forwards}
-.converge.in .cv-line:nth-child(2){animation-delay:.16s}
-.converge.in .cv-line:nth-child(3){animation-delay:.32s}
-.converge.in .cv-ring{animation:cvdraw 0.85s cubic-bezier(.22,1,.36,1) 1.0s forwards}
-.converge.in .cv-word{animation:cvfade .6s ease 1.3s forwards}
+.converge.in .cv-edge{animation:cvdraw 1s cubic-bezier(.22,1,.36,1) forwards}
+.converge.in .cv-edge:nth-child(2){animation-delay:.14s}
+.converge.in .cv-edge:nth-child(3){animation-delay:.28s}
+.converge.in .cv-spoke{animation:cvfade .7s ease .5s forwards}
+.converge.in .cv-ring{animation:cvdraw .8s cubic-bezier(.22,1,.36,1) .85s forwards}
+.converge.in .cv-word{animation:cvfade .6s ease 1.15s forwards}
+
+/* ambient motion once converged (.live added by JS ~1.5s after reveal) */
+.converge.live .cv-pulse--h{animation:cvTravelH 2.9s linear infinite}
+.converge.live .cv-pulse--d{animation:cvTravelD 2.9s linear infinite}
+.converge.live .cv-pulse--n{animation:cvTravelN 2.9s linear infinite}
+.converge.live .cv-pulse.b{animation-delay:1.45s}
+.converge.live .cv-pulse-ring{animation:cvFocal 3.2s ease-out infinite}
+.converge.live .cv-v:nth-of-type(1) circle{animation:cvVert 3.4s ease-in-out infinite}
+.converge.live .cv-v:nth-of-type(2) circle{animation:cvVert 3.4s ease-in-out .9s infinite}
+.converge.live .cv-v:nth-of-type(3) circle{animation:cvVert 3.4s ease-in-out 1.8s infinite}
+
 @keyframes cvdraw{to{stroke-dashoffset:0}}
 @keyframes cvfade{to{opacity:1}}
+@keyframes cvTravelH{0%{transform:translate(0,0);opacity:0}14%{opacity:1}82%{opacity:.85}100%{transform:translate(0,224px);opacity:0}}
+@keyframes cvTravelD{0%{transform:translate(0,0);opacity:0}14%{opacity:1}82%{opacity:.85}100%{transform:translate(200px,-130px);opacity:0}}
+@keyframes cvTravelN{0%{transform:translate(0,0);opacity:0}14%{opacity:1}82%{opacity:.85}100%{transform:translate(-200px,-130px);opacity:0}}
+@keyframes cvFocal{0%{transform:scale(1);opacity:.5}72%{opacity:0}100%{transform:scale(1.85);opacity:0}}
+@keyframes cvVert{0%,100%{opacity:1}50%{opacity:.68}}
+
+/* interactive focus: hover or click a vertex / pillar */
+.converge[data-hot] .cv-word{fill:#F0DCA0}
+.converge[data-hot] .cv-ring{stroke-width:2.4;stroke:#F0DCA0}
+.converge[data-hot] .cv-spoke{stroke-opacity:.32}
+.converge[data-hot="history"] .cv-spoke[data-axis="history"],
+.converge[data-hot="diplomacy"] .cv-spoke[data-axis="diplomacy"],
+.converge[data-hot="human"] .cv-spoke[data-axis="human"]{stroke-opacity:1;stroke:var(--gold);stroke-width:2.6}
+.converge[data-hot="history"] .cv-v[data-axis="history"] circle,
+.converge[data-hot="diplomacy"] .cv-v[data-axis="diplomacy"] circle,
+.converge[data-hot="human"] .cv-v[data-axis="human"] circle{r:6.5;fill:#F4E4B0}
+
+/* pillar cards under the triangle */
+.converge-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:24px auto 0}
+.cv-axis{appearance:none;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.cv-axis:hover{border-color:var(--gold);transform:translateY(-2px)}
+.converge[data-hot="history"] .cv-axis[data-axis="history"],
+.converge[data-hot="diplomacy"] .cv-axis[data-axis="diplomacy"],
+.converge[data-hot="human"] .cv-axis[data-axis="human"]{border-color:var(--gold);background:var(--elev)}
+.cv-axis .cv-h{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold);margin-bottom:8px}
+.cv-axis .cv-d{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+.converge-note{max-width:60ch;margin:26px auto 0;text-align:center;color:var(--ink);font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.5}
+@media(max-width:680px){.converge-legend{grid-template-columns:1fr;max-width:460px}}
+
 @media (prefers-reduced-motion: reduce){
-  .js .cv-line,.js .cv-ring{stroke-dashoffset:0}
-  .js .cv-word{opacity:1}
-  .converge.in .cv-line,.converge.in .cv-ring,.converge.in .cv-word{animation:none}
+  .js .cv-edge,.js .cv-ring{stroke-dashoffset:0}
+  .js .cv-spoke,.js .cv-word{opacity:1}
+  .converge .cv-edge,.converge .cv-spoke,.converge .cv-ring,.converge .cv-word,
+  .converge .cv-pulse,.converge .cv-pulse-ring,.converge .cv-v circle{animation:none!important}
+  .cv-pulse,.cv-pulse-ring{opacity:0}
 }
 
 /* 4-step archive walkthrough */

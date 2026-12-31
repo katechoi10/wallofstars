@@ -31,14 +31,15 @@
 
   // ---------------- map ----------------
   function markerStyle(f, on) {
-    var mem = !!f.memorial, fill = mem ? '#D4AF5A' : '#CBD2DF';
+    var mem = !!f.memorial, fill = mem ? '#D4AF5A' : '#E2E8F4';
     return {
       pane: 'markers',
       radius: (mem ? 6.5 : 5.5) + (on ? 3 : 0),
-      color: on ? '#ECD79B' : '#080A0F',
-      weight: on ? 3 : 2,
+      color: on ? (mem ? '#F4E4B0' : '#FFFFFF') : '#070A11',
+      weight: on ? 3 : 1.5,
       fillColor: fill,
-      fillOpacity: 1
+      fillOpacity: 1,
+      opacity: 1
     };
   }
   function highlight(slug, on) {
@@ -48,17 +49,64 @@
     if (link) link.classList.toggle('hl', on);
   }
 
+  // split any polygon ring that jumps across the antimeridian, so no land
+  // polygon smears a horizontal band across the map; drop stray slivers
+  function fixAntimeridian(gj) {
+    function crosses(ring) {
+      for (var i = 1; i < ring.length; i++) { if (Math.abs(ring[i][0] - ring[i - 1][0]) > 180) return true; }
+      return false;
+    }
+    function cut(ring) {
+      var segs = [], cur = [ring[0]];
+      for (var i = 1; i < ring.length; i++) {
+        var a = ring[i - 1], b = ring[i], d = b[0] - a[0];
+        if (Math.abs(d) > 180) {
+          var sign = a[0] > 0 ? 1 : -1, bAdj = b[0] + (b[0] < 0 ? 360 : -360);
+          var t = (sign * 180 - a[0]) / (bAdj - a[0]), lat = a[1] + t * (b[1] - a[1]);
+          cur.push([sign * 180, lat]); segs.push(cur); cur = [[-sign * 180, lat], b];
+        } else cur.push(b);
+      }
+      segs.push(cur);
+      return segs.filter(function (s) {
+        var lo = 180, hi = -180; s.forEach(function (p) { if (p[0] < lo) lo = p[0]; if (p[0] > hi) hi = p[0]; });
+        return s.length > 2 && (hi - lo) <= 180;
+      });
+    }
+    (gj.features || []).forEach(function (ft) {
+      var g = ft.geometry; if (!g) return;
+      if (g.type === 'Polygon' && g.coordinates.some(crosses)) {
+        var pieces = [];
+        g.coordinates.forEach(function (r) { cut(r).forEach(function (x) { pieces.push([x]); }); });
+        g.type = 'MultiPolygon'; g.coordinates = pieces;
+      } else if (g.type === 'MultiPolygon') {
+        var mp = [];
+        g.coordinates.forEach(function (poly) {
+          if (!poly.some(crosses)) { mp.push(poly); return; }
+          poly.forEach(function (r) { cut(r).forEach(function (x) { mp.push([x]); }); });
+        });
+        g.coordinates = mp;
+      }
+    });
+    return gj;
+  }
+
   function buildMap() {
     if (!mapEl || !window.L) return;
-    map = L.map('starmap', { scrollWheelZoom: false, minZoom: 2, maxZoom: 7, worldCopyJump: false, maxBounds: [[-82, -180], [82, 180]], maxBoundsViscosity: 0.7 }).setView([28, 48], 2);
+    map = L.map('starmap', { scrollWheelZoom: false, minZoom: 2, maxZoom: 7, worldCopyJump: false, maxBounds: [[-60, -180], [84, 180]], maxBoundsViscosity: 1.0 }).setView([30, 40], 2);
     map.createPane('markers'); map.getPane('markers').style.zIndex = 650;
     fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
       .then(function (r) { return r.json(); })
       .then(function (topo) {
-        if (window.topojson) {
-          var gj = topojson.feature(topo, topo.objects.countries);
-          L.geoJSON(gj, { interactive: false, noWrap: true, style: { color: '#334057', weight: .75, fillColor: '#161C28', fillOpacity: 1 } }).addTo(map);
-        }
+        if (!window.topojson) return;
+        var gj = fixAntimeridian(topojson.feature(topo, topo.objects.countries));
+        L.geoJSON(gj, {
+          noWrap: true,
+          style: function () { return { color: '#3B4963', weight: 0.8, fillColor: '#1B2332', fillOpacity: 1 }; },
+          onEachFeature: function (feat, layer) {
+            layer.on('mouseover', function () { layer.setStyle({ fillColor: '#222C3E', color: '#4A5A78' }); });
+            layer.on('mouseout', function () { layer.setStyle({ fillColor: '#1B2332', color: '#3B4963' }); });
+          }
+        }).addTo(map);
       }).catch(function () {});
 
     // fan out figures that share a city so every pin stays individually clickable
@@ -79,12 +127,10 @@
         lon += Math.cos(ang) * rr / Math.max(0.35, Math.cos(f.lat * Math.PI / 180));
       }
       var m = L.circleMarker([lat, lon], markerStyle(f, false)).addTo(map);
-      var cls = f.memorial ? '\u2605 Memorial Wall' : '\u2022 Wider archive';
       m.bindTooltip(
-        '<strong>' + esc(f.name) + '</strong><br>' +
-        '<span class="tt-meta">' + esc(endash(f.years)) + (f.years && f.region ? ' \u00b7 ' : '') + esc(f.region || '') + '</span><br>' +
-        '<span class="tt-cls">' + cls + '</span>',
-        { direction: 'top', offset: [0, -6], className: 'spy-tt' });
+        '<strong>' + esc(f.name) + '</strong>' +
+        '<span class="tt-meta">' + esc(endash(f.years)) + (f.years && f.region ? ' \u00b7 ' : '') + esc(f.region || '') + '</span>',
+        { direction: 'top', offset: [0, -8], className: 'spy-tt', opacity: 1 });
       m.on('click', function () { openDrawer(f.slug); });
       m.on('mouseover', function () { highlight(f.slug, true); });
       m.on('mouseout', function () { highlight(f.slug, false); });

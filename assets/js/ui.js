@@ -45,17 +45,35 @@
     tick();
   }
 
-  // convergence band: draw the triangle when it enters the viewport
+  // convergence band: draw the triangle on entry, then start ambient motion
   var cv = document.getElementById('converge');
   if (cv) {
+    var cvReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cvActivate = function () {
+      cv.classList.add('in');
+      if (!cvReduce) setTimeout(function () { cv.classList.add('live'); }, 1500);
+    };
     if ('IntersectionObserver' in window) {
       var cio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { cv.classList.add('in'); cio.disconnect(); } });
+        es.forEach(function (e) { if (e.isIntersecting) { cvActivate(); cio.disconnect(); } });
       }, { threshold: 0.3 });
       cio.observe(cv);
     } else {
-      cv.classList.add('in');
+      cvActivate();
     }
+
+    // interactive focus: hover a vertex or pillar to light its axis; click to pin
+    var cvHot = null, cvStuck = false;
+    var cvSet = function (ax) { if (ax) cv.setAttribute('data-hot', ax); else cv.removeAttribute('data-hot'); };
+    Array.prototype.forEach.call(cv.querySelectorAll('.cv-v, .cv-axis'), function (el) {
+      var ax = el.getAttribute('data-axis');
+      el.addEventListener('mouseenter', function () { if (!cvStuck) cvSet(ax); });
+      el.addEventListener('mouseleave', function () { if (!cvStuck) cvSet(null); });
+      el.addEventListener('click', function () {
+        if (cvStuck && cvHot === ax) { cvStuck = false; cvHot = null; cvSet(null); }
+        else { cvStuck = true; cvHot = ax; cvSet(ax); }
+      });
+    });
   }
 
   // reveal timeline entries on scroll
