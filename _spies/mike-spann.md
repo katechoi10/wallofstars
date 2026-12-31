@@ -5,7 +5,9 @@ role: "Paramilitary officer · Afghanistan"
 region: "Afghanistan"
 service: "CIA"
 memorial: true
+date: 2001
 tags: ["Afghanistan"]
+events: ["war-in-afghanistan", "sept-11"]
 lat: 36.7
 lon: 67.11
 sources:

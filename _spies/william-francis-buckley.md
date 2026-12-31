@@ -5,7 +5,9 @@ role: "Station chief · Beirut"
 region: "Middle East"
 service: "CIA"
 memorial: true
+date: 1985
 tags: ["Lebanon", "Captivity"]
+events: ["lebanon-beirut", "cold-war"]
 lat: 33.78
 lon: 35.6
 sources:

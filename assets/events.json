@@ -1,0 +1,532 @@
+[
+ {
+  "slug": "world-war-ii",
+  "name": "World War II",
+  "kind": "era",
+  "year": 1939,
+  "when": "1939-1945",
+  "region": "Global",
+  "spies": [
+   {
+    "name": "Richard Sorge",
+    "slug": "richard-sorge",
+    "url": "/spies/richard-sorge/",
+    "date": 1941,
+    "memorial": false
+   },
+   {
+    "name": "John Cairncross",
+    "slug": "john-cairncross",
+    "url": "/spies/john-cairncross/",
+    "date": 1943,
+    "memorial": false
+   },
+   {
+    "name": "Virginia Hall",
+    "slug": "virginia-hall",
+    "url": "/spies/virginia-hall/",
+    "date": 1944,
+    "memorial": false
+   },
+   {
+    "name": "Theodore Hall",
+    "slug": "theodore-hall",
+    "url": "/spies/theodore-hall/",
+    "date": 1945,
+    "memorial": false
+   },
+   {
+    "name": "Klaus Fuchs",
+    "slug": "klaus-fuchs",
+    "url": "/spies/klaus-fuchs/",
+    "date": 1950,
+    "memorial": false
+   },
+   {
+    "name": "Anthony Blunt",
+    "slug": "anthony-blunt",
+    "url": "/spies/anthony-blunt/",
+    "date": 1951,
+    "memorial": false
+   }
+  ],
+  "end": 1945
+ },
+ {
+  "slug": "bletchley-ultra",
+  "name": "Bletchley Park and Ultra",
+  "kind": "era",
+  "year": 1939,
+  "when": "1939-1945",
+  "region": "United Kingdom",
+  "spies": [
+   {
+    "name": "John Cairncross",
+    "slug": "john-cairncross",
+    "url": "/spies/john-cairncross/",
+    "date": 1943,
+    "memorial": false
+   }
+  ],
+  "end": 1945
+ },
+ {
+  "slug": "operation-barbarossa",
+  "name": "Operation Barbarossa",
+  "kind": "event",
+  "year": 1941,
+  "when": "June 1941",
+  "region": "Eastern Europe",
+  "spies": [
+   {
+    "name": "Richard Sorge",
+    "slug": "richard-sorge",
+    "url": "/spies/richard-sorge/",
+    "date": 1941,
+    "memorial": false
+   }
+  ]
+ },
+ {
+  "slug": "pearl-harbor",
+  "name": "Attack on Pearl Harbor",
+  "kind": "event",
+  "year": 1941,
+  "when": "December 1941",
+  "region": "Pacific",
+  "spies": [
+   {
+    "name": "Richard Sorge",
+    "slug": "richard-sorge",
+    "url": "/spies/richard-sorge/",
+    "date": 1941,
+    "memorial": false
+   }
+  ]
+ },
+ {
+  "slug": "soe-france",
+  "name": "SOE and the French Resistance",
+  "kind": "era",
+  "year": 1941,
+  "when": "1941-1944",
+  "region": "France",
+  "spies": [
+   {
+    "name": "Virginia Hall",
+    "slug": "virginia-hall",
+    "url": "/spies/virginia-hall/",
+    "date": 1944,
+    "memorial": false
+   }
+  ],
+  "end": 1944
+ },
+ {
+  "slug": "german-soviet-war",
+  "name": "German-Soviet War",
+  "kind": "era",
+  "year": 1941,
+  "when": "1941-1945",
+  "region": "Eastern Europe",
+  "spies": [
+   {
+    "name": "Richard Sorge",
+    "slug": "richard-sorge",
+    "url": "/spies/richard-sorge/",
+    "date": 1941,
+    "memorial": false
+   },
+   {
+    "name": "John Cairncross",
+    "slug": "john-cairncross",
+    "url": "/spies/john-cairncross/",
+    "date": 1943,
+    "memorial": false
+   }
+  ],
+  "end": 1945
+ },
+ {
+  "slug": "manhattan-project",
+  "name": "The Manhattan Project",
+  "kind": "era",
+  "year": 1942,
+  "when": "1942-1945",
+  "region": "United States",
+  "spies": [
+   {
+    "name": "Theodore Hall",
+    "slug": "theodore-hall",
+    "url": "/spies/theodore-hall/",
+    "date": 1945,
+    "memorial": false
+   },
+   {
+    "name": "Klaus Fuchs",
+    "slug": "klaus-fuchs",
+    "url": "/spies/klaus-fuchs/",
+    "date": 1950,
+    "memorial": false
+   }
+  ],
+  "end": 1945
+ },
+ {
+  "slug": "battle-of-kursk",
+  "name": "Battle of Kursk",
+  "kind": "event",
+  "year": 1943,
+  "when": "July 1943",
+  "region": "Eastern Europe",
+  "spies": [
+   {
+    "name": "John Cairncross",
+    "slug": "john-cairncross",
+    "url": "/spies/john-cairncross/",
+    "date": 1943,
+    "memorial": false
+   }
+  ]
+ },
+ {
+  "slug": "cold-war",
+  "name": "The Cold War",
+  "kind": "era",
+  "year": 1947,
+  "when": "1947-1991",
+  "region": "Global",
+  "spies": [
+   {
+    "name": "Douglas Mackiernan",
+    "slug": "douglas-mackiernan",
+    "url": "/spies/douglas-mackiernan/",
+    "date": 1950,
+    "memorial": true
+   },
+   {
+    "name": "Hugh Francis Redmond",
+    "slug": "hugh-francis-redmond",
+    "url": "/spies/hugh-francis-redmond/",
+    "date": 1951,
+    "memorial": true
+   },
+   {
+    "name": "Guy Burgess",
+    "slug": "guy-burgess",
+    "url": "/spies/guy-burgess/",
+    "date": 1951,
+    "memorial": false
+   },
+   {
+    "name": "Donald Maclean",
+    "slug": "donald-maclean",
+    "url": "/spies/donald-maclean/",
+    "date": 1951,
+    "memorial": false
+   },
+   {
+    "name": "Kim Philby",
+    "slug": "kim-philby",
+    "url": "/spies/kim-philby/",
+    "date": 1963,
+    "memorial": false
+   },
+   {
+    "name": "Barbara Robbins",
+    "slug": "barbara-robbins",
+    "url": "/spies/barbara-robbins/",
+    "date": 1965,
+    "memorial": true
+   },
+   {
+    "name": "Richard Welch",
+    "slug": "richard-welch",
+    "url": "/spies/richard-welch/",
+    "date": 1975,
+    "memorial": true
+   },
+   {
+    "name": "Robert Ames",
+    "slug": "robert-ames",
+    "url": "/spies/robert-ames/",
+    "date": 1983,
+    "memorial": true
+   },
+   {
+    "name": "William Francis Buckley",
+    "slug": "william-francis-buckley",
+    "url": "/spies/william-francis-buckley/",
+    "date": 1985,
+    "memorial": true
+   }
+  ],
+  "end": 1991
+ },
+ {
+  "slug": "soviet-atomic-bomb",
+  "name": "Soviet Atomic Bomb",
+  "kind": "event",
+  "year": 1949,
+  "when": "August 1949",
+  "region": "Soviet Union",
+  "spies": [
+   {
+    "name": "Theodore Hall",
+    "slug": "theodore-hall",
+    "url": "/spies/theodore-hall/",
+    "date": 1945,
+    "memorial": false
+   },
+   {
+    "name": "Klaus Fuchs",
+    "slug": "klaus-fuchs",
+    "url": "/spies/klaus-fuchs/",
+    "date": 1950,
+    "memorial": false
+   },
+   {
+    "name": "Donald Maclean",
+    "slug": "donald-maclean",
+    "url": "/spies/donald-maclean/",
+    "date": 1951,
+    "memorial": false
+   },
+   {
+    "name": "Julius and Ethel Rosenberg",
+    "slug": "julius-and-ethel-rosenberg",
+    "url": "/spies/julius-and-ethel-rosenberg/",
+    "date": 1953,
+    "memorial": false
+   }
+  ]
+ },
+ {
+  "slug": "chinese-revolution",
+  "name": "Chinese Communist Revolution",
+  "kind": "event",
+  "year": 1949,
+  "when": "1949",
+  "region": "East Asia",
+  "spies": [
+   {
+    "name": "Douglas Mackiernan",
+    "slug": "douglas-mackiernan",
+    "url": "/spies/douglas-mackiernan/",
+    "date": 1950,
+    "memorial": true
+   },
+   {
+    "name": "Hugh Francis Redmond",
+    "slug": "hugh-francis-redmond",
+    "url": "/spies/hugh-francis-redmond/",
+    "date": 1951,
+    "memorial": true
+   }
+  ]
+ },
+ {
+  "slug": "cambridge-five-flight",
+  "name": "Flight of Burgess and Maclean",
+  "kind": "event",
+  "year": 1951,
+  "when": "May 1951",
+  "region": "United Kingdom",
+  "spies": [
+   {
+    "name": "Guy Burgess",
+    "slug": "guy-burgess",
+    "url": "/spies/guy-burgess/",
+    "date": 1951,
+    "memorial": false
+   },
+   {
+    "name": "Donald Maclean",
+    "slug": "donald-maclean",
+    "url": "/spies/donald-maclean/",
+    "date": 1951,
+    "memorial": false
+   },
+   {
+    "name": "Anthony Blunt",
+    "slug": "anthony-blunt",
+    "url": "/spies/anthony-blunt/",
+    "date": 1951,
+    "memorial": false
+   },
+   {
+    "name": "Kim Philby",
+    "slug": "kim-philby",
+    "url": "/spies/kim-philby/",
+    "date": 1963,
+    "memorial": false
+   }
+  ]
+ },
+ {
+  "slug": "rosenberg-case",
+  "name": "The Rosenberg Case",
+  "kind": "event",
+  "year": 1953,
+  "when": "1950-1953",
+  "region": "United States",
+  "spies": [
+   {
+    "name": "Klaus Fuchs",
+    "slug": "klaus-fuchs",
+    "url": "/spies/klaus-fuchs/",
+    "date": 1950,
+    "memorial": false
+   },
+   {
+    "name": "Julius and Ethel Rosenberg",
+    "slug": "julius-and-ethel-rosenberg",
+    "url": "/spies/julius-and-ethel-rosenberg/",
+    "date": 1953,
+    "memorial": false
+   }
+  ]
+ },
+ {
+  "slug": "vietnam-war",
+  "name": "The Vietnam War",
+  "kind": "era",
+  "year": 1955,
+  "when": "1955-1975",
+  "region": "Southeast Asia",
+  "spies": [
+   {
+    "name": "Barbara Robbins",
+    "slug": "barbara-robbins",
+    "url": "/spies/barbara-robbins/",
+    "date": 1965,
+    "memorial": true
+   }
+  ],
+  "end": 1975
+ },
+ {
+  "slug": "cuban-missile-crisis",
+  "name": "Cuban Missile Crisis",
+  "kind": "event",
+  "year": 1962,
+  "when": "October 1962",
+  "region": "Cuba",
+  "spies": []
+ },
+ {
+  "slug": "lebanon-beirut",
+  "name": "Beirut Bombings and Lebanon Hostage Crisis",
+  "kind": "era",
+  "year": 1982,
+  "when": "1982-1985",
+  "region": "Middle East",
+  "spies": [
+   {
+    "name": "Robert Ames",
+    "slug": "robert-ames",
+    "url": "/spies/robert-ames/",
+    "date": 1983,
+    "memorial": true
+   },
+   {
+    "name": "William Francis Buckley",
+    "slug": "william-francis-buckley",
+    "url": "/spies/william-francis-buckley/",
+    "date": 1985,
+    "memorial": true
+   }
+  ],
+  "end": 1985
+ },
+ {
+  "slug": "lockerbie",
+  "name": "Pan Am Flight 103 Bombing",
+  "kind": "event",
+  "year": 1988,
+  "when": "December 1988",
+  "region": "Scotland",
+  "spies": [
+   {
+    "name": "Matthew Gannon",
+    "slug": "matthew-gannon",
+    "url": "/spies/matthew-gannon/",
+    "date": 1988,
+    "memorial": true
+   }
+  ]
+ },
+ {
+  "slug": "sept-11",
+  "name": "September 11 Attacks",
+  "kind": "event",
+  "year": 2001,
+  "when": "September 2001",
+  "region": "United States",
+  "spies": [
+   {
+    "name": "Mike Spann",
+    "slug": "mike-spann",
+    "url": "/spies/mike-spann/",
+    "date": 2001,
+    "memorial": true
+   }
+  ]
+ },
+ {
+  "slug": "war-in-afghanistan",
+  "name": "The War in Afghanistan",
+  "kind": "era",
+  "year": 2001,
+  "when": "2001-2021",
+  "region": "Afghanistan",
+  "spies": [
+   {
+    "name": "Mike Spann",
+    "slug": "mike-spann",
+    "url": "/spies/mike-spann/",
+    "date": 2001,
+    "memorial": true
+   },
+   {
+    "name": "Jennifer Matthews",
+    "slug": "jennifer-matthews",
+    "url": "/spies/jennifer-matthews/",
+    "date": 2009,
+    "memorial": true
+   },
+   {
+    "name": "Elizabeth Hanson",
+    "slug": "elizabeth-hanson",
+    "url": "/spies/elizabeth-hanson/",
+    "date": 2009,
+    "memorial": true
+   }
+  ],
+  "end": 2021
+ },
+ {
+  "slug": "benghazi",
+  "name": "2012 Benghazi Attack",
+  "kind": "event",
+  "year": 2012,
+  "when": "September 2012",
+  "region": "Libya",
+  "spies": [
+   {
+    "name": "Tyrone S. Woods",
+    "slug": "tyrone-s-woods",
+    "url": "/spies/tyrone-s-woods/",
+    "date": 2012,
+    "memorial": true
+   },
+   {
+    "name": "Glen A. Doherty",
+    "slug": "glen-a-doherty",
+    "url": "/spies/glen-a-doherty/",
+    "date": 2012,
+    "memorial": true
+   }
+  ]
+ }
+]

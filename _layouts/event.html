@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="section">
+  <div class="wrap narrow">
+    <p class="backlink"><a href="{{ '/#timeline' | relative_url }}">&larr; Timeline</a></p>
+    <div class="meta">{{ page.when }}{% if page.kind == "era" %} &middot; era{% endif %}{% if page.region %} &middot; {{ page.region }}{% endif %}</div>
+    <h1 class="spytitle">{{ page.name }}</h1>
+
+    <div class="profilebody">
+      {{ content }}
+    </div>
+
+    {% assign linked = site.spies | where_exp: "s", "s.events contains page.slug" | sort: "date" %}
+    {% if linked.size > 0 %}
+    <div class="eventspies"><span class="lbl">On this wall</span>
+      <ul>
+      {% for s in linked %}
+        <li><a href="{{ s.url | relative_url }}">{{ s.name }}</a>{% if s.date %} <span class="yr">{{ s.date }}</span>{% endif %}{% if s.role %} &mdash; {{ s.role }}{% endif %}</li>
+      {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</article>

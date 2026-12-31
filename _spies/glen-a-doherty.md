@@ -5,7 +5,9 @@ role: "Security officer · Benghazi"
 region: "North Africa"
 service: "CIA"
 memorial: true
+date: 2012
 tags: ["Libya", "Benghazi"]
+events: ["benghazi"]
 lat: 32.02
 lon: 20.18
 sources:

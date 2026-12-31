@@ -5,7 +5,9 @@ role: "Manhattan Project physicist · Los Alamos"
 region: "United States"
 service: "NKVD / KGB"
 memorial: false
+date: 1945
 tags: ["Soviet Union", "Atomic Spies"]
+events: ["world-war-ii", "manhattan-project", "soviet-atomic-bomb"]
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Theodore_Hall"

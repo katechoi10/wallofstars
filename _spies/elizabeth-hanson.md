@@ -5,7 +5,9 @@ role: "Targeting analyst · Kabul"
 region: "Afghanistan"
 service: "CIA"
 memorial: true
+date: 2009
 tags: ["Afghanistan", "Khost"]
+events: ["war-in-afghanistan"]
 lat: 33.22
 lon: 70.05
 sources:

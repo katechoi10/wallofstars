@@ -7,6 +7,9 @@ collections:
   spies:
     output: true
     permalink: /spies/:name/
+  events:
+    output: true
+    permalink: /events/:name/
 
 defaults:
   - scope:
@@ -14,6 +17,11 @@ defaults:
       type: spies
     values:
       layout: spy
+  - scope:
+      path: ""
+      type: events
+    values:
+      layout: event
 
 # Keep Jekyll from processing these
 exclude:

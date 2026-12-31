@@ -5,12 +5,18 @@ role: "MI6 / Soviet mole · United Kingdom"
 region: "Europe"
 service: "NKVD / KGB"
 memorial: false
+date: 1963
 tags: ["Soviet Union", "Cambridge Five", "Double agent", "Defector"]
+events: ["cambridge-five-flight", "cold-war"]
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Kim_Philby"
   - label: "EBSCO"
     url: "https://www.ebsco.com/research-starters/history/kim-philby/"
+culture:
+  - work: "Cambridge Spies (2003)"
+    note: "The BBC miniseries on the ring, with Toby Stephens as Philby. Philby's betrayal is also widely seen as an influence on John le Carre's Cold War fiction, including Tinker Tailor Soldier Spy."
+    url: "https://www.imdb.com/title/tt0346223/"
 ---
 
 A senior British MI6 officer and the most prominent of the Cambridge Five, who passed secrets to the Soviet Union for decades from inside British intelligence. Exposed in 1963, he defected to the USSR, where he lived until his death in 1988.

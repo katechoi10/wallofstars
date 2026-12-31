@@ -5,7 +5,9 @@ role: "Chief of base · Khost"
 region: "Afghanistan"
 service: "CIA"
 memorial: true
+date: 2009
 tags: ["Afghanistan", "Khost"]
+events: ["war-in-afghanistan"]
 lat: 33.4
 lon: 69.85
 sources:

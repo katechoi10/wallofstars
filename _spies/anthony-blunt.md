@@ -5,12 +5,18 @@ role: "MI5 / art historian · United Kingdom"
 region: "Europe"
 service: "NKVD / KGB"
 memorial: false
+date: 1951
 tags: ["Soviet Union", "Cambridge Five"]
+events: ["world-war-ii", "cambridge-five-flight"]
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Anthony_Blunt"
   - label: "UK National Archives"
     url: "https://www.nationalarchives.gov.uk/explore-the-collection/stories/anthony-blunt-confession/"
+culture:
+  - work: "The Crown (2019)"
+    note: "Played by Samuel West in the Season 3 opener 'Olding', which dramatizes his exposure as the Queen's art adviser and a Soviet spy."
+    url: "https://www.imdb.com/title/tt7871786/"
 ---
 
 A distinguished British art historian and Surveyor of the Queen's Pictures who spied for the Soviet Union, chiefly during his wartime service in MI5. He confessed secretly in 1964 in exchange for immunity; his role stayed hidden until Prime Minister Margaret Thatcher named him in Parliament in 1979, after which he was stripped of his knighthood.

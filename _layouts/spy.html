@@ -21,6 +21,16 @@ layout: default
     <div class="trivia"><span class="lbl">Trivia</span>{{ page.trivia }}</div>
     {% endif %}
 
+    {% if page.culture %}
+    <div class="culture"><span class="lbl">In popular culture</span>
+      <ul>
+      {% for c in page.culture %}
+        <li>{% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.work }}</a>{% else %}{{ c.work }}{% endif %}{% if c.note %} &mdash; {{ c.note }}{% endif %}</li>
+      {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
     {% if page.sources %}
     <div class="refs"><span class="lbl">Sources</span>
       {% for src in page.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.label }}</a>{% endfor %}
