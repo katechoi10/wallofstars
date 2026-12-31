@@ -31,8 +31,15 @@ People sometimes reach for "quadruple agent," and counterintelligence theory doe
 
 The triple agent is the sharpest version of the lesson from the double-agent primer: the most devastating thing a penetration does is not the secrets it steals but the trust it destroys. When a service can no longer tell whose side its best source is really on, every report becomes suspect and the whole apparatus can freeze. The attack at Khost was a catastrophe of exactly that kind, a reminder that the people who pay for it are not abstractions. Two of them have stars on this wall.
 
+## Further reading
+
+- [Joby Warrick, *The Triple Agent: The Al-Qaeda Mole Who Infiltrated the CIA*](https://www.cia.gov/resources/csi/static/The-Triple-Agent.pdf): the book-length account of the Khost attack (CIA *Studies in Intelligence* review).
+- [The remarkable case of the triple agent and the bombing in Khost](https://www.brookings.edu/articles/the-remarkable-case-of-the-triple-agent-and-the-bombing-in-khost-afghanistan/), Bruce Riedel, Brookings: a concise retrospective.
+- [Uri Bar-Joseph, *The Angel: The Egyptian Spy Who Saved Israel*](https://www.cia.gov/resources/csi/static/review-the-angel.pdf): the case for Marwan as a genuine Mossad asset (CIA *Studies in Intelligence* review).
+- [From China With Love](https://www.pbs.org/wgbh/pages/frontline/shows/spy/), PBS *Frontline*: a documentary on the Katrina Leung "Parlor Maid" case.
+
 ## Sources
 
-- On the Khost attack and al-Balawi: Brookings and Lawfare (Bruce Riedel); Wikipedia's "Camp Chapman attack" and "Jennifer Matthews" entries; the CIA's own review of Joby Warrick's *The Triple Agent*
-- On Katrina Leung ("Parlor Maid"): Wikipedia; PBS *Frontline*, "From China With Love"; TIME, "To China with Love"
-- On Ashraf Marwan ("the Angel"): Wikipedia; Al Jazeera; the CIA's review of Uri Bar-Joseph's *The Angel*; Tablet, "The Professor and the Spy"
+- On the Khost attack and al-Balawi: [Bruce Riedel, Brookings](https://www.brookings.edu/articles/the-remarkable-case-of-the-triple-agent-and-the-bombing-in-khost-afghanistan/) (also at [Lawfare](https://www.lawfaremedia.org/remarkable-case-triple-agent-and-bombing-khost-afghanistan)); and [the CIA's review of Joby Warrick's *The Triple Agent*](https://www.cia.gov/resources/csi/static/The-Triple-Agent.pdf)
+- On Katrina Leung ("Parlor Maid"): [PBS *Frontline*, "From China With Love"](https://www.pbs.org/wgbh/pages/frontline/shows/spy/); and [TIME, "To China with Love"](https://content.time.com/time/subscriber/article/0,33009,1004672,00.html)
+- On Ashraf Marwan ("the Angel"): [Al Jazeera, "The Egyptian spy who saved Israel"](https://www.aljazeera.com/features/2016/10/14/the-egyptian-spy-who-saved-israel/); [the CIA's review of Uri Bar-Joseph's *The Angel*](https://www.cia.gov/resources/csi/static/review-the-angel.pdf); and [Tablet, "The Professor and the Spy"](https://www.tabletmag.com/sections/israel-middle-east/articles/the-professor-and-the-spy)

@@ -209,7 +209,7 @@
     var srcs = (f.sources || []).map(function (s) {
       return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a></li>';
     }).join('');
-    tabs.push({ k: 'Primary Sources', html: srcs ? '<ul class="drawer-src">' + srcs + '</ul>' : '<p>No sources listed.</p>' });
+    tabs.push({ k: 'Sources', html: srcs ? '<ul class="drawer-src">' + srcs + '</ul>' : '<p>No sources listed.</p>' });
 
     var tb = qs('#dtabs'); tb.innerHTML = '';
     tabs.forEach(function (t, i) {

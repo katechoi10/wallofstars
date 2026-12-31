@@ -51,7 +51,14 @@ There is a sting in the tail. Because a mole is so devastating, every serious in
 
 Many of the figures collected in these pages are moles, the officers who hunted them, or the people whose lives their betrayals cost. Once you see why a spy inside the enemy's own house is worth more than any single secret, their stories start to make sense.
 
+## Further reading
+
+- [Observations on the Double Agent](https://www.cia.gov/resources/csi/static/Observations-on-Double-Agent.pdf), F. M. Begoum, CIA *Studies in Intelligence*: how these operations are actually run, from the professional's side.
+- [From MICE to RASCLS: An Alternative Framework for Agent Recruitment](https://www.cia.gov/resources/csi/static/Burkett-MICE-to-RASCALS.pdf), Randy Burkett, CIA *Studies in Intelligence*: a deeper look at why people agree to spy.
+- [How ordinary people are convinced to become spies](https://theconversation.com/how-ordinary-people-are-convinced-to-become-spies-166688), *The Conversation*: a plain-language explainer of the MICE motives.
+- [The art of agent-running](https://engelsbergideas.com/notebook/the-art-of-agent-running/), *Engelsberg Ideas*: a former intelligence officer on the human side of handling agents.
+
 ## Sources
 
-- Sun Tzu, *The Art of War*, Chapter 13 ("The Use of Spies"), Lionel Giles translation (1910, public domain): the five classes of spies and the primacy of the "converted spy"
-- On Kim Philby and the Cambridge Five: Wikipedia; TIME, "The Communist in MI6"; EBSCO; the UK National Archives; and University of Cambridge Library. Philby was recruited by Soviet intelligence in 1934 and tasked with penetrating British intelligence, which he joined (the SIS, or MI6) during the Second World War
+- [Sun Tzu, *The Art of War*, Chapter 13 ("The Use of Spies"), Lionel Giles translation (1910, public domain)](https://en.wikisource.org/wiki/The_Art_of_War_%28Sun%29/Section_XIII): the five classes of spies and the primacy of the "converted spy"
+- On Kim Philby and the Cambridge Five: [TIME, "The Communist in MI6"](https://time.com/archive/6631228/world-the-communist-in-m-i-6); [the UK National Archives, "Confessions from the Cambridge Five"](https://www.nationalarchives.gov.uk/explore-the-collection/the-collection-blog/confessions-from-the-cambridge-five/); and [EBSCO](https://www.ebsco.com/research-starters/history/kim-philby). Philby was recruited by Soviet intelligence in 1934 and tasked with penetrating British intelligence, which he joined (the SIS, or MI6) during the Second World War.

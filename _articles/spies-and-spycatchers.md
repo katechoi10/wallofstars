@@ -53,7 +53,10 @@ The line between foreign intelligence and domestic security is not just bureaucr
 
 ## Sources
 
-- CIA, "Ask Molly: CIA vs. FBI," agency FAQs, "Top 10 CIA Myths," and the CIA's own account of the *Argo* operation (cia.gov); FBI, "How does the FBI differ from the Central Intelligence Agency?" (fbi.gov)
-- MI5 (Security Service) official FAQ and history pages, and SIS (MI6) overview (mi5.gov.uk); Library of Congress report on the UK Security Service and Secret Intelligence Service (2025)
-- On the real cases behind the films: NPR and Wikipedia on *Argo* and Tony Mendez; Biography, ProPublica, and TIME on the FBI's 1957 arrest of Rudolf Abel (*Bridge of Spies*)
-- On the fiction: *Felix Leiter* (Ian Fleming's CIA character); *Spooks* / *MI-5* (BBC, the Security Service); John le Carré's *Tinker Tailor Soldier Spy* and the Kim Philby / Cambridge Five case behind it
+- CIA: ["Ask Molly: CIA vs. FBI"](https://www.cia.gov/stories/story/ask-molly-cia-vs-fbi), ["Top 10 CIA Myths"](https://www.cia.gov/stories/story/top-10-cia-myths), and ["Argo: The Ingenious Exfiltration of the Canadian Six"](https://www.cia.gov/stories/story/argo-the-ingenious-exfiltration-of-the-canadian-six)
+- [FBI, "How does the FBI differ from the Central Intelligence Agency?"](https://www.fbi.gov/about/faqs/how-does-the-fbi-differ-from-the-central-intelligence-agency)
+- MI5 (Security Service): [FAQ](https://www.mi5.gov.uk/faq) and ["The establishment of the Secret Service Bureau"](https://www.mi5.gov.uk/the-establishment-of-the-secret-service-bureau)
+- [Library of Congress, report on the UK Security Service and Secret Intelligence Service (2025)](https://blogs.loc.gov/law/2025/03/law-library-publishes-new-report-united-kingdom-roles-and-responsibilities-of-the-security-service-and-secret-intelligence-service/)
+- On *Argo*: [NPR, "What Really Happened in Tehran? A CIA Agent Remembers"](https://www.npr.org/2013/02/16/172098605/argo-what-really-happened-in-tehran-a-cia-agent-remembers)
+- On *Bridge of Spies* (the FBI's 1957 arrest of Rudolf Abel): [Biography, "Bridge of Spies: The True Story"](https://www.biography.com/movies-tv/bridge-of-spies-true-story) and [ProPublica](https://www.propublica.org/article/bridge-of-spies-the-true-story-is-even-stranger-than-fiction)
+- On the fiction: [Felix Leiter (Ian Fleming's official site)](https://ianfleming.com/character/felix-leiter/) and [*Spooks* / *MI-5*](https://www.imdb.com/title/tt0160904/) (BBC, the Security Service)

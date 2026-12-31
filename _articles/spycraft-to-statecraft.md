@@ -39,8 +39,10 @@ The temptation is to treat the spy background as an explanation for everything t
 
 ## Sources
 
-- Fiona Hill and Clifford Gaddy, *Mr. Putin: Operative in the Kremlin* (Brookings Institution Press)
-- Central Intelligence Agency, "Bush as Director of Central Intelligence"; University of Maryland, "The Foreign Policy Genius of George H.W. Bush"
-- NPR and Al Jazeera, profiles of Manuel Noriega; *Newsweek*, on Noriega's ties to the CIA under Bush
-- *HISTORY*, "How the US Captured Manuel Noriega in 1989"; U.S. Army, "Operation Just Cause"
-- Archie Brown, "Andropov: Discipline and Reform," *Problems of Communism*
+- [Fiona Hill and Clifford Gaddy, *Mr. Putin: Operative in the Kremlin*](https://www.brookings.edu/book/mr-putin/) (Brookings Institution Press)
+- [CIA, "Bush as Director of Central Intelligence"](https://www.cia.gov/stories/story/bush-as-director-of-central-intelligence)
+- [University of Maryland, "The Foreign Policy Genius of George H.W. Bush"](https://dgi.umd.edu/node/3166)
+- [NPR, obituary of Manuel Noriega](https://www.npr.org/sections/thetwo-way/2017/05/30/530666952/former-panamanian-dictator-manuel-noriega-dies-at-83), and [Al Jazeera, "Profile: Manuel Noriega"](https://www.aljazeera.com/news/2011/12/11/profile-manuel-noriega)
+- [*Newsweek*, on Noriega's CIA ties under Bush](https://www.newsweek.com/donald-trump-george-hw-bush-fall-panama-noriega-570478)
+- [*HISTORY*, "How the US Captured Manuel Noriega in 1989"](https://www.history.com/articles/us-invasion-of-panama-noriega), and [U.S. Army, "Operation Just Cause"](https://www.army.mil/article/14302/operation-just-cause-the-invasion-of-panama-december-1989)
+- Archie Brown, "Andropov: Discipline and Reform," *Problems of Communism*, vol. 32 (1983) — print journal
