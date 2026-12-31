@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="section essay-page">
+  <div class="wrap narrow">
+    <p class="backlink"><a href="{{ '/#analysis' | relative_url }}">&larr; Analysis</a></p>
+    <div class="backlink essay-kicker">{% if page.kicker %}{{ page.kicker }}{% else %}Essay{% endif %}{% if page.date %} &middot; {{ page.date | date: "%B %-d, %Y" }}{% endif %}</div>
+    <h1 class="spytitle">{{ page.title }}</h1>
+    {% if page.dek %}<p class="essay-lede">{{ page.dek }}</p>{% endif %}
+    {% if page.author %}<p class="essay-byline">By {{ page.author }}</p>{% endif %}
+    <div class="profilebody essay-body">
+      {{ content }}
+    </div>
+  </div>
+</article>

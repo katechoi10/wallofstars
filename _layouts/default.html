@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.name %}{{ page.name }} &middot; {% endif %}{{ site.title }}</title>
-<meta name="description" content="{% if page.summary %}{{ page.summary | strip_html | truncate: 150 }}{% else %}{{ site.description }}{% endif %}">
+<title>{% if page.name %}{{ page.name }} &middot; {% elsif page.title and page.layout == 'article' %}{{ page.title }} &middot; {% endif %}{{ site.title }}</title>
+<meta name="description" content="{% if page.summary %}{{ page.summary | strip_html | truncate: 150 }}{% elsif page.dek %}{{ page.dek | strip_html | truncate: 150 }}{% else %}{{ site.description }}{% endif %}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@
       <a href="{{ '/#regions' | relative_url }}">Map &amp; Regions</a>
       <a href="{{ '/#timeline' | relative_url }}">Timeline</a>
       <a href="{{ '/#statecraft' | relative_url }}">Statecraft</a>
+      <a href="{{ '/#analysis' | relative_url }}">Analysis</a>
     </nav>
     <div class="navctl">
       <div class="era-pills" aria-label="Jump to an era">
