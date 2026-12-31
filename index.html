@@ -213,7 +213,7 @@ layout: default
         {% if linked.size > 0 %}
         <div class="vt-spies">
           {% for s in linked %}
-          <a class="vt-spy" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-mem="{{ s.memorial }}" data-eras="{{ s.eras | join: ' ' }}"><span class="d {% if s.memorial %}gold{% else %}muted{% endif %}"></span>{{ s.name }}<span class="vt-yr">{{ s.tyear }}</span></a>
+          <a class="vt-spy" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-mem="{{ s.memorial }}" data-eras="{{ s.eras | join: ' ' }}"><span class="vt-mk {% if s.memorial %}gold{% else %}dia{% endif %}">{% if s.memorial %}&#9733;{% else %}&#9670;{% endif %}</span>{{ s.name }}<span class="vt-yr">{{ s.tyear }}</span></a>
           {% endfor %}
         </div>
         {% endif %}

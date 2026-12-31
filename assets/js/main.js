@@ -304,12 +304,14 @@
       '<div id="dgap"></div>' +
       '<div class="drawer-tabs" id="dtabs"></div>' +
       '<div class="drawer-body" id="dbody"></div>' +
-      '<a class="drawer-full" id="dfull" href="#">Open full dossier page &rarr;</a>';
+      '<div class="drawer-actions"><button type="button" class="drawer-compare" id="dcompare">\u21c4 Compare with another figure</button>' +
+      '<a class="drawer-full" id="dfull" href="#">Open full dossier page &rarr;</a></div>';
     document.body.appendChild(back); document.body.appendChild(d);
     back.addEventListener('click', closeDrawer);
     qs('#dclose').addEventListener('click', closeDrawer);
     qs('#dprev').addEventListener('click', function () { step(-1); });
     qs('#dnext').addEventListener('click', function () { step(1); });
+    qs('#dcompare').addEventListener('click', function () { if (current) startCompare(current); });
     document.addEventListener('keydown', function (e) {
       if (!d.classList.contains('open')) return;
       if (e.key === 'Escape') closeDrawer();
@@ -325,6 +327,7 @@
   }
   function openDrawer(slug) {
     var f = BY[slug]; if (!f) return;
+    if (compareA !== null && slug !== compareA) { openCompare(compareA, slug); return; }
     current = slug;
     var cls = f.memorial ? '\u2605 Memorial Wall officer' : '\u25C6 Beyond the Wall';
     qs('#dmeta').textContent = cls;
@@ -385,6 +388,80 @@
     if (!current) return;
     var i = ORDER.indexOf(current); if (i < 0) return;
     openDrawer(ORDER[(i + dir + ORDER.length) % ORDER.length]);
+  }
+
+  // ---------------- compare two figures (Module 1) ----------------
+  var compareA = null, compareReturn = null, CMP = { a: null, b: null };
+  function cmpGlyph(f) { return f.memorial ? '<span class="cmp-mk gold">\u2605</span>' : '<span class="cmp-mk dia">\u25C6</span>'; }
+  function startCompare(slug) {
+    compareA = slug;
+    closeDrawer();
+    var bar = qs('#comparebar');
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'comparebar'; bar.className = 'comparebar';
+      bar.setAttribute('role', 'status');
+      bar.innerHTML = '<span class="cb-txt"></span><button type="button" class="cb-cancel" id="cbcancel">Cancel</button>';
+      document.body.appendChild(bar);
+      qs('#cbcancel').addEventListener('click', cancelCompare);
+    }
+    bar.querySelector('.cb-txt').innerHTML = 'Comparing <strong>' + esc(BY[slug].name) + '</strong> \u00b7 pick another figure to compare';
+    bar.classList.add('show');
+  }
+  function cancelCompare() {
+    compareA = null;
+    var bar = qs('#comparebar'); if (bar) bar.classList.remove('show');
+  }
+  function cmpCol(slug) {
+    var f = BY[slug];
+    var pimg = (window.PORTRAITS || {})[slug];
+    var pcred = (window.PORTRAIT_CREDITS || {})[slug] || 'Public domain, via Wikimedia Commons.';
+    var port = pimg
+      ? '<div class="dp-frame"><img class="drawer-portrait" src="' + esc(pimg) + '" alt="' + esc(f.name) + '" loading="lazy"></div><figcaption class="dp-credit">' + pcred + '</figcaption>'
+      : '<div class="dp-frame dp-empty"><span>No portrait on file</span></div>';
+    var rows = [['Years', endash(f.years)], ['Region', f.region], f.service ? ['Service', f.service] : null, f.role ? ['Role', f.role] : null].filter(Boolean);
+    var rowsHtml = rows.map(function (r) { return '<div class="cmp-row"><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
+    return '<div class="cmp-col">' + port +
+      '<div class="cmp-mkname">' + cmpGlyph(f) + '<h3>' + esc(f.name) + '</h3></div>' +
+      '<dl class="cmp-record">' + rowsHtml + '</dl>' +
+      '<p class="cmp-ov">' + esc(f.overview || 'Overview coming soon.') + '</p>' +
+      '<a class="drawer-full" href="' + esc(f.url) + '">Open full dossier page \u2192</a></div>';
+  }
+  function renderCompare() { qs('#cmpbody').innerHTML = cmpCol(CMP.a) + cmpCol(CMP.b); }
+  function buildCompareModal() {
+    if (document.getElementById('cmpmodal')) return;
+    var back = document.createElement('div'); back.className = 'cmp-backdrop'; back.id = 'cmpback';
+    var m = document.createElement('div'); m.className = 'cmp-modal'; m.id = 'cmpmodal';
+    m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Compare two figures');
+    m.innerHTML =
+      '<div class="cmp-top"><span class="cmp-title">Compare two figures</span>' +
+      '<div class="cmp-ctrl"><button type="button" id="cmpswap">\u21c4 Swap</button>' +
+      '<button type="button" class="cmp-x" id="cmpclose" aria-label="Close comparison">&times;</button></div></div>' +
+      '<div class="cmp-grid" id="cmpbody"></div>';
+    document.body.appendChild(back); document.body.appendChild(m);
+    back.addEventListener('click', closeCompare);
+    qs('#cmpclose').addEventListener('click', closeCompare);
+    qs('#cmpswap').addEventListener('click', function () { var t = CMP.a; CMP.a = CMP.b; CMP.b = t; renderCompare(); });
+    document.addEventListener('keydown', function (e) {
+      if (!m.classList.contains('open')) return;
+      if (e.key === 'Escape') closeCompare();
+    });
+  }
+  function openCompare(a, b) {
+    compareA = null;
+    var bar = qs('#comparebar'); if (bar) bar.classList.remove('show');
+    compareReturn = document.activeElement;
+    buildCompareModal();
+    CMP.a = a; CMP.b = b; renderCompare();
+    qs('#cmpmodal').classList.add('open');
+    qs('#cmpback').classList.add('open');
+    document.body.classList.add('no-scroll');
+    var c = qs('#cmpclose'); if (c) c.focus();
+  }
+  function closeCompare() {
+    var m = qs('#cmpmodal'); if (!m) return;
+    m.classList.remove('open'); qs('#cmpback').classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    if (compareReturn && compareReturn.focus) { try { compareReturn.focus(); } catch (_) {} }
   }
   function wireClicks() {
     document.addEventListener('click', function (e) {
