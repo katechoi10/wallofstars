@@ -2,6 +2,7 @@
 title: "From Spycraft to Statecraft"
 dek: "A handful of the modern era's most consequential leaders learned their first trade in the shadows. The habits of intelligence work tend to follow them into office."
 kicker: "Essay"
+track: analysis
 date: 2026-12-31
 author: Kate Choi
 ---
@@ -11,6 +12,10 @@ Some leaders learn their first trade in the open, in a parliament or on a battle
 ## Vladimir Putin, Russia
 
 Before the Kremlin, Putin spent the 1980s as a KGB foreign-intelligence officer posted to Dresden, in East Germany, where he rose to the rank of lieutenant colonel. The Russia scholars Fiona Hill and Clifford Gaddy built an entire study around the idea that the "case officer" is one of the core identities, formed in that KGB training, that still governs how he rules. The recruiter's logic they describe, a bargain held together by the threat of what happens if the other side reneges, maps onto his reliance on former security men and his use of deception as an instrument of foreign policy.
+
+The posting broadened him in a plainer way too: it left him fluent in German, a language he has used throughout his career, most visibly when he addressed the German parliament in German in 2001. That fluency shaped one of his most consequential relationships, with Angela Merkel, Germany's chancellor from 2005 to 2021. Merkel came from no intelligence background at all; she was a research chemist in East Berlin. But she had grown up on the other side of the same East Germany, and her schooling there left her fluent in Russian, so the two could deal with each other directly, switching between German and Russian, each formed by the same vanished state from opposite sides. Their relationship stayed wary rather than warm, and Putin was not above theater: at a 2007 meeting he let his large dog into the room with Merkel, who is known to fear them.
+
+The lesson there is narrower than the man. Intelligence work is, among other things, an education, in languages, in reading people, in how other societies actually run, and that education does not leave a person when they move into politics.
 
 ## George H.W. Bush, United States
 

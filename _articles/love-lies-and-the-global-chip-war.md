@@ -2,6 +2,7 @@
 title: "Love, Lies, and the Global Chip War"
 dek: "What the Nvidia case tells us about espionage in the age of AI."
 kicker: "Featured in The Echo"
+track: analysis
 date: 2026-11-11
 author: "Kate Choi"
 external_url: "https://thetenaflyecho.com/33262/opinion/international-affairs/love-lies-and-the-global-chip-war/"

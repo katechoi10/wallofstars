@@ -12,6 +12,7 @@ events: ["world-war-ii", "soe-france"]
 eras: ["wwii"]
 lat: 45.76
 lon: 4.84
+trivia: "In 2017 the CIA named a training facility after her, the Virginia Hall Expeditionary Center, where its officers now train. The US Army had already named a dining facility for her in 1994 and inducted her into its Military Intelligence Hall of Fame in 1988. (Kate's aside: the CIA has never said exactly where the Center sits, but the safe guess is Virginia, home to Langley and the Agency's training grounds, which of course has nothing to do with her first name. A spy named Hall, honored with a hall of fame and a hall of her own, in a state that happens to share her name: the coincidences pile up a little too neatly to ignore.)"
 sources:
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Virginia_Hall"

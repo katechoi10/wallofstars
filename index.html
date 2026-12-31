@@ -161,7 +161,7 @@ layout: default
     <span class="kicker"><span class="n">05</span> Analysis</span>
     <h2>Essays on <span class="it">intelligence &amp; power</span></h2>
     <p class="section-note">Longer pieces that follow one thread across the archive, where the argument matters more than the catalogue. More to come.</p>
-    {% assign articles = site.articles | sort: "date" | reverse %}
+    {% assign articles = site.articles | where: "track", "analysis" | sort: "date" | reverse %}
     <div class="essay-list">
       {% for a in articles %}
       <a class="essay-card" href="{{ a.url | relative_url }}">
@@ -175,10 +175,30 @@ layout: default
   </div>
 </section>
 
-<!-- ================= 06 · METHODOLOGY ================= -->
+<!-- ================= 06 · TRAINING ================= -->
+<section id="training">
+  <div class="wrap">
+    <span class="kicker"><span class="n">06</span> Training</span>
+    <h2>Intelligence, <span class="it">from the ground up</span></h2>
+    <p class="section-note">Short, plain-language primers for readers new to the world of espionage. Start here, then explore the archive.</p>
+    {% assign primers = site.articles | where: "track", "training" | sort: "date" | reverse %}
+    <div class="essay-list">
+      {% for a in primers %}
+      <a class="essay-card" href="{{ a.url | relative_url }}">
+        <div class="essay-tag">{% if a.kicker %}{{ a.kicker }}{% else %}Primer{% endif %}{% if a.date %} &middot; {{ a.date | date: "%b %Y" }}{% endif %}</div>
+        <h3 class="essay-h">{{ a.title }}</h3>
+        {% if a.dek %}<p class="essay-sum">{{ a.dek }}</p>{% endif %}
+        <span class="essay-read">Start the briefing &rarr;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 · METHODOLOGY ================= -->
 <section id="sources" class="band-paper">
   <div class="wrap narrow">
-    <span class="kicker"><span class="n">06</span> Methodology</span>
+    <span class="kicker"><span class="n">07</span> Methodology</span>
     <h2>How this archive works</h2>
     <p class="lead" style="font-size:17px">
       Every entry is built from the most reliable sources available: declassified documents,
