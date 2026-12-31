@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Wall of Stars</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <meta name="description" content="An archive of spy stories, read through the lens of international relations.">
 <style>
   :root{
-    --bg:#0f1117;
-    --panel:#161925;
-    --ink:#e8e9ee;
-    --muted:#9aa0b0;
-    --line:#262a38;
-    --gold:#d9b35a;
+    --bg:#0a0b0e;
+    --panel:#131519;
+    --ink:#ece9e2;
+    --muted:#8b8f9b;
+    --line:#22252d;
+    --gold:#d3a85b;
     --link:#9ec1ff;
-    --maxw:960px;
+    --maxw:980px;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
     --stars:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='78'%3E%3Ctext%20x='48'%20y='54'%20font-family='serif'%20font-size='34'%20text-anchor='middle'%20fill='%23d9b35a'%20fill-opacity='0.17'%3E%E2%98%85%3C/text%3E%3C/svg%3E");
   }
   *{box-sizing:border-box}
@@ -28,7 +32,8 @@
   a{color:var(--link);text-decoration:none}
   a:hover{text-decoration:underline}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
-  h1,h2,h3,nav,.meta,.tag,.btn{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+  .btn{font-family:var(--mono)}
 
   /* Header */
   header{
@@ -43,18 +48,22 @@
     background-position:center,center,top left,top;
     background-repeat:no-repeat,no-repeat,repeat,no-repeat;
   }
-  .brand{display:flex;align-items:center;gap:12px;padding:56px 0 8px}
+  .brand{display:flex;align-items:center;gap:14px;padding:60px 0 8px}
   .star{color:var(--gold);font-size:30px;line-height:1}
-  h1{margin:0;font-size:30px;letter-spacing:.5px}
-  .tagline{color:var(--muted);margin:2px 0 26px;font-style:italic}
-  nav{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:18px;font-size:15px}
+  h1{margin:0;font-size:33px;letter-spacing:.2px}
+  .tagline{margin:16px 0 22px;font-size:25px;line-height:1.32;color:var(--ink);max-width:640px}
+  .tagline .dim{color:var(--muted)}
+  .principles{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+  .pill{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  nav{display:flex;flex-wrap:wrap;gap:22px;padding-bottom:20px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:1.6px}
   nav a{color:var(--muted)}
   nav a:hover{color:var(--ink);text-decoration:none}
 
   /* Sections */
-  section{padding:40px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:22px;margin:0 0 4px;color:var(--gold)}
-  .section-note{color:var(--muted);font-size:14px;margin:0 0 22px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  section{padding:58px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:23px;margin:0 0 4px;color:var(--gold);letter-spacing:.2px}
+  section h2::before{content:"";display:block;width:32px;height:2px;background:var(--gold);opacity:.6;margin:0 0 18px}
+  .section-note{color:var(--muted);font-size:14px;margin:0 0 24px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:640px}
   .lead{font-size:18px;color:var(--ink)}
   .lead .muted{color:var(--muted)}
 
@@ -63,17 +72,43 @@
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:flex;flex-direction:column}
   .card h3{margin:0 0 6px;font-size:18px;font-family:Georgia,serif}
   .card h3 a{color:var(--ink)}
-  .meta{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+  .meta{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
   .card p{margin:0 0 14px;font-size:15px;color:#cfd3df}
   .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
-  .tag{font-size:11px;color:var(--gold);border:1px solid #3a3522;background:#1c1b12;border-radius:999px;padding:2px 9px;letter-spacing:.4px}
+  .tag{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--gold);border:1px solid #3a3522;background:#15140d;border-radius:999px;padding:3px 10px;letter-spacing:1px}
   .btn{margin-top:12px;align-self:flex-start;font-size:13px;color:var(--link)}
 
   /* Simple index lists */
   .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-  .cols h3{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;color:var(--ink);margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .cols h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--ink);margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px}
   .cols ul{list-style:none;margin:0;padding:0;font-size:15px}
   .cols li{padding:3px 0;color:var(--muted)}
+
+  /* The named stars */
+  .starwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:14px;margin-top:4px}
+  .starcell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 10px;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink);transition:border-color .15s,transform .15s}
+  .starcell:hover,.starcell:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+  .starcell .st{display:block;font-size:26px;color:var(--gold);line-height:1}
+  .starcell .nm{display:block;margin-top:9px;font-size:12.5px;color:var(--muted);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;letter-spacing:.3px}
+  .starcell:hover .nm,.starcell:focus-visible .nm{color:var(--ink)}
+
+  .modal[hidden]{display:none}
+  .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(5,6,10,.72)}
+  .modal-card{position:relative;max-width:520px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 24px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .modal-card h3{margin:2px 0;font-size:22px;color:var(--ink)}
+  .modal-card .omrole{color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;font-family:var(--mono);margin:6px 0 14px}
+  .modal-card p{font-size:16px;color:#d6d9e2;margin:0 0 14px}
+  .modal-close{position:absolute;top:8px;right:14px;background:none;border:none;color:var(--muted);font-size:28px;line-height:1;cursor:pointer}
+  .modal-close:hover{color:var(--ink)}
+  .omrefs{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px}
+  .omrefs .lbl{color:var(--muted);margin-right:10px;text-transform:uppercase;letter-spacing:.5px;font-size:11px}
+  .omrefs a{color:var(--link);margin-right:14px}
+
+  #starmap{height:460px;border:1px solid var(--line);border-radius:12px;margin-top:6px;background:#0c0e14}
+  .leaflet-container{background:#0c0e14;font-family:inherit}
+  .leaflet-popup-content-wrapper,.leaflet-tooltip{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .leaflet-tooltip-top:before{border-top-color:var(--line)}
 
   footer{padding:34px 0 60px;color:var(--muted);font-size:13px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
 </style>
@@ -87,10 +122,17 @@
       <span class="star">★</span>
       <h1>The Wall of Stars</h1>
     </div>
-    <p class="tagline">Spy stories, read through the lens of international relations.</p>
+    <p class="tagline"><span class="dim">Spy stories,</span> read through the lens of international relations.</p>
+    <div class="principles">
+      <span class="pill">Primary sources</span>
+      <span class="pill">Global in scope</span>
+      <span class="pill">Analysis, not glamour</span>
+    </div>
     <nav>
       <a href="#about">About</a>
       <a href="#latest">Latest</a>
+      <a href="#officers">The stars</a>
+      <a href="#map">Map</a>
       <a href="#themes">Collections</a>
       <a href="#regions">By region</a>
       <a href="#sources">How this archive works</a>
@@ -146,6 +188,24 @@
       </article>
 
     </div>
+  </div>
+</section>
+
+<!-- ============ THE NAMED STARS (interactive) ============ -->
+<section id="officers">
+  <div class="wrap">
+    <h2>The named stars</h2>
+    <p class="section-note">The Memorial Wall bears 140 stars; 108 of the officers are publicly named, while 32 remain secret even in death. Each star below opens one of their stories. The stars on the wall carry no names, so these are representative, not a map of the wall.</p>
+    <div class="starwall" id="starwall" role="list"></div>
+  </div>
+</section>
+
+<!-- ============ WHERE THEY FELL (map) ============ -->
+<section id="map">
+  <div class="wrap">
+    <h2>Where they fell</h2>
+    <p class="section-note">The twelve officers above, placed where they died. The geography is the point: it traces where the United States ran its secret conflicts, from Cold War Asia to the Middle East and Afghanistan. Click a marker to open that officer.</p>
+    <div id="starmap"></div>
   </div>
 </section>
 
@@ -240,6 +300,20 @@
   </div>
 </section>
 
+<!-- Officer profile modal -->
+<div class="modal" id="officerModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="omName">
+    <button class="modal-close" data-close aria-label="Close">&times;</button>
+    <div class="meta" id="omYears"></div>
+    <h3 id="omName"></h3>
+    <div class="omrole" id="omRole"></div>
+    <p id="omText"></p>
+    <div class="tags" id="omTags"></div>
+    <div class="omrefs" id="omRefs"></div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     The Wall of Stars · an independent student project, not affiliated with the CIA · <span id="year"></span><br>
@@ -248,5 +322,151 @@
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<script>
+(function(){
+  var officers = [
+    {name:"Douglas Mackiernan", years:"1913-1950", role:"First star \u00B7 China", region:"China",
+     text:"The first CIA officer killed in the line of duty. Working under State Department cover in western China, he helped detect the Soviet Union's first atomic test, then set out on a nearly 1,000-mile trek toward India. Tibetan border guards shot him on April 29, 1950, before word of his safe passage reached them."},
+    {name:"Barbara Robbins", years:"1943-1965", role:"Secretary \u00B7 Saigon", region:"Vietnam",
+     text:"A 21-year-old CIA secretary killed in the Viet Cong car bombing of the U.S. Embassy in Saigon on March 30, 1965. She was the first woman in the CIA killed in the line of duty, the first American woman killed in the Vietnam War, and remains the youngest CIA employee to die in action."},
+    {name:"Hugh Francis Redmond", years:"1919-1970", role:"Officer \u00B7 China", region:"China",
+     text:"Posing as an ice-cream-machinery salesman in Shanghai, he was arrested in 1951 and held in Chinese prisons for about 19 years, enduring torture without ever revealing his CIA ties. He died in prison in 1970; authorities called it suicide, which his family disputed."},
+    {name:"Richard Welch", years:"1929-1975", role:"Station chief \u00B7 Athens", region:"Europe",
+     text:"CIA Chief of Station in Athens, assassinated outside his home on December 23, 1975 by the group 17 November. He was the highest-ranking CIA officer killed in the line of duty at the time, and the first station chief murdered in a political assassination; his identity had just been published."},
+    {name:"Robert Ames", years:"1934-1983", role:"Near East chief \u00B7 Beirut", region:"Middle East",
+     text:"The CIA's leading Near East expert, known for rare back-channel contacts with the PLO. He was killed on April 18, 1983 in the Hezbollah-linked suicide bombing of the U.S. Embassy in Beirut, which killed 63 people. He is the subject of the biography The Good Spy."},
+    {name:"William Francis Buckley", years:"1928-1985", role:"Station chief \u00B7 Beirut", region:"Middle East",
+     text:"CIA Beirut station chief and former Army Special Forces officer. Kidnapped by Hezbollah's Islamic Jihad in March 1984, he was tortured over roughly 15 months and died in captivity, most likely on June 3, 1985. His remains were recovered in 1991."},
+    {name:"Matthew Gannon", years:"1954-1988", role:"Officer \u00B7 Beirut", region:"Middle East",
+     text:"An Arabist officer serving as deputy station chief in Beirut. Returning from an assignment in Lebanon, he was killed on December 21, 1988 aboard Pan Am Flight 103, bombed over Lockerbie, Scotland. The CIA confirmed his service in 2012."},
+    {name:"Johnny Micheal \"Mike\" Spann", years:"1969-2001", role:"Paramilitary officer \u00B7 Afghanistan", region:"Afghanistan",
+     text:"A paramilitary officer and former Marine, killed on November 25, 2001 during a prisoner uprising at the Qala-i-Jangi fortress. He was the first American killed in combat in Afghanistan; his final act was to warn a colleague to escape."},
+    {name:"Jennifer Matthews", years:"1964-2009", role:"Chief of base \u00B7 Khost", region:"Afghanistan",
+     text:"A veteran counterterrorism officer and chief of base at FOB Chapman in Khost. She was one of seven CIA personnel killed on December 30, 2009 when a Jordanian double agent detonated a suicide vest inside the base."},
+    {name:"Elizabeth Hanson", years:"1979-2009", role:"Targeting analyst \u00B7 Kabul", region:"Afghanistan",
+     text:"A 30-year-old targeting analyst who had helped track senior al-Qaeda figures. She was killed in the same Camp Chapman suicide bombing on December 30, 2009."},
+    {name:"Tyrone S. Woods", years:"1971-2012", role:"Security officer \u00B7 Benghazi", region:"Libya",
+     text:"A former Navy SEAL and CIA security officer, killed on September 12, 2012 defending the CIA annex in Benghazi, Libya. He died in a mortar strike while holding a position on the annex roof."},
+    {name:"Glen A. Doherty", years:"1970-2012", role:"Security officer \u00B7 Benghazi", region:"Libya",
+     text:"A former Navy SEAL who rushed with the quick-reaction force from Tripoli to Benghazi. He was killed alongside Tyrone Woods in the mortar strike on the annex roof on September 12, 2012."}
+  ];
+
+  var officerLinks = {
+    "Douglas Mackiernan":[{l:"CIA",u:"https://www.cia.gov/legacy/honoring-heroes/heroes/douglas-s-mackiernan/"},{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Douglas_Mackiernan"}],
+    "Barbara Robbins":[{l:"CIA",u:"https://www.cia.gov/legacy/honoring-heroes/heroes/barbara-a-robbins/"},{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Barbara_Robbins"}],
+    "Hugh Francis Redmond":[{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Hugh_Francis_Redmond"},{l:"J. Intelligence History",u:"https://www.tandfonline.com/doi/full/10.1080/16161262.2023.2237307"}],
+    "Richard Welch":[{l:"CIA",u:"https://www.cia.gov/legacy/honoring-heroes/heroes/richard-s-welch"},{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Richard_Welch"}],
+    "Robert Ames":[{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Robert_Ames_(CIA_official)"},{l:"Brookings",u:"https://www.brookings.edu/events/2014/05/22-good-spy-life-death-cia-legend-robert-ames"}],
+    "William Francis Buckley":[{l:"CIA",u:"https://www.cia.gov/legacy/honoring-heroes/heroes/william-f-buckley/"},{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/William_Francis_Buckley"}],
+    "Matthew Gannon":[{l:"CIA",u:"https://www.cia.gov/legacy/honoring-heroes/heroes/matthew-kevin-gannon/"},{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Matthew_Gannon"}],
+    'Johnny Micheal "Mike" Spann':[{l:"CIA",u:"https://www.cia.gov/legacy/honoring-heroes/heroes/johnny-micheal-spann/"},{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Johnny_Micheal_Spann"}],
+    "Jennifer Matthews":[{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Jennifer_Matthews"},{l:"Washingtonian",u:"https://washingtonian.com/2010/12/17/silent-stars/"}],
+    "Elizabeth Hanson":[{l:"Wikipedia",u:"https://en.wikipedia.org/wiki/Elizabeth_Hanson_(CIA_officer)"},{l:"Illinois Legislature",u:"https://www.ilga.gov/legislation/96/HR/09600HR0826.htm"}],
+    "Tyrone S. Woods":[{l:"CIA",u:"https://www.cia.gov/legacy/honoring-heroes/heroes/tyrone-s-woods"}],
+    "Glen A. Doherty":[{l:"CIA",u:"https://www.cia.gov/legacy/honoring-heroes/heroes/glen-a-doherty"}]
+  };
+
+  var wall = document.getElementById('starwall');
+  var modal = document.getElementById('officerModal');
+  var lastFocused = null;
+
+  officers.forEach(function(o){
+    var b = document.createElement('button');
+    b.className = 'starcell';
+    b.setAttribute('role','listitem');
+    b.innerHTML = '<span class="st">\u2605</span><span class="nm"></span>';
+    b.querySelector('.nm').textContent = o.name;
+    b.addEventListener('click', function(){ openOfficer(o, b); });
+    wall.appendChild(b);
+  });
+
+  function openOfficer(o, trigger){
+    lastFocused = trigger || null;
+    document.getElementById('omYears').textContent = o.years;
+    document.getElementById('omName').textContent = o.name;
+    document.getElementById('omRole').textContent = o.role;
+    document.getElementById('omText').textContent = o.text;
+    var tags = document.getElementById('omTags');
+    tags.innerHTML = '';
+    var t = document.createElement('span');
+    t.className = 'tag';
+    t.textContent = o.region;
+    tags.appendChild(t);
+    var refs = document.getElementById('omRefs');
+    refs.innerHTML = '';
+    var ll = officerLinks[o.name] || [];
+    if(ll.length){
+      var lbl = document.createElement('span');
+      lbl.className = 'lbl';
+      lbl.textContent = 'Sources';
+      refs.appendChild(lbl);
+      ll.forEach(function(r){
+        var a = document.createElement('a');
+        a.href = r.u; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = r.l;
+        refs.appendChild(a);
+      });
+    }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-close').focus();
+  }
+
+  function closeModal(){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if(lastFocused){ lastFocused.focus(); }
+  }
+
+  modal.addEventListener('click', function(e){
+    if(e.target.hasAttribute('data-close')){ closeModal(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !modal.hidden){ closeModal(); }
+  });
+
+  // Map: where each officer died (approximate locations)
+  var geo = {
+    "Douglas Mackiernan":[34.2, 84.0],
+    "Barbara Robbins":[10.78, 106.70],
+    "Hugh Francis Redmond":[31.23, 121.47],
+    "Richard Welch":[37.98, 23.73],
+    "Robert Ames":[33.95, 35.45],
+    "William Francis Buckley":[33.78, 35.60],
+    "Matthew Gannon":[55.12, -3.35],
+    'Johnny Micheal "Mike" Spann':[36.70, 67.11],
+    "Jennifer Matthews":[33.40, 69.85],
+    "Elizabeth Hanson":[33.22, 70.05],
+    "Tyrone S. Woods":[32.18, 20.00],
+    "Glen A. Doherty":[32.02, 20.18]
+  };
+  if(window.L && document.getElementById('starmap')){
+    var map = L.map('starmap', {scrollWheelZoom:false, minZoom:2, maxBoundsViscosity:0.8}).setView([28, 50], 2);
+
+    // Self-contained vector basemap (no external tiles): land polygons from world-atlas.
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(function(r){ return r.json(); })
+      .then(function(topo){
+        if(window.topojson){
+          var gj = topojson.feature(topo, topo.objects.countries);
+          L.geoJSON(gj, {style:{color:'#2b3040', weight:0.6, fillColor:'#1a1e2b', fillOpacity:1}}).addTo(map);
+        }
+      })
+      .catch(function(){ /* markers still show on the dark background if the basemap fails */ });
+
+    var pts = [];
+    officers.forEach(function(o){
+      var g = geo[o.name];
+      if(!g){ return; }
+      var m = L.circleMarker(g, {radius:7, color:'#d9b35a', weight:2, fillColor:'#d9b35a', fillOpacity:0.65}).addTo(map);
+      m.bindTooltip(o.name, {direction:'top', offset:[0,-4]});
+      m.on('click', function(){ openOfficer(o, null); });
+      pts.push(g);
+    });
+    if(pts.length){ map.fitBounds(pts, {padding:[40,40]}); }
+  }
+})();
+</script>
 </body>
 </html>
