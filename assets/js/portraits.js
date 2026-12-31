@@ -26,8 +26,8 @@ window.PORTRAITS = {
   "mike-spann":                   "/assets/portraits/mike-spann.jpg",
   // "jennifer-matthews":         "/assets/portraits/jennifer-matthews.jpg",
   // "elizabeth-hanson":          "/assets/portraits/elizabeth-hanson.jpg",
-  // "tyrone-s-woods":            "/assets/portraits/tyrone-s-woods.jpg",
-  // "glen-a-doherty":            "/assets/portraits/glen-a-doherty.jpg",
+  "tyrone-s-woods":               "/assets/portraits/tyrone-s-woods.jpg",
+  "glen-a-doherty":               "/assets/portraits/glen-a-doherty.jpg",
   // ---- Wider archive (•) ----
   "virginia-hall":                "/assets/portraits/virginia-hall.jpg",
   "kim-philby":                   "/assets/portraits/kim-philby.jpg",
@@ -47,4 +47,5 @@ window.PORTRAITS = {
   "glen-a-doherty": 'Glen Doherty: Glen Doherty Memorial Foundation, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons',
 */
 window.PORTRAIT_CREDITS = {
+  "glen-a-doherty": 'Glen Doherty: Glen Doherty Memorial Foundation, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons.'
 };
