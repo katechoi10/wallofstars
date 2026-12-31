@@ -15,6 +15,8 @@ lon: 23.73
 sources:
   - label: "CIA"
     url: "https://www.cia.gov/legacy/honoring-heroes/heroes/richard-s-welch"
+  - label: "PBS NewsHour – 'Every star's a life' (interview with his son Tim Welch)"
+    url: "https://www.pbs.org/newshour/show/every-stars-a-life-the-personal-stories-behind-the-stars-on-the-cia-memorial-wall"
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Richard_Welch"
 ---
