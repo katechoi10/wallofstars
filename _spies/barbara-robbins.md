@@ -1,5 +1,6 @@
 ---
 name: "Barbara Robbins"
+slug: "barbara-robbins"
 years: "1943-1965"
 role: "Secretary · Saigon"
 region: "Southeast Asia"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 1965
 tags: ["Vietnam"]
 events: ["vietnam-war", "cold-war"]
+eras: ["coldwar"]
 lat: 10.78
 lon: 106.7
 sources:

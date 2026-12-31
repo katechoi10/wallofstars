@@ -1,5 +1,6 @@
 ---
 name: "Richard Sorge"
+slug: "richard-sorge"
 years: "1895-1944"
 role: "Soviet GRU · Tokyo"
 region: "East Asia"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1941
 tags: ["Soviet Union", "Network"]
 events: ["world-war-ii", "operation-barbarossa", "pearl-harbor", "german-soviet-war"]
+eras: ["wwii"]
 lat: 35.68
 lon: 139.76
 trivia: "The school at the Russian Embassy in Tokyo is named after Sorge, and Russian diplomats still lay flowers at his grave in the city's Tama Cemetery each year. His Japanese companion, Hanako Ishii, found his remains after the war and had them reburied there around 1950; the USSR named him a Hero of the Soviet Union in 1964."

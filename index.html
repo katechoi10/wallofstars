@@ -30,7 +30,7 @@ layout: default
         {% assign officers = site.spies | where: "memorial", true | sort: "name" %}
         <div class="starwall">
           {% for s in officers %}
-          <a class="starcell" href="{{ s.url | relative_url }}"><span class="st">&#9733;</span><span class="nm">{{ s.name }}</span></a>
+          <a class="starcell" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}"><span class="st">&#9733;</span><span class="nm">{{ s.name }}</span></a>
           {% endfor %}
         </div>
       </div>
@@ -40,7 +40,7 @@ layout: default
         {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "name" %}
         <div class="starwall">
           {% for s in archive %}
-          <a class="starcell archive" href="{{ s.url | relative_url }}"><span class="st">&#9679;</span><span class="nm">{{ s.name }}</span></a>
+          <a class="starcell archive" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}"><span class="st">&#9679;</span><span class="nm">{{ s.name }}</span></a>
           {% endfor %}
         </div>
       </div>
@@ -53,6 +53,14 @@ layout: default
   <div class="wrap">
     <h2>Map &amp; regions</h2>
     <p class="section-note">Every figure in the archive, placed on the map where they operated or fell, then indexed by region below. <span style="color:var(--gold)">&#9733;</span> marks a CIA Memorial Wall officer, <span style="color:#8b8f9b">&#9679;</span> the wider archive. The geography is the point: it traces where states ran their secret conflicts. Click a marker or a name to open that person.</p>
+    <div class="filterbar" id="filterbar" aria-label="Filter the archive">
+      <button class="fb active" data-filter="all">All</button>
+      <button class="fb" data-filter="mem">Memorial Wall <span class="fbm">&#9733;</span></button>
+      <button class="fb" data-filter="beyond">Beyond <span class="fbm dot">&#9679;</span></button>
+      <button class="fb" data-filter="wwii">WWII</button>
+      <button class="fb" data-filter="coldwar">Cold War</button>
+      <button class="fb" data-filter="modern">Modern</button>
+    </div>
     <div id="starmap" data-src="{{ '/assets/spies.json' | relative_url }}"></div>
     {% assign groups = site.spies | group_by: "region" | sort: "name" %}
     <div class="cols" style="margin-top:30px">
@@ -62,7 +70,7 @@ layout: default
         <ul>
           {% assign items = g.items | sort: "name" %}
           {% for s in items %}
-          <li><a href="{{ s.url | relative_url }}">{% if s.memorial %}<span class="st">&#9733;</span>{% else %}<span class="dt">&#9679;</span>{% endif %}{{ s.name }}</a></li>
+          <li><a href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-mem="{{ s.memorial }}" data-eras="{{ s.eras | join: ' ' }}">{% if s.memorial %}<span class="st">&#9733;</span>{% else %}<span class="dt">&#9679;</span>{% endif %}{{ s.name }}</a></li>
           {% endfor %}
         </ul>
       </div>
@@ -79,7 +87,7 @@ layout: default
     {% assign evs = site.events | sort: "year" %}
     <div class="vtimeline">
       {% for ev in evs %}
-      <div class="vt-item {{ ev.kind }}">
+      <div class="vt-item {{ ev.kind }}" data-era="{{ ev.era }}">
         <div class="vt-when">{{ ev.when | replace: "-", "–" }}{% if ev.kind == "era" %} &middot; era{% endif %}</div>
         <h3 class="vt-title"><a href="{{ ev.url | relative_url }}">{{ ev.name }}</a></h3>
         <p class="vt-blurb">{{ ev.content | strip_html | strip_newlines | strip }}</p>
@@ -87,7 +95,7 @@ layout: default
         {% if linked.size > 0 %}
         <div class="vt-spies">
           {% for s in linked %}
-          <a class="vt-spy" href="{{ s.url | relative_url }}"><span class="d {% if s.memorial %}gold{% else %}muted{% endif %}"></span>{{ s.name }}<span class="vt-yr">{{ s.tyear }}</span></a>
+          <a class="vt-spy" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-mem="{{ s.memorial }}" data-eras="{{ s.eras | join: ' ' }}"><span class="d {% if s.memorial %}gold{% else %}muted{% endif %}"></span>{{ s.name }}<span class="vt-yr">{{ s.tyear }}</span></a>
           {% endfor %}
         </div>
         {% endif %}

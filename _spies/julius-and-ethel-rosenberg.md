@@ -1,5 +1,6 @@
 ---
 name: "Julius and Ethel Rosenberg"
+slug: "julius-and-ethel-rosenberg"
 years: "d. 1953"
 role: "Soviet spy ring · New York"
 region: "United States"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1953
 tags: ["Soviet Union", "Atomic Spies"]
 events: ["soviet-atomic-bomb", "rosenberg-case"]
+eras: ["coldwar"]
 lat: 40.71
 lon: -74.01
 sources:

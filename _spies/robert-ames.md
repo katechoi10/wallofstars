@@ -1,5 +1,6 @@
 ---
 name: "Robert Ames"
+slug: "robert-ames"
 years: "1934-1983"
 role: "Near East chief · Beirut"
 region: "Middle East"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 1983
 tags: ["Lebanon"]
 events: ["lebanon-beirut", "cold-war"]
+eras: ["coldwar"]
 lat: 33.95
 lon: 35.45
 sources:

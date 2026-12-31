@@ -1,5 +1,6 @@
 ---
 name: "Hugh Francis Redmond"
+slug: "hugh-francis-redmond"
 years: "1919-1970"
 role: "Officer · China"
 region: "East Asia"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 1951
 tags: ["China", "Captivity"]
 events: ["chinese-revolution", "cold-war"]
+eras: ["coldwar"]
 lat: 31.23
 lon: 121.47
 sources:

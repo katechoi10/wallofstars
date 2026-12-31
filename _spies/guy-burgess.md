@@ -1,5 +1,6 @@
 ---
 name: "Guy Burgess"
+slug: "guy-burgess"
 years: "1911-1963"
 role: "Foreign Office / Soviet mole · United Kingdom"
 region: "Europe"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1951
 tags: ["Soviet Union", "Cambridge Five", "Defector"]
 events: ["cambridge-five-flight", "cold-war"]
+eras: ["coldwar"]
 lat: 51.505
 lon: -0.14
 sources:

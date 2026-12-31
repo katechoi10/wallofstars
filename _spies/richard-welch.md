@@ -1,5 +1,6 @@
 ---
 name: "Richard Welch"
+slug: "richard-welch"
 years: "1929-1975"
 role: "Station chief · Athens"
 region: "Europe"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 1975
 tags: ["Greece", "Assassinated"]
 events: ["cold-war"]
+eras: ["coldwar"]
 lat: 37.98
 lon: 23.73
 sources:

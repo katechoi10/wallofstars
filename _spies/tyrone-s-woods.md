@@ -1,5 +1,6 @@
 ---
 name: "Tyrone S. Woods"
+slug: "tyrone-s-woods"
 years: "1971-2012"
 role: "Security officer · Benghazi"
 region: "North Africa"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 2012
 tags: ["Libya", "Benghazi"]
 events: ["benghazi"]
+eras: ["modern"]
 lat: 32.18
 lon: 20.0
 sources:

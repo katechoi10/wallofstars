@@ -1,5 +1,6 @@
 ---
 name: "Klaus Fuchs"
+slug: "klaus-fuchs"
 years: "1911-1988"
 role: "Manhattan Project physicist · Los Alamos"
 region: "United States"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1950
 tags: ["Soviet Union", "Atomic Spies"]
 events: ["world-war-ii", "manhattan-project", "soviet-atomic-bomb", "rosenberg-case"]
+eras: ["wwii", "coldwar"]
 lat: 35.88
 lon: -106.3
 sources:

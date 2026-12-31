@@ -1,5 +1,6 @@
 ---
 name: "Mike Spann"
+slug: "mike-spann"
 years: "1969-2001"
 role: "Paramilitary officer · Afghanistan"
 region: "Afghanistan"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 2001
 tags: ["Afghanistan"]
 events: ["war-in-afghanistan", "sept-11"]
+eras: ["modern"]
 lat: 36.7
 lon: 67.11
 sources:

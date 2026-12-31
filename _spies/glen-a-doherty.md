@@ -1,5 +1,6 @@
 ---
 name: "Glen A. Doherty"
+slug: "glen-a-doherty"
 years: "1970-2012"
 role: "Security officer · Benghazi"
 region: "North Africa"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 2012
 tags: ["Libya", "Benghazi"]
 events: ["benghazi"]
+eras: ["modern"]
 lat: 32.02
 lon: 20.18
 sources:

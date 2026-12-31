@@ -1,5 +1,6 @@
 ---
 name: "Theodore Hall"
+slug: "theodore-hall"
 years: "1925-1999"
 role: "Manhattan Project physicist · Los Alamos"
 region: "United States"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1945
 tags: ["Soviet Union", "Atomic Spies"]
 events: ["world-war-ii", "manhattan-project", "soviet-atomic-bomb"]
+eras: ["wwii", "coldwar"]
 lat: 35.86
 lon: -106.28
 sources:

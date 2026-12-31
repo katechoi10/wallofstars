@@ -1,5 +1,6 @@
 ---
 name: "Kim Philby"
+slug: "kim-philby"
 years: "1912-1988"
 role: "MI6 / Soviet mole · United Kingdom"
 region: "Europe"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1963
 tags: ["Soviet Union", "Cambridge Five", "Double agent", "Defector"]
 events: ["cambridge-five-flight", "cold-war"]
+eras: ["coldwar"]
 lat: 51.515
 lon: -0.13
 sources:

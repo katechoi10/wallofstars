@@ -1,5 +1,6 @@
 ---
 name: "Douglas Mackiernan"
+slug: "douglas-mackiernan"
 years: "1913-1950"
 role: "First star · China"
 region: "East Asia"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 1950
 tags: ["China", "First star"]
 events: ["chinese-revolution", "cold-war"]
+eras: ["coldwar"]
 lat: 34.2
 lon: 84.0
 sources:

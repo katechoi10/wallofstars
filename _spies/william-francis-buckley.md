@@ -1,5 +1,6 @@
 ---
 name: "William Francis Buckley"
+slug: "william-francis-buckley"
 years: "1928-1985"
 role: "Station chief · Beirut"
 region: "Middle East"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 1985
 tags: ["Lebanon", "Captivity"]
 events: ["lebanon-beirut", "cold-war"]
+eras: ["coldwar"]
 lat: 33.78
 lon: 35.6
 sources:

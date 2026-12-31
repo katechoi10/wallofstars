@@ -1,5 +1,6 @@
 ---
 name: "Jennifer Matthews"
+slug: "jennifer-matthews"
 years: "1964-2009"
 role: "Chief of base · Khost"
 region: "Afghanistan"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 2009
 tags: ["Afghanistan", "Khost"]
 events: ["war-in-afghanistan"]
+eras: ["modern"]
 lat: 33.4
 lon: 69.85
 sources:

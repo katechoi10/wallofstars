@@ -1,5 +1,6 @@
 ---
 name: "Virginia Hall"
+slug: "virginia-hall"
 years: "1906-1982"
 role: "SOE / OSS / CIA · France"
 region: "Europe"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1944
 tags: ["United States", "Resistance", "Survived"]
 events: ["world-war-ii", "soe-france"]
+eras: ["wwii"]
 lat: 45.76
 lon: 4.84
 sources:

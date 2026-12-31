@@ -1,5 +1,6 @@
 ---
 name: "Anthony Blunt"
+slug: "anthony-blunt"
 years: "1907-1983"
 role: "MI5 / art historian · United Kingdom"
 region: "Europe"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1951
 tags: ["Soviet Union", "Cambridge Five"]
 events: ["world-war-ii", "cambridge-five-flight"]
+eras: ["wwii", "coldwar"]
 lat: 51.5
 lon: -0.1
 sources:

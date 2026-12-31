@@ -1,5 +1,6 @@
 ---
 name: "Donald Maclean"
+slug: "donald-maclean"
 years: "1913-1983"
 role: "Foreign Office / Soviet mole · United Kingdom"
 region: "Europe"
@@ -8,6 +9,7 @@ memorial: false
 tyear: 1951
 tags: ["Soviet Union", "Cambridge Five", "Defector"]
 events: ["cambridge-five-flight", "soviet-atomic-bomb", "cold-war"]
+eras: ["coldwar"]
 lat: 51.52
 lon: -0.11
 sources:

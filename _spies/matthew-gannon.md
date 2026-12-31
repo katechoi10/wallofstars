@@ -1,5 +1,6 @@
 ---
 name: "Matthew Gannon"
+slug: "matthew-gannon"
 years: "1954-1988"
 role: "Officer · Beirut"
 region: "Middle East"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 1988
 tags: ["Lockerbie"]
 events: ["lockerbie"]
+eras: ["coldwar"]
 lat: 55.12
 lon: -3.35
 sources:

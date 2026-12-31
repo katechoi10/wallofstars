@@ -1,5 +1,6 @@
 ---
 name: "Elizabeth Hanson"
+slug: "elizabeth-hanson"
 years: "1979-2009"
 role: "Targeting analyst · Kabul"
 region: "Afghanistan"
@@ -8,6 +9,7 @@ memorial: true
 tyear: 2009
 tags: ["Afghanistan", "Khost"]
 events: ["war-in-afghanistan"]
+eras: ["modern"]
 lat: 33.22
 lon: 70.05
 sources:
