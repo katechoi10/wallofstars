@@ -27,9 +27,13 @@
   fetch('/assets/spies.json').then(function (r) { return r.json(); }).then(function (data) {
     if (!data.length) return;
 
-    // reduced motion, touch, or small screens get the clean horizontal strip
+    // Touch or small screens get the clean horizontal strip. Every desktop,
+    // reduced-motion included, gets the same 3D fan so the look is identical
+    // across Mac and Windows; the idle auto-spin is the only thing gated on
+    // reduced motion (see IDLE below), so a reduced-motion machine shows the
+    // same fan, just static until dragged.
     var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if (reduce || coarse || window.innerWidth < 760) {
+    if (coarse || window.innerWidth < 760) {
       host.classList.add('ready', 'flat');
       ring.innerHTML = data.map(cardHTML).join('');
       ring.className = 'stage-flat';
@@ -49,7 +53,7 @@
     // clean horizontal separation (no overlap, no text clipping across neighbors)
     // and Windows renders the same curve as macOS. STEP (px between neighbors)
     // stays wider than the card so adjacent cards never collide.
-    var VIS = 4, IDLE = 4;                          // visible half-window; idle deg/sec
+    var VIS = 4, IDLE = reduce ? 0 : 4;             // visible half-window; idle deg/sec (no idle spin under reduced motion)
     function fitStep() { var w = host.clientWidth || 960; return Math.max(126, Math.min(150, w / 5)); }
     var STEP = fitStep();
     window.addEventListener('resize', function () { STEP = fitStep(); });
@@ -81,6 +85,8 @@
         vel += (IDLE - vel) * Math.min(1, dt * 2.2);           // inertia eases back to idle
       }
       render();
+      // reduced motion has no idle spin: once a drag settles, stop the loop
+      if (reduce && !dragging && Math.abs(vel) < 0.03) { raf = null; return; }
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
@@ -102,7 +108,7 @@
     // the point to find the card under it (elementFromPoint skips the faded,
     // pointer-events:none side cards and returns the front one).
     var downX = 0, downY = 0;
-    function down(x, y) { dragging = true; moved = 0; lastX = x; downX = x; downY = y; lastDX = 0; vel = 0; }
+    function down(x, y) { dragging = true; moved = 0; lastX = x; downX = x; downY = y; lastDX = 0; vel = 0; if (!raf) { prevT = 0; raf = requestAnimationFrame(frame); } }
     function move(x) { if (!dragging) return; var dx = x - lastX; lastX = x; lastDX = dx; moved += Math.abs(dx); rot += dx * 0.3; }
     function up() {
       if (!dragging) return;
