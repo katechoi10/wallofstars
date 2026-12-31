@@ -41,22 +41,38 @@
     var cards = Array.prototype.slice.call(ring.querySelectorAll('.scard'));
     var N = cards.length;
     var step = 360 / N;
-    var cw = 150;
-    var radius = Math.round((cw * 1.05) / (2 * Math.tan(Math.PI / N)));
-    radius = Math.max(radius, 260);
-    cards.forEach(function (c, i) { c._a = i * step; c.style.transform = 'rotateY(' + c._a + 'deg) translateZ(' + radius + 'px)'; });
+    cards.forEach(function (c, i) { c._a = i * step; });
 
-    var rot = 0, vel = 0.03, dragging = false, moved = 0, lastX = 0, raf;
-    function frame() {
-      if (!dragging) rot += vel;
-      ring.style.transform = 'translateZ(-' + radius + 'px) rotateY(' + rot + 'deg)';
+    // Deterministic coverflow curve. Each card's scale and horizontal position
+    // are computed explicitly from its angle, so Windows and macOS render the
+    // identical depth falloff instead of relying on browser 3D/perspective rounding.
+    var SPREAD = 232, DEPTH = 70, TILT = 0.42, IDLE = 3.2; // IDLE = deg/sec idle spin
+    var rot = 0, vel = IDLE, dragging = false, moved = 0, lastX = 0, lastDX = 0, prevT = 0, raf = null;
+
+    function render() {
       for (var i = 0; i < N; i++) {
         var world = ((rot + cards[i]._a) % 360 + 540) % 360 - 180; // -180..180, 0 = front
-        var f = (Math.cos(world * Math.PI / 180) + 1) / 2;         // 1 front, 0 back
-        cards[i].style.opacity = (0.14 + 0.86 * f).toFixed(3);
-        cards[i].style.pointerEvents = f > 0.55 ? 'auto' : 'none';
-        cards[i].style.zIndex = Math.round(f * 100);
+        var rad = world * Math.PI / 180;
+        var f = (Math.cos(rad) + 1) / 2;                       // 1 front, 0 back
+        var d = world < -90 ? -1 : world > 90 ? 1 : world / 90;
+        var sc = 1 - 0.22 * Math.abs(d);                       // 1.0 center -> 0.78 edges
+        var x = Math.sin(rad) * SPREAD;
+        var z = (Math.cos(rad) - 1) * DEPTH;
+        var c = cards[i];
+        c.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + (world * TILT).toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+        c.style.opacity = (0.12 + 0.88 * f).toFixed(3);
+        c.style.zIndex = Math.round(f * 100);
+        c.style.pointerEvents = f > 0.6 ? 'auto' : 'none';
       }
+    }
+
+    function frame(now) {
+      var dt = prevT ? Math.min(0.05, (now - prevT) / 1000) : 0.016; prevT = now;
+      if (!dragging) {
+        rot += vel * dt;
+        vel += (IDLE - vel) * Math.min(1, dt * 2.2);           // inertia eases back to idle
+      }
+      render();
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
@@ -65,22 +81,29 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          if (e.isIntersecting) { if (!raf) raf = requestAnimationFrame(frame); }
+          if (e.isIntersecting) { if (!raf) { prevT = 0; raf = requestAnimationFrame(frame); } }
           else { if (raf) { cancelAnimationFrame(raf); raf = null; } }
         });
       }, { threshold: 0 }).observe(host);
     }
 
-    // drag to spin
-    function down(x) { dragging = true; moved = 0; lastX = x; vel = 0; }
-    function move(x) { if (!dragging) return; var dx = x - lastX; lastX = x; moved += Math.abs(dx); rot += dx * 0.35; }
-    function up() { if (!dragging) return; dragging = false; vel = 0.03; }
-    ring.addEventListener('mousedown', function (e) { down(e.clientX); e.preventDefault(); });
-    window.addEventListener('mousemove', function (e) { move(e.clientX); });
-    window.addEventListener('mouseup', up);
-    ring.addEventListener('touchstart', function (e) { down(e.touches[0].clientX); }, { passive: true });
-    ring.addEventListener('touchmove', function (e) { move(e.touches[0].clientX); }, { passive: true });
-    ring.addEventListener('touchend', up);
+    // unified pointer drag with capture (identical on mouse, trackpad, touch, pen)
+    function down(x) { dragging = true; moved = 0; lastX = x; lastDX = 0; vel = 0; }
+    function move(x) { if (!dragging) return; var dx = x - lastX; lastX = x; lastDX = dx; moved += Math.abs(dx); rot += dx * 0.3; }
+    function up() { if (!dragging) return; dragging = false; vel = Math.max(-240, Math.min(240, lastDX * 22)); }
+    if (window.PointerEvent) {
+      ring.addEventListener('pointerdown', function (e) { down(e.clientX); if (ring.setPointerCapture) { try { ring.setPointerCapture(e.pointerId); } catch (_) {} } e.preventDefault(); });
+      ring.addEventListener('pointermove', function (e) { move(e.clientX); });
+      ring.addEventListener('pointerup', up);
+      ring.addEventListener('pointercancel', up);
+    } else {
+      ring.addEventListener('mousedown', function (e) { down(e.clientX); e.preventDefault(); });
+      window.addEventListener('mousemove', function (e) { move(e.clientX); });
+      window.addEventListener('mouseup', up);
+      ring.addEventListener('touchstart', function (e) { down(e.touches[0].clientX); }, { passive: true });
+      ring.addEventListener('touchmove', function (e) { move(e.touches[0].clientX); }, { passive: true });
+      ring.addEventListener('touchend', up);
+    }
 
     wireClicks(function () { return moved > 6; });
   }).catch(function () {});

@@ -57,14 +57,28 @@
       .then(function (topo) {
         if (window.topojson) {
           var gj = topojson.feature(topo, topo.objects.countries);
-          L.geoJSON(gj, { interactive: false, noWrap: true, style: { color: '#2A3244', weight: .6, fillColor: '#0E1118', fillOpacity: 1 } }).addTo(map);
+          L.geoJSON(gj, { interactive: false, noWrap: true, style: { color: '#334057', weight: .75, fillColor: '#161C28', fillOpacity: 1 } }).addTo(map);
         }
       }).catch(function () {});
 
-    var pts = [];
+    // fan out figures that share a city so every pin stays individually clickable
+    var coordGroups = {};
     FIG.forEach(function (f) {
       if (f.lat == null || f.lon == null) return;
-      var m = L.circleMarker([f.lat, f.lon], markerStyle(f, false)).addTo(map);
+      var k = f.lat.toFixed(1) + ',' + f.lon.toFixed(1);
+      (coordGroups[k] = coordGroups[k] || []).push(1);
+    });
+    var jIdx = {}, pts = [];
+    FIG.forEach(function (f) {
+      if (f.lat == null || f.lon == null) return;
+      var lat = f.lat, lon = f.lon, k = lat.toFixed(1) + ',' + lon.toFixed(1), grp = coordGroups[k];
+      if (grp && grp.length > 1) {
+        var gi = (jIdx[k] = (jIdx[k] || 0)); jIdx[k]++;
+        var ang = (gi / grp.length) * 2 * Math.PI, rr = 0.8;
+        lat += Math.sin(ang) * rr;
+        lon += Math.cos(ang) * rr / Math.max(0.35, Math.cos(f.lat * Math.PI / 180));
+      }
+      var m = L.circleMarker([lat, lon], markerStyle(f, false)).addTo(map);
       var cls = f.memorial ? '\u2605 Memorial Wall' : '\u2022 Wider archive';
       m.bindTooltip(
         '<strong>' + esc(f.name) + '</strong><br>' +
@@ -75,7 +89,7 @@
       m.on('mouseover', function () { highlight(f.slug, true); });
       m.on('mouseout', function () { highlight(f.slug, false); });
       MARKERS[f.slug] = m;
-      pts.push([f.lat, f.lon]);
+      pts.push([lat, lon]);
     });
     if (pts.length) map.fitBounds(pts, { padding: [42, 42] });
 

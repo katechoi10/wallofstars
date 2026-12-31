@@ -45,7 +45,7 @@ a:hover{color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
 :focus:not(:focus-visible){outline:none}
 ::selection{background:rgba(212,175,90,.28)}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.wrap{width:min(94vw,var(--maxw));margin:0 auto;padding:0 var(--gutter)}
 .wrap.narrow{max-width:800px}
 .skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--gold);color:#14171D;font-family:var(--mono);font-size:12px;padding:10px 16px;border-radius:0 0 8px 0}
 .skip:focus{left:0;color:#14171D}
@@ -143,7 +143,7 @@ h2 .it{font-style:italic;color:var(--gold);font-weight:500}
 .empty-state button{background:var(--gold);color:#14171D;border:none;border-radius:9999px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;margin-left:8px;cursor:pointer}
 
 /* map */
-#starmap{position:relative;isolation:isolate;z-index:1;height:clamp(460px,60vh,640px);border:1px solid var(--line);border-radius:var(--rc);margin-top:6px;background:#0b0d12}
+#starmap{position:relative;isolation:isolate;z-index:1;height:clamp(460px,60vh,640px);border:1px solid var(--line);border-radius:var(--rc);margin-top:6px;background:#090D16}
 .leaflet-container{background:#0b0d12;font-family:var(--sans)}
 .leaflet-tooltip.spy-tt{background:#101520;color:#F6F4EF;border:1px solid #232B3B;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);padding:8px 11px;line-height:1.45}
 .leaflet-tooltip.spy-tt strong{font-family:var(--serif);font-size:14px}
@@ -335,3 +335,43 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 .essay-body blockquote{margin:0 0 22px;padding:4px 0 4px 20px;border-left:3px solid var(--gold)}
 .essay-body blockquote p{margin:0 0 12px;font-family:var(--serif);font-style:normal;color:var(--ink);font-size:clamp(16px,0.4vw + 15px,18px);line-height:1.6}
 .essay-body blockquote p:last-child{margin-bottom:0}
+
+/* ===== tabular numerals for years, counts, dates (Phase 5 §1) ===== */
+.idx-meta,.vt-yr,.vt-when,.count-badge,.fb-count,.essay-tag,.drawer-meta,.meta,.tt-meta,.kicker .n,.spytitle .yr,.years{font-variant-numeric:tabular-nums}
+
+/* ===== convergence band + archive steps (Phase 5 §6) ===== */
+.converge{margin:14px 0 36px}
+.converge-svg{display:block;width:100%;max-width:600px;height:auto;margin:4px auto 0}
+.cv-vertices circle{fill:var(--gold)}
+.cv-vertices text{font-family:var(--serif);font-size:19px;fill:var(--ink)}
+.cv-ring{fill:rgba(8,10,15,.55);stroke:var(--gold);stroke-width:1.5}
+.cv-word{font-family:var(--serif);font-style:italic;font-size:26px;fill:var(--gold)}
+.converge-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:760px;margin:10px auto 0}
+.cv-axis{text-align:center}
+.cv-axis .cv-h{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold);margin-bottom:5px}
+.cv-axis .cv-sub{color:var(--muted);font-size:13.5px;line-height:1.5}
+.converge-note{max-width:62ch;margin:20px auto 0;text-align:center;color:var(--ink);font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.5}
+
+/* draw-in animation (gated on .js so no-JS shows the final state) */
+.js .cv-line{stroke-dasharray:470;stroke-dashoffset:470}
+.js .cv-ring{stroke-dasharray:302;stroke-dashoffset:302}
+.js .cv-word{opacity:0}
+.converge.in .cv-line{animation:cvdraw 1.05s cubic-bezier(.22,1,.36,1) forwards}
+.converge.in .cv-line:nth-child(2){animation-delay:.16s}
+.converge.in .cv-line:nth-child(3){animation-delay:.32s}
+.converge.in .cv-ring{animation:cvdraw 0.85s cubic-bezier(.22,1,.36,1) 1.0s forwards}
+.converge.in .cv-word{animation:cvfade .6s ease 1.3s forwards}
+@keyframes cvdraw{to{stroke-dashoffset:0}}
+@keyframes cvfade{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .js .cv-line,.js .cv-ring{stroke-dashoffset:0}
+  .js .cv-word{opacity:1}
+  .converge.in .cv-line,.converge.in .cv-ring,.converge.in .cv-word{animation:none}
+}
+
+/* 4-step archive walkthrough */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;margin-top:18px}
+.step{background:var(--panel);padding:22px 20px}
+.step-n{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gold)}
+.step h3{font-family:var(--serif);font-size:1.18rem;font-weight:600;margin:9px 0 9px;line-height:1.2}
+.step p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0}

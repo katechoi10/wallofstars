@@ -45,6 +45,19 @@
     tick();
   }
 
+  // convergence band: draw the triangle when it enters the viewport
+  var cv = document.getElementById('converge');
+  if (cv) {
+    if ('IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { cv.classList.add('in'); cio.disconnect(); } });
+      }, { threshold: 0.3 });
+      cio.observe(cv);
+    } else {
+      cv.classList.add('in');
+    }
+  }
+
   // reveal timeline entries on scroll
   var items = document.querySelectorAll('.vt-item');
   if (!items.length) return;
