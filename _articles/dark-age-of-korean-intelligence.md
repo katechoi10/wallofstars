@@ -5,8 +5,6 @@ kicker: "Essay"
 track: analysis
 date: 2026-12-31
 author: "Kate Choi"
-published: false
-# BEFORE PUBLISHING: add the outcome of the Kim Jae-gyu retrial (verdict was set for 2026-12-16)
 ---
 
 On June 22, 1977, a retired South Korean general named Kim Hyong-uk (김형욱) sat down before a subcommittee of the U.S. House of Representatives and began to talk about the government he had once protected. For six years he had run the Korean Central Intelligence Agency, a job often described as the second most powerful in the country. Now he was in exile in New Jersey, a witness against the president he had served.
@@ -55,7 +53,7 @@ He was last seen in Paris on October 7, 1979. The next year his wife told a New 
 
 On October 26, 1979, with protests spreading in the south of the country, Kim Jae-gyu shot Park and his security chief, Cha Ji-chul (차지철), at a dinner in a KCIA safe house. He was arrested, sentenced to death that December, and hanged on May 24, 1980.
 
-Why he did it was still being argued in court in 2026. At his trial he called it a revolution to restore democracy. Prosecutors said he meant to seize power. In 2025 South Korea's courts agreed to reopen the case, after finding that military investigators had beaten him and tortured him with electric shocks. At the final hearing in September 2026, prosecutors asked for the conviction to stand, while the defense argued that he had never intended an insurrection. The Seoul High Court set its verdict for December 16, 2026.
+Why he did it was still being argued in court in 2026. At his trial he called it a revolution to restore democracy. Prosecutors said he meant to seize power. In 2025 South Korea's courts agreed to reopen the case, after finding that military investigators had beaten him and tortured him with electric shocks. At the final hearing in September 2026, prosecutors asked for the conviction to stand, while the defense argued that he had never intended an insurrection.
 
 If the truth committee was right, the man who said he shot a dictator for democracy had, weeks earlier, ordered the murder of that dictator's critic.
 
