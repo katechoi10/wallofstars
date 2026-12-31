@@ -27,8 +27,9 @@
   fetch('/assets/spies.json').then(function (r) { return r.json(); }).then(function (data) {
     if (!data.length) return;
 
-    // reduced motion / coarse fallback: a simple horizontal strip
-    if (reduce) {
+    // reduced motion, touch, or small screens get the clean horizontal strip
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (reduce || coarse || window.innerWidth < 760) {
       host.classList.add('ready', 'flat');
       ring.innerHTML = data.map(cardHTML).join('');
       ring.className = 'stage-flat';
@@ -43,26 +44,33 @@
     var step = 360 / N;
     cards.forEach(function (c, i) { c._a = i * step; });
 
-    // Deterministic coverflow curve. Each card's scale and horizontal position
-    // are computed explicitly from its angle, so Windows and macOS render the
-    // identical depth falloff instead of relying on browser 3D/perspective rounding.
-    var SPREAD = 232, DEPTH = 70, TILT = 0.42, IDLE = 3.2; // IDLE = deg/sec idle spin
+    // Deterministic fanned carousel. Each card's position/scale/opacity comes from
+    // its signed distance (in card-steps) from the focused center, so cards keep
+    // clean horizontal separation (no overlap, no text clipping across neighbors)
+    // and Windows renders the same curve as macOS. STEP (px between neighbors)
+    // stays wider than the card so adjacent cards never collide.
+    var VIS = 4, IDLE = 4;                          // visible half-window; idle deg/sec
+    function fitStep() { var w = host.clientWidth || 960; return Math.max(126, Math.min(150, w / 5)); }
+    var STEP = fitStep();
+    window.addEventListener('resize', function () { STEP = fitStep(); });
     var rot = 0, vel = IDLE, dragging = false, moved = 0, lastX = 0, lastDX = 0, prevT = 0, raf = null;
 
     function render() {
       for (var i = 0; i < N; i++) {
         var world = ((rot + cards[i]._a) % 360 + 540) % 360 - 180; // -180..180, 0 = front
-        var rad = world * Math.PI / 180;
-        var f = (Math.cos(rad) + 1) / 2;                       // 1 front, 0 back
-        var d = world < -90 ? -1 : world > 90 ? 1 : world / 90;
-        var sc = 1 - 0.22 * Math.abs(d);                       // 1.0 center -> 0.78 edges
-        var x = Math.sin(rad) * SPREAD;
-        var z = (Math.cos(rad) - 1) * DEPTH;
+        var o = world / step;                        // signed distance in card-steps
+        var ao = Math.abs(o);
         var c = cards[i];
-        c.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + (world * TILT).toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
-        c.style.opacity = (0.12 + 0.88 * f).toFixed(3);
-        c.style.zIndex = Math.round(f * 100);
-        c.style.pointerEvents = f > 0.6 ? 'auto' : 'none';
+        if (ao > VIS) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; c.classList.remove('front'); continue; }
+        var scale = Math.max(0.78, 1 - 0.075 * ao); // 1.0 center -> ~0.78 edges
+        var x = o * STEP;
+        var z = -ao * 24;
+        var ry = Math.max(-22, Math.min(22, -o * 4.5));
+        c.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+        c.style.opacity = (ao <= VIS - 1 ? 1 : (VIS - ao)).toFixed(3);
+        c.style.zIndex = Math.round(300 - ao * 10);
+        c.style.pointerEvents = ao < 1.4 ? 'auto' : 'none';
+        c.classList.toggle('front', ao < 0.6);
       }
     }
 

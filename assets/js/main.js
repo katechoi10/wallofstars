@@ -31,11 +31,11 @@
 
   // ---------------- map ----------------
   function markerStyle(f, on) {
-    var mem = !!f.memorial, fill = mem ? '#D4AF5A' : '#E2E8F4';
+    var mem = !!f.memorial, fill = mem ? '#D4AF5A' : '#DCE2EE';
     return {
       pane: 'markers',
       radius: (mem ? 6.5 : 5.5) + (on ? 3 : 0),
-      color: on ? (mem ? '#F4E4B0' : '#FFFFFF') : '#070A11',
+      color: on ? (mem ? '#F4E4B0' : '#FFFFFF') : '#080B12',
       weight: on ? 3 : 1.5,
       fillColor: fill,
       fillOpacity: 1,
@@ -61,8 +61,10 @@
       for (var i = 1; i < ring.length; i++) {
         var a = ring[i - 1], b = ring[i], d = b[0] - a[0];
         if (Math.abs(d) > 180) {
-          var sign = a[0] > 0 ? 1 : -1, bAdj = b[0] + (b[0] < 0 ? 360 : -360);
-          var t = (sign * 180 - a[0]) / (bAdj - a[0]), lat = a[1] + t * (b[1] - a[1]);
+          var sign = a[0] > 0 ? 1 : -1, bAdj = b[0] + (b[0] < 0 ? 360 : -360), denom = bAdj - a[0];
+          var t = denom ? (sign * 180 - a[0]) / denom : 0;
+          if (t < 0) t = 0; else if (t > 1) t = 1;
+          var lat = a[1] + t * (b[1] - a[1]);
           cur.push([sign * 180, lat]); segs.push(cur); cur = [[-sign * 180, lat], b];
         } else cur.push(b);
       }
