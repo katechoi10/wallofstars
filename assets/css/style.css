@@ -260,3 +260,25 @@ body.no-scroll{overflow:hidden}
 footer{padding:40px 0 64px;color:var(--muted);font-size:13px;line-height:1.7;font-family:var(--sans);background:var(--bg)}
 footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 .cmail a{color:var(--gold)}
+
+/* hero 3D stage */
+.stage-3d{display:none;position:relative;height:300px;margin:42px auto 0;max-width:var(--maxw);perspective:1100px}
+.stage-3d.ready{display:block}
+.stage-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;cursor:grab}
+.stage-ring:active{cursor:grabbing}
+.scard{position:absolute;width:150px;height:200px;left:-75px;top:-100px;border-radius:16px;border:1px solid #232B3B;background:#101520;overflow:hidden;backface-visibility:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45);will-change:transform,opacity}
+.scard:hover{border-color:var(--gold)}
+.scard-img{position:absolute;inset:0;background-size:cover;background-position:center 18%}
+.scard-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,15,.05),rgba(8,10,15,.88))}
+.scard-inner{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.scard-mark{position:absolute;top:12px;left:14px;font-size:16px;color:var(--gold);line-height:1}
+.scard.archive .scard-mark{font-size:12px;color:#9EA7B8}
+.scard-name{position:relative;font-family:var(--serif);font-size:16px;line-height:1.14;color:#F6F4EF;margin-bottom:6px}
+.scard-meta{position:relative;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:#B8C0D0}
+.stage-hint{text-align:center;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:16px 0 0}
+.stage-3d.flat{height:auto;perspective:none}
+.stage-flat{position:static;display:flex;gap:14px;overflow-x:auto;width:auto!important;height:auto!important;padding:4px 2px 12px;cursor:default}
+.stage-flat .scard{position:relative;left:auto;top:auto;flex:0 0 auto;opacity:1!important}
+
+/* drawer portrait */
+.drawer-portrait{width:100%;height:210px;object-fit:cover;object-position:center 18%;border-radius:12px;border:1px solid #232B3B;margin-bottom:16px;display:block}

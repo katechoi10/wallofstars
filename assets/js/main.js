@@ -163,6 +163,7 @@
         '<button id="dnext" aria-label="Next figure">Next &rarr;</button></div>' +
         '<button class="drawer-close" id="dclose" aria-label="Close">&times;</button>' +
       '</div>' +
+      '<div id="dportrait"></div>' +
       '<div class="drawer-meta" id="dmeta"></div>' +
       '<h2 class="drawer-name" id="dname"></h2>' +
       '<div class="drawer-role" id="drole"></div>' +
@@ -193,6 +194,9 @@
     qs('#dname').textContent = f.name;
     qs('#drole').textContent = f.role || '';
     qs('#dfull').setAttribute('href', f.url);
+    var dp = qs('#dportrait');
+    var pimg = (window.PORTRAITS || {})[slug];
+    dp.innerHTML = pimg ? '<img class="drawer-portrait" src="' + esc(pimg) + '" alt="' + esc(f.name) + '" loading="lazy">' : '';
 
     var tabs = [{ k: 'Overview', html: '<p>' + esc(f.overview || 'Overview coming soon.') + '</p>' }];
     if (f.impact) tabs.push({ k: 'Diplomatic Impact', html: '<p>' + esc(f.impact) + '</p>' });
@@ -321,4 +325,7 @@
     var tag = (e.target && e.target.tagName) || '';
     if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); openSearch(); }
   });
+
+  // expose for the hero stage
+  window.WOS = { openDrawer: openDrawer, setFilter: setFilter };
 })();
