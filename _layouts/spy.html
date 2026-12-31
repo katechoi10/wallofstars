@@ -3,7 +3,10 @@ layout: default
 ---
 <article class="section">
   <div class="wrap narrow">
-    <p class="backlink"><a href="{{ '/#officers' | relative_url }}">&larr; The archive</a></p>
+    <div class="returnbar">
+      <a class="backbtn" href="{{ '/#officers' | relative_url }}">&larr; Back to Archive</a>
+      <span class="crumb">Archive <span class="sep">/</span> {% if page.memorial %}Named Stars{% else %}Beyond the Wall{% endif %} <span class="sep">/</span> {{ page.name }}</span>
+    </div>
     <figure class="figurehead" id="figure-portrait" data-slug="{{ page.slug }}" data-name="{{ page.name }}" hidden></figure>
     <div class="meta">{{ page.years | replace: "-", "–" }}{% if page.service %} &middot; {{ page.service }}{% endif %}</div>
     <h1 class="spytitle">{{ page.name }}</h1>
@@ -15,7 +18,7 @@ layout: default
       {% for t in page.tags %}{% unless t == page.region %}<span class="tag">{{ t }}</span>{% endunless %}{% endfor %}
     </div>
 
-    <div class="rec-head">Record &amp; Context</div>
+    <div class="rec-head"><span>Record &amp; Context</span><button class="copylink" type="button" data-url="{{ page.url | absolute_url }}">Copy link</button></div>
     <dl class="record">
       <div class="rec-row"><dt>Years</dt><dd>{{ page.years | replace: "-", "–" }}</dd></div>
       {% if page.region %}<div class="rec-row"><dt>Theater</dt><dd>{{ page.region }}</dd></div>{% endif %}

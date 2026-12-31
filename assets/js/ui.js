@@ -45,6 +45,40 @@
     tick();
   }
 
+  // masthead active-section indicator (scroll spy)
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    var secMap = {};
+    navLinks.forEach(function (a) {
+      var h = a.getAttribute('href') || '', id = h.indexOf('#') >= 0 ? h.split('#')[1] : '';
+      var el = id && document.getElementById(id);
+      if (el) secMap[id] = a;
+    });
+    if (Object.keys(secMap).length) {
+      var spy = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            navLinks.forEach(function (l) { l.classList.remove('active'); });
+            if (secMap[e.target.id]) secMap[e.target.id].classList.add('active');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      Object.keys(secMap).forEach(function (id) { spy.observe(document.getElementById(id)); });
+    }
+  }
+
+  // copy-link / citation buttons (dossier drawer + figure pages)
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.copylink') : null;
+    if (!b) return;
+    e.preventDefault();
+    var url = b.getAttribute('data-url') || window.location.href;
+    var orig = b.textContent;
+    var done = function () { b.textContent = 'Copied'; b.classList.add('copied'); setTimeout(function () { b.textContent = orig; b.classList.remove('copied'); }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done).catch(function () {}); }
+    else { try { var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); } catch (_) {} }
+  });
+
   // convergence band: draw the triangle on entry, then start ambient motion
   var cv = document.getElementById('converge');
   if (cv) {

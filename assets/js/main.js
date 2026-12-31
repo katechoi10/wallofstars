@@ -1,5 +1,6 @@
 (function () {
   var FIG = [], BY = {}, MARKERS = {}, ORDER = [], map = null, current = null, currentFilter = 'all';
+  var WORLD_PTS = null, resetBtn = null, initZoom = null;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function qs(s, c) { return (c || document).querySelector(s); }
@@ -111,41 +112,105 @@
         }).addTo(map);
       }).catch(function () {});
 
-    // fan out figures that share a city so every pin stays individually clickable
-    var coordGroups = {};
+    // markers at true coordinates; overlapping same-city pins are resolved on
+    // click by a multi-figure picker (pickOrOpen), so every figure stays reachable
+    var pts = [];
     FIG.forEach(function (f) {
       if (f.lat == null || f.lon == null) return;
-      var k = f.lat.toFixed(1) + ',' + f.lon.toFixed(1);
-      (coordGroups[k] = coordGroups[k] || []).push(1);
-    });
-    var jIdx = {}, pts = [];
-    FIG.forEach(function (f) {
-      if (f.lat == null || f.lon == null) return;
-      var lat = f.lat, lon = f.lon, k = lat.toFixed(1) + ',' + lon.toFixed(1), grp = coordGroups[k];
-      if (grp && grp.length > 1) {
-        var gi = (jIdx[k] = (jIdx[k] || 0)); jIdx[k]++;
-        var ang = (gi / grp.length) * 2 * Math.PI, rr = 0.8;
-        lat += Math.sin(ang) * rr;
-        lon += Math.cos(ang) * rr / Math.max(0.35, Math.cos(f.lat * Math.PI / 180));
-      }
-      var m = L.circleMarker([lat, lon], markerStyle(f, false)).addTo(map);
+      var m = L.circleMarker([f.lat, f.lon], markerStyle(f, false)).addTo(map);
       m.bindTooltip(
         '<strong>' + esc(f.name) + '</strong>' +
         '<span class="tt-meta">' + esc(endash(f.years)) + (f.years && f.region ? ' \u00b7 ' : '') + esc(f.region || '') + '</span>',
         { direction: 'top', offset: [0, -8], className: 'spy-tt', opacity: 1 });
-      m.on('click', function () { openDrawer(f.slug); });
+      m.on('click', function () { pickOrOpen(f.slug); });
       m.on('mouseover', function () { highlight(f.slug, true); });
       m.on('mouseout', function () { highlight(f.slug, false); });
       MARKERS[f.slug] = m;
-      pts.push([lat, lon]);
+      pts.push([f.lat, f.lon]);
+      // route hook: if a figure later gets f.route = [[lat,lon],...], a dashed
+      // hairline joins the posts on hover. Inert while no figure has a route.
+      if (f.route && f.route.length > 1) {
+        var rl = L.polyline(f.route, { color: '#3F4E69', weight: 1, dashArray: '4 5', opacity: 0, interactive: false }).addTo(map);
+        m.on('mouseover', function () { rl.setStyle({ opacity: .85 }); });
+        m.on('mouseout', function () { rl.setStyle({ opacity: 0 }); });
+      }
     });
+    WORLD_PTS = pts;
     if (pts.length) map.fitBounds(pts, { padding: [42, 42] });
+
+    // "Reset world view" control, shown once the map is zoomed/panned in
+    resetBtn = document.createElement('button');
+    resetBtn.type = 'button'; resetBtn.className = 'map-reset'; resetBtn.textContent = 'Reset world view'; resetBtn.hidden = true;
+    resetBtn.addEventListener('click', function () { closePicker(); if (WORLD_PTS) map.fitBounds(WORLD_PTS, { padding: [42, 42], animate: !reduce }); });
+    mapEl.appendChild(resetBtn);
+    map.once('moveend', function () { initZoom = map.getZoom(); });
+    map.on('zoomend', function () { if (resetBtn && initZoom != null) resetBtn.hidden = (map.getZoom() <= initZoom + 0.3); });
+    map.on('movestart zoomstart', closePicker);
+    map.on('click', closePicker);
 
     qsa('#regions a[data-slug]').forEach(function (a) {
       var slug = a.getAttribute('data-slug');
       a.addEventListener('mouseenter', function () { highlight(slug, true); });
       a.addEventListener('mouseleave', function () { highlight(slug, false); });
     });
+    // region cards pan the map to that region's figures
+    qsa('.spotlight .spot').forEach(function (spot) {
+      var nameEl = qs('.spot-h span', spot);
+      if (!nameEl) return;
+      var region = nameEl.textContent.replace('\u2192', '').trim();
+      nameEl.classList.add('spot-pan');
+      nameEl.setAttribute('role', 'button'); nameEl.setAttribute('tabindex', '0');
+      nameEl.addEventListener('click', function () { panToRegion(region); });
+      nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); panToRegion(region); } });
+    });
+  }
+
+  // ---------------- map: multi-figure picker + region pan ----------------
+  function markersNear(slug) {
+    var m0 = MARKERS[slug]; if (!m0 || !map) return [slug];
+    var p0 = map.latLngToContainerPoint(m0.getLatLng()), near = [];
+    Object.keys(MARKERS).forEach(function (s) {
+      var m = MARKERS[s]; if (!map.hasLayer(m)) return;
+      var p = map.latLngToContainerPoint(m.getLatLng());
+      if (Math.abs(p.x - p0.x) < 16 && Math.abs(p.y - p0.y) < 16) near.push(s);
+    });
+    return near.length ? near : [slug];
+  }
+  function pickOrOpen(slug) {
+    var group = markersNear(slug);
+    if (group.length > 1) openPicker(group, MARKERS[slug].getLatLng());
+    else openDrawer(slug);
+  }
+  function closePicker() { var p = document.getElementById('mappicker'); if (p && p.parentNode) p.parentNode.removeChild(p); }
+  function openPicker(slugs, latlng) {
+    closePicker();
+    var pt = map.latLngToContainerPoint(latlng);
+    var card = document.createElement('div'); card.className = 'map-picker'; card.id = 'mappicker'; card.setAttribute('role', 'dialog');
+    card.innerHTML = '<div class="mp-head">' + slugs.length + ' figures at this location</div>' +
+      slugs.map(function (s) {
+        var g = BY[s]; var mk = g.memorial ? '\u2605' : '\u2022';
+        return '<button type="button" class="mp-item" data-slug="' + esc(s) + '">' +
+          '<span class="mp-mark' + (g.memorial ? ' mem' : '') + '">' + mk + '</span>' +
+          '<span class="mp-nm">' + esc(g.name) + '</span>' +
+          '<span class="mp-meta">' + esc(endash(g.years)) + (g.region ? ' \u00b7 ' + esc(g.region) : '') + '</span></button>';
+      }).join('');
+    mapEl.appendChild(card);
+    var mw = mapEl.clientWidth, mh = mapEl.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight;
+    card.style.left = Math.min(Math.max(8, pt.x + 14), Math.max(8, mw - cw - 8)) + 'px';
+    card.style.top = Math.min(Math.max(8, pt.y + 14), Math.max(8, mh - ch - 8)) + 'px';
+    qsa('.mp-item', card).forEach(function (b) {
+      b.addEventListener('click', function () { var s = b.getAttribute('data-slug'); closePicker(); openDrawer(s); });
+    });
+    var first = card.querySelector('.mp-item'); if (first) first.focus();
+  }
+  function panToRegion(region) {
+    if (!map) return;
+    var rp = FIG.filter(function (f) { return f.region === region && f.lat != null && f.lon != null; }).map(function (f) { return [f.lat, f.lon]; });
+    if (!rp.length) return;
+    closePicker();
+    map.fitBounds(rp, { padding: [60, 60], maxZoom: 5, animate: !reduce });
+    if (resetBtn) resetBtn.hidden = false;
+    scrollToId('regions');
   }
 
   // ---------------- filter ----------------
@@ -235,7 +300,7 @@
       '<div class="drawer-meta" id="dmeta"></div>' +
       '<h2 class="drawer-name" id="dname"></h2>' +
       '<div class="drawer-role" id="drole"></div>' +
-      '<div class="rec-head">Record &amp; Context</div>' +
+      '<div class="rec-head"><span>Record &amp; Context</span><button class="copylink" type="button" id="dcopy">Copy link</button></div>' +
       '<dl class="drawer-record" id="drecord"></dl>' +
       '<div class="drawer-tabs" id="dtabs"></div>' +
       '<div class="drawer-body" id="dbody"></div>' +
@@ -254,7 +319,9 @@
   }
   function setTab(tabs, i) {
     qsa('#dtabs .dtab').forEach(function (b, j) { b.classList.toggle('active', j === i); });
-    qs('#dbody').innerHTML = tabs[i].html;
+    var body = qs('#dbody'); body.innerHTML = tabs[i].html;
+    if (!reduce) { body.style.opacity = '0'; body.style.transition = 'opacity .16s ease'; requestAnimationFrame(function () { body.style.opacity = '1'; }); }
+    else { body.style.opacity = '1'; }
   }
   function openDrawer(slug) {
     var f = BY[slug]; if (!f) return;
@@ -264,11 +331,27 @@
     qs('#dname').textContent = f.name;
     qs('#drole').textContent = f.role || '';
     qs('#dfull').setAttribute('href', f.url);
-    var recRows = [['Years', endash(f.years)], ['Theater', f.region], f.service ? ['Service', f.service] : null, ['Sources', (f.sources || []).length ? (f.sources.length + ' linked') : 'On page']].filter(Boolean);
-    qs('#drecord').innerHTML = recRows.map(function (r) { return '<div class="rec-row"><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
+    var recRows = [['Years', endash(f.years), 'period'], ['Theater', f.region, 'post'], f.service ? ['Service', f.service, ''] : null, ['Sources', (f.sources || []).length ? (f.sources.length + ' linked') : 'On page', '']].filter(Boolean);
+    qs('#drecord').innerHTML = recRows.map(function (r) {
+      var dd = r[2] && r[1] ? '<button type="button" class="rec-link" data-act="' + r[2] + '">' + esc(r[1]) + '</button>' : esc(r[1] || '\u2014');
+      return '<div class="rec-row"><dt>' + r[0] + '</dt><dd>' + dd + '</dd></div>';
+    }).join('');
+    qsa('#drecord .rec-link').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var act = b.getAttribute('data-act');
+        closeDrawer();
+        if (act === 'post') { scrollToId('regions'); if (f.region) setTimeout(function () { panToRegion(f.region); }, 420); }
+        else if (act === 'period') { scrollToId('timeline'); }
+      });
+    });
+    var dc = qs('#dcopy'); if (dc) dc.setAttribute('data-url', window.location.origin + f.url);
     var dp = qs('#dportrait');
     var pimg = (window.PORTRAITS || {})[slug];
-    dp.innerHTML = pimg ? '<img class="drawer-portrait" src="' + esc(pimg) + '" alt="' + esc(f.name) + '" loading="lazy">' : '';
+    var pcred = (window.PORTRAIT_CREDITS || {})[slug] || 'Public domain, via Wikimedia Commons.';
+    dp.innerHTML = pimg
+      ? '<div class="dp-frame"><img class="drawer-portrait" src="' + esc(pimg) + '" alt="' + esc(f.name) + '" loading="lazy"></div>' +
+        '<figcaption class="dp-credit">' + pcred + '</figcaption>'
+      : '';
 
     var tabs = [{ k: 'Overview', html: '<p>' + esc(f.overview || 'Overview coming soon.') + '</p>' }];
     if (f.impact) tabs.push({ k: 'Diplomatic Impact', html: '<p>' + esc(f.impact) + '</p>' });
@@ -394,6 +477,7 @@
     if (!dr || !dr.classList.contains('open')) document.body.classList.remove('no-scroll');
   }
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePicker();
     if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openSearch(); return; }
     var tag = (e.target && e.target.tagName) || '';
     if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); openSearch(); }
