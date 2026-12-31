@@ -16,7 +16,7 @@ layout: default
       Espionage is where history, diplomacy, and human nature meet. This archive collects
       true stories of spies and the operations around them, and asks what each one reveals
       about the way states compete, cooperate, and keep secrets.
-      <span class="muted">Written and maintained by Kate Choi.</span>
+      <span class="muted">Written and maintained by <a href="{{ '/#author' | relative_url }}" style="text-decoration:underline">Kate Choi</a>.</span>
     </p>
   </div>
   <div class="stage-3d" id="stage" aria-hidden="true"><div class="stage-ring" id="stagering"></div></div>
@@ -32,9 +32,13 @@ layout: default
         <h2>The named stars</h2>
         <p class="section-note">The CIA Memorial Wall bears 140 stars; 108 officers are publicly named, 32 remain secret even in death. The wall's stars carry no names, so these are representative. Each opens that officer's page.</p>
         {% assign officers = site.spies | where: "memorial", true | sort: "name" %}
-        <div class="starwall">
+        <div class="fig-index">
           {% for s in officers %}
-          <a class="starcell" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}"><span class="st">&#9733;</span><span class="nm">{{ s.name }}</span></a>
+          <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}">
+            <span class="idx-mark">&#9733;</span>
+            <span class="idx-name">{{ s.name }}</span>
+            <span class="idx-meta">{{ s.years | replace: "-", "–" }} &middot; {{ s.region }}</span>
+          </a>
           {% endfor %}
         </div>
       </div>
@@ -42,9 +46,13 @@ layout: default
         <h2>Beyond the Wall</h2>
         <p class="section-note">The Wall honors CIA officers who died in service. The wider history is larger: agents who survived, and the operatives and adversaries of other states. These carry a plain marker, studied on the same footing.</p>
         {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "name" %}
-        <div class="starwall">
+        <div class="fig-index">
           {% for s in archive %}
-          <a class="starcell archive" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}"><span class="st">&#9679;</span><span class="nm">{{ s.name }}</span></a>
+          <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}">
+            <span class="idx-mark dot">&#9679;</span>
+            <span class="idx-name">{{ s.name }}</span>
+            <span class="idx-meta">{{ s.years | replace: "-", "–" }} &middot; {{ s.region }}</span>
+          </a>
           {% endfor %}
         </div>
       </div>

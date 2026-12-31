@@ -9,6 +9,19 @@
     ce.innerHTML = '<a href="mailto:' + u + '@' + d + '">' + u + '@' + d + '</a>';
   }
 
+  // portrait on the full figure page (same manifest, root-relative path)
+  var fp = document.getElementById('figure-portrait');
+  if (fp) {
+    var slug = fp.getAttribute('data-slug');
+    var p = (window.PORTRAITS || {})[slug];
+    if (p) {
+      var cred = (window.PORTRAIT_CREDITS || {})[slug] || 'Public domain, via Wikimedia Commons.';
+      var nm = fp.getAttribute('data-name') || '';
+      fp.innerHTML = '<img src="' + p + '" alt="' + nm + '" loading="lazy"><figcaption>' + cred + '</figcaption>';
+      fp.hidden = false;
+    }
+  }
+
   // render Creative Commons image credits (public-domain images need none)
   var ic = document.getElementById('img-credits');
   if (ic && window.PORTRAIT_CREDITS) {

@@ -31,10 +31,15 @@
 
   // ---------------- map ----------------
   function markerStyle(f, on) {
-    var mem = !!f.memorial, col = mem ? '#D4AF5A' : '#9EA7B8';
-    return on
-      ? { radius: (mem ? 6.5 : 5) + 3, color: '#ECD79B', weight: 3, fillColor: col, fillOpacity: .95 }
-      : { radius: mem ? 6.5 : 5, color: col, weight: 2, fillColor: col, fillOpacity: mem ? .72 : .5 };
+    var mem = !!f.memorial, fill = mem ? '#D4AF5A' : '#CBD2DF';
+    return {
+      pane: 'markers',
+      radius: (mem ? 6.5 : 5.5) + (on ? 3 : 0),
+      color: on ? '#ECD79B' : '#080A0F',
+      weight: on ? 3 : 2,
+      fillColor: fill,
+      fillOpacity: 1
+    };
   }
   function highlight(slug, on) {
     var m = MARKERS[slug];
@@ -45,13 +50,14 @@
 
   function buildMap() {
     if (!mapEl || !window.L) return;
-    map = L.map('starmap', { scrollWheelZoom: false, minZoom: 2 }).setView([28, 48], 2);
+    map = L.map('starmap', { scrollWheelZoom: false, minZoom: 2, maxZoom: 7, worldCopyJump: false, maxBounds: [[-82, -180], [82, 180]], maxBoundsViscosity: 0.7 }).setView([28, 48], 2);
+    map.createPane('markers'); map.getPane('markers').style.zIndex = 650;
     fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
       .then(function (r) { return r.json(); })
       .then(function (topo) {
         if (window.topojson) {
           var gj = topojson.feature(topo, topo.objects.countries);
-          L.geoJSON(gj, { style: { color: '#232B3B', weight: .6, fillColor: '#0E1118', fillOpacity: 1 } }).addTo(map);
+          L.geoJSON(gj, { interactive: false, noWrap: true, style: { color: '#2A3244', weight: .6, fillColor: '#0E1118', fillOpacity: 1 } }).addTo(map);
         }
       }).catch(function () {});
 

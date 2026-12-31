@@ -4,6 +4,7 @@ layout: default
 <article class="section">
   <div class="wrap narrow">
     <p class="backlink"><a href="{{ '/#officers' | relative_url }}">&larr; The archive</a></p>
+    <figure class="figurehead" id="figure-portrait" data-slug="{{ page.slug }}" data-name="{{ page.name }}" hidden></figure>
     <div class="meta">{{ page.years | replace: "-", "–" }}{% if page.service %} &middot; {{ page.service }}{% endif %}</div>
     <h1 class="spytitle">{{ page.name }}</h1>
     <div class="omrole">{{ page.role }}</div>
