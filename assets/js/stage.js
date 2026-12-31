@@ -73,7 +73,7 @@
         c.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
         c.style.opacity = (ao <= VIS - 1 ? 1 : (VIS - ao)).toFixed(3);
         c.style.zIndex = Math.round(300 - ao * 10);
-        c.style.pointerEvents = ao < 1.4 ? 'auto' : 'none';
+        c.style.pointerEvents = 'auto'; // every visible card is clickable, edges included
         c.classList.toggle('front', ao < 0.6);
       }
     }
