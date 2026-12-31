@@ -95,25 +95,37 @@
       }, { threshold: 0 }).observe(host);
     }
 
-    // unified pointer drag with capture (identical on mouse, trackpad, touch, pen)
-    function down(x) { dragging = true; moved = 0; lastX = x; lastDX = 0; vel = 0; }
+    // Drag + click without pointer capture. Capturing the pointer on the ring
+    // retargets the follow-up click to the ring, so a card's own click handler
+    // never fires and the dossier never opens. Instead: track the drag on
+    // window, and on release treat a near-still press as a click, hit-testing
+    // the point to find the card under it (elementFromPoint skips the faded,
+    // pointer-events:none side cards and returns the front one).
+    var downX = 0, downY = 0;
+    function down(x, y) { dragging = true; moved = 0; lastX = x; downX = x; downY = y; lastDX = 0; vel = 0; }
     function move(x) { if (!dragging) return; var dx = x - lastX; lastX = x; lastDX = dx; moved += Math.abs(dx); rot += dx * 0.3; }
-    function up() { if (!dragging) return; dragging = false; vel = Math.max(-240, Math.min(240, lastDX * 22)); }
+    function up() {
+      if (!dragging) return;
+      dragging = false;
+      vel = Math.max(-240, Math.min(240, lastDX * 22));
+      if (moved <= 6) {
+        var el = document.elementFromPoint(downX, downY);
+        var card = el && el.closest ? el.closest('.scard') : null;
+        if (card) open(card.getAttribute('data-s'));
+      }
+    }
     if (window.PointerEvent) {
-      ring.addEventListener('pointerdown', function (e) { down(e.clientX); if (ring.setPointerCapture) { try { ring.setPointerCapture(e.pointerId); } catch (_) {} } e.preventDefault(); });
-      ring.addEventListener('pointermove', function (e) { move(e.clientX); });
-      ring.addEventListener('pointerup', up);
-      ring.addEventListener('pointercancel', up);
+      ring.addEventListener('pointerdown', function (e) { down(e.clientX, e.clientY); });
+      window.addEventListener('pointermove', function (e) { move(e.clientX); });
+      window.addEventListener('pointerup', up);
     } else {
-      ring.addEventListener('mousedown', function (e) { down(e.clientX); e.preventDefault(); });
+      ring.addEventListener('mousedown', function (e) { down(e.clientX, e.clientY); });
       window.addEventListener('mousemove', function (e) { move(e.clientX); });
       window.addEventListener('mouseup', up);
-      ring.addEventListener('touchstart', function (e) { down(e.touches[0].clientX); }, { passive: true });
+      ring.addEventListener('touchstart', function (e) { var t = e.touches[0]; down(t.clientX, t.clientY); }, { passive: true });
       ring.addEventListener('touchmove', function (e) { move(e.touches[0].clientX); }, { passive: true });
       ring.addEventListener('touchend', up);
     }
-
-    wireClicks(function () { return moved > 6; });
   }).catch(function () {});
 
   function wireClicks(wasDrag) {

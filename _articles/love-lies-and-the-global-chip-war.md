@@ -10,7 +10,7 @@ external_url: "https://thetenaflyecho.com/33262/opinion/international-affairs/lo
 
 <div class="extnote">
   <span class="el">Featured &middot; The Echo</span>
-  <span>Originally published in <em>The Echo</em>, Tenafly High School's student newspaper, on November 11, 2026, in the "Kate's Global Echoes" column on international affairs.</span>
+  <span>Originally published in <em>The Echo</em>, a student newspaper, on November 11, 2026, in the "Kate's Global Echoes" column on international affairs.</span>
   <a href="https://thetenaflyecho.com/33262/opinion/international-affairs/love-lies-and-the-global-chip-war/">Read the full article at The Echo &rarr;</a>
 </div>
 

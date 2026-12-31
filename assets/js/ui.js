@@ -76,6 +76,26 @@
     });
   }
 
+  // "By the numbers" band: archive counts from the page, live visitor counts from GoatCounter
+  var statsEl = document.getElementById('stats');
+  if (statsEl) {
+    var GC = 'wallofstars'; // GoatCounter account subdomain; must match the tracking script in default.html
+    var setStat = function (k, v) { var el = statsEl.querySelector('[data-stat="' + k + '"]'); if (el && v != null && v !== '') el.textContent = v; };
+    var countEls = function (sel) { var n = document.querySelectorAll(sel).length; return n ? n : null; };
+    setStat('figures', countEls('#roster .idx-row'));
+    setStat('stars', countEls('#officers .idx-row'));
+    setStat('events', countEls('.vtimeline .vt-item'));
+    setStat('essays', countEls('.essay-card'));
+    fetch('https://' + GC + '.goatcounter.com/counter/TOTAL.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { setStat('visits', d.count); setStat('visitors', d.count_unique); } })
+      .catch(function () {});
+    fetch('https://' + GC + '.goatcounter.com/counter/dossier.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) setStat('dossiers', d.count); })
+      .catch(function () {});
+  }
+
   // reveal timeline entries on scroll
   var items = document.querySelectorAll('.vt-item');
   if (!items.length) return;

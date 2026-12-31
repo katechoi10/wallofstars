@@ -285,6 +285,7 @@
     qs('#drawer').setAttribute('aria-hidden', 'false');
     qs('#dbackdrop').classList.add('open');
     document.body.classList.add('no-scroll');
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'dossier', title: 'Dossier opened', event: true });
   }
   function closeDrawer() {
     var d = qs('#drawer'); if (!d) return;
