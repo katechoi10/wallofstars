@@ -1,5 +1,6 @@
 (function () {
-  var FIG = [], BY = {}, MARKERS = {}, ORDER = [], map = null, current = null;
+  var FIG = [], BY = {}, MARKERS = {}, ORDER = [], map = null, current = null, currentFilter = 'all';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function qs(s, c) { return (c || document).querySelector(s); }
   function qsa(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
@@ -8,6 +9,7 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function endash(s) { return String(s || '').replace('-', '\u2013'); }
+  function scrollToId(id) { var t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 
   var mapEl = document.getElementById('starmap');
   var src = (mapEl && mapEl.getAttribute('data-src')) || '/assets/spies.json';
@@ -23,19 +25,20 @@
       buildSearch();
       wireFilters();
       wireClicks();
+      updateCounts('all');
     })
     .catch(function () { /* interactive layer unavailable; links still navigate */ });
 
   // ---------------- map ----------------
   function markerStyle(f, on) {
-    var mem = !!f.memorial, col = mem ? '#c5a059' : '#8e94a0';
+    var mem = !!f.memorial, col = mem ? '#D4AF5A' : '#9EA7B8';
     return on
-      ? { radius: (mem ? 6.5 : 5) + 3, color: '#e9cd8f', weight: 3, fillColor: col, fillOpacity: .95 }
-      : { radius: mem ? 6.5 : 5, color: col, weight: 2, fillColor: col, fillOpacity: mem ? .7 : .5 };
+      ? { radius: (mem ? 6.5 : 5) + 3, color: '#ECD79B', weight: 3, fillColor: col, fillOpacity: .95 }
+      : { radius: mem ? 6.5 : 5, color: col, weight: 2, fillColor: col, fillOpacity: mem ? .72 : .5 };
   }
   function highlight(slug, on) {
     var m = MARKERS[slug];
-    if (m) { m.setStyle(markerStyle(BY[slug], on)); if (on) m.bringToFront(); }
+    if (m && (!map || map.hasLayer(m))) { m.setStyle(markerStyle(BY[slug], on)); if (on) m.bringToFront(); }
     var link = qs('#regions a[data-slug="' + slug + '"]');
     if (link) link.classList.toggle('hl', on);
   }
@@ -48,7 +51,7 @@
       .then(function (topo) {
         if (window.topojson) {
           var gj = topojson.feature(topo, topo.objects.countries);
-          L.geoJSON(gj, { style: { color: '#2a2f3b', weight: .6, fillColor: '#101219', fillOpacity: 1 } }).addTo(map);
+          L.geoJSON(gj, { style: { color: '#232B3B', weight: .6, fillColor: '#0E1118', fillOpacity: 1 } }).addTo(map);
         }
       }).catch(function () {});
 
@@ -77,7 +80,7 @@
     });
   }
 
-  // ---------------- filter bar ----------------
+  // ---------------- filter ----------------
   function matchFig(f, flt) {
     if (flt === 'all') return true;
     if (flt === 'mem') return !!f.memorial;
@@ -98,13 +101,13 @@
         if (!ok && map.hasLayer(m)) map.removeLayer(m);
       });
     }
-    qsa('#regions .cols > div').forEach(function (col) {
+    qsa('.spotlight .spot').forEach(function (spot) {
       var vis = 0;
-      qsa('li', col).forEach(function (li) {
+      qsa('li', spot).forEach(function (li) {
         var a = qs('a[data-slug]', li), ok = a ? matchEl(a, flt) : true;
         li.style.display = ok ? '' : 'none'; if (ok) vis++;
       });
-      col.style.display = vis ? '' : 'none';
+      spot.style.display = vis ? '' : 'none';
     });
     qsa('.vtimeline .vt-item').forEach(function (item) {
       var show;
@@ -124,16 +127,29 @@
       item.style.display = show ? '' : 'none';
     });
   }
+  function updateCounts(flt) {
+    var total = FIG.length;
+    var n = FIG.filter(function (f) { return matchFig(f, flt); }).length;
+    var fc = document.getElementById('fbcount');
+    if (fc) fc.textContent = flt === 'all' ? total + ' figures' : n + ' of ' + total;
+    var ac = document.getElementById('archive-count');
+    if (ac) ac.textContent = total + ' figures';
+    var r = document.getElementById('fbreset'); if (r) r.hidden = (flt === 'all');
+    var es = document.getElementById('emptystate'); if (es) es.hidden = (n > 0);
+  }
+  function setFilter(flt) {
+    currentFilter = flt;
+    qsa('#filterbar .fb').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === flt); });
+    qsa('.ep').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === flt); });
+    applyFilter(flt);
+    updateCounts(flt);
+  }
   function wireFilters() {
-    var bar = document.getElementById('filterbar');
-    if (!bar) return;
-    qsa('.fb', bar).forEach(function (b) {
-      b.addEventListener('click', function () {
-        qsa('.fb', bar).forEach(function (x) { x.classList.remove('active'); });
-        b.classList.add('active');
-        applyFilter(b.getAttribute('data-filter'));
-      });
-    });
+    qsa('#filterbar .fb').forEach(function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); }); });
+    qsa('.ep').forEach(function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); scrollToId('regions'); }); });
+    qsa('.era-rail button').forEach(function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); scrollToId('timeline'); }); });
+    var r = document.getElementById('fbreset'); if (r) r.addEventListener('click', function () { setFilter('all'); });
+    var es = document.getElementById('esreset'); if (es) es.addEventListener('click', function () { setFilter('all'); });
   }
 
   // ---------------- drawer ----------------
@@ -152,7 +168,7 @@
       '<div class="drawer-role" id="drole"></div>' +
       '<div class="drawer-tabs" id="dtabs"></div>' +
       '<div class="drawer-body" id="dbody"></div>' +
-      '<a class="drawer-full" id="dfull" href="#">Open full page &rarr;</a>';
+      '<a class="drawer-full" id="dfull" href="#">Open full dossier page &rarr;</a>';
     document.body.appendChild(back); document.body.appendChild(d);
     back.addEventListener('click', closeDrawer);
     qs('#dclose').addEventListener('click', closeDrawer);
@@ -209,7 +225,6 @@
     var i = ORDER.indexOf(current); if (i < 0) return;
     openDrawer(ORDER[(i + dir + ORDER.length) % ORDER.length]);
   }
-
   function wireClicks() {
     document.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
@@ -222,17 +237,12 @@
     });
   }
 
-  // ---------------- search overlay ----------------
+  // ---------------- search ----------------
   function buildSearch() {
     if (document.getElementById('soverlay')) return;
-    var bar = qs('header .bar');
-    if (bar) {
-      var btn = document.createElement('button');
-      btn.className = 'searchbtn'; btn.id = 'searchbtn';
-      btn.innerHTML = '<span>Search</span><kbd>\u2318K</kbd>';
-      btn.addEventListener('click', openSearch);
-      bar.appendChild(btn);
-    }
+    var btn = document.getElementById('searchbtn');
+    if (btn) btn.addEventListener('click', openSearch);
+
     var ov = document.createElement('div'); ov.className = 'search-overlay'; ov.id = 'soverlay'; ov.setAttribute('aria-hidden', 'true');
     ov.innerHTML =
       '<div class="search-box">' +
@@ -265,7 +275,7 @@
       if (!it) return;
       if (it.type === 'figure') { closeSearch(); openDrawer(it.slug); }
       else if (it.type === 'event') { window.location.href = it.href; }
-      else if (it.type === 'region') { closeSearch(); var t = document.getElementById('regions'); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+      else if (it.type === 'region') { closeSearch(); scrollToId('regions'); }
     }
     input.addEventListener('input', function () { render(input.value); });
     input.addEventListener('keydown', function (e) {
@@ -286,9 +296,9 @@
                  hay: a.textContent.trim().toLowerCase() });
     });
     var seen = {};
-    qsa('.cols h3').forEach(function (h) {
-      var name = h.textContent.trim();
-      if (seen[name]) return; seen[name] = 1;
+    qsa('.spot .spot-h span').forEach(function (h) {
+      var name = h.textContent.replace('\u2192', '').trim();
+      if (!name || /^\d+$/.test(name) || seen[name]) return; seen[name] = 1;
       idx.push({ type: 'region', kind: 'Region', label: name, hay: name.toLowerCase() });
     });
     return idx;

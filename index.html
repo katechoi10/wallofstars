@@ -5,7 +5,8 @@ layout: default
 <!-- ================= HERO ================= -->
 <section id="about" class="hero">
   <div class="wrap">
-    <p class="tagline"><span class="dim">Spy stories,</span> read through the lens of international relations.</p>
+    <p class="eyebrow">An archive of intelligence &amp; statecraft</p>
+    <p class="tagline"><span class="dim">Spy stories,</span> read through the lens of <span class="it">international relations.</span></p>
     <div class="principles">
       <span class="pill">Primary sources</span>
       <span class="pill">Global in scope</span>
@@ -20,9 +21,10 @@ layout: default
   </div>
 </section>
 
-<!-- ================= ROSTER: NAMED STARS + BEYOND (side by side) ================= -->
-<section id="roster">
+<!-- ================= 01 · NAMED STARS + BEYOND ================= -->
+<section id="roster" class="band-paper">
   <div class="wrap">
+    <span class="kicker"><span class="n">01</span> Named Stars &amp; Beyond</span>
     <div class="roster-cols">
       <div id="officers" class="roster-col">
         <h2>The named stars</h2>
@@ -48,25 +50,28 @@ layout: default
   </div>
 </section>
 
-<!-- ================= MAP & REGIONS ================= -->
+<!-- ================= 02 · MAP & REGIONS ================= -->
 <section id="regions">
   <div class="wrap">
-    <h2>Map &amp; regions</h2>
-    <p class="section-note">Every figure in the archive, placed on the map where they operated or fell, then indexed by region below. <span style="color:var(--gold)">&#9733;</span> marks a CIA Memorial Wall officer, <span style="color:#8b8f9b">&#9679;</span> the wider archive. The geography is the point: it traces where states ran their secret conflicts. Click a marker or a name to open that person.</p>
+    <span class="kicker"><span class="n">02</span> Map &amp; Regions</span>
+    <h2>Where the secret conflicts ran</h2>
+    <p class="section-note">Every figure in the archive, placed on the map where they operated or fell, then indexed by region below. <span style="color:var(--gold)">&#9733;</span> marks a CIA Memorial Wall officer, <span style="color:var(--muted)">&#9679;</span> the wider archive. Click a marker or a name to open that person.</p>
     <div class="filterbar" id="filterbar" aria-label="Filter the archive">
       <button class="fb active" data-filter="all">All</button>
       <button class="fb" data-filter="mem">Memorial Wall <span class="fbm">&#9733;</span></button>
-      <button class="fb" data-filter="beyond">Beyond <span class="fbm dot">&#9679;</span></button>
+      <button class="fb" data-filter="beyond">Beyond <span class="fbm">&#9679;</span></button>
       <button class="fb" data-filter="wwii">WWII</button>
       <button class="fb" data-filter="coldwar">Cold War</button>
       <button class="fb" data-filter="modern">Modern</button>
+      <button class="fb-reset" id="fbreset" hidden>Reset</button>
+      <span class="fb-count" id="fbcount"></span>
     </div>
     <div id="starmap" data-src="{{ '/assets/spies.json' | relative_url }}"></div>
     {% assign groups = site.spies | group_by: "region" | sort: "name" %}
-    <div class="cols" style="margin-top:30px">
+    <div class="spotlight">
       {% for g in groups %}
-      <div>
-        <h3>{{ g.name }}</h3>
+      <div class="spot">
+        <div class="spot-h"><span>{{ g.name }} &rarr;</span><span class="ct">{{ g.items | size }}</span></div>
         <ul>
           {% assign items = g.items | sort: "name" %}
           {% for s in items %}
@@ -76,14 +81,22 @@ layout: default
       </div>
       {% endfor %}
     </div>
+    <div class="empty-state" id="emptystate" hidden>No figures match this filter. <button id="esreset">Reset</button></div>
   </div>
 </section>
 
-<!-- ================= TIMELINE (vertical) ================= -->
+<!-- ================= 03 · CHRONOLOGY ================= -->
 <section id="timeline">
-  <div class="wrap narrow">
-    <h2>Timeline</h2>
-    <p class="section-note">The archive set against the history it belongs to, earliest first. Each node is an era or a dated event; the names beneath are the figures tied to it (<span style="color:var(--gold)">&#9679;</span> a CIA Memorial Wall officer, <span style="color:#8b8f9b">&#9679;</span> the wider archive). One figure can appear under several events. Open an event or a name for more.</p>
+  <div class="wrap">
+    <span class="kicker"><span class="n">03</span> Chronology</span>
+    <h2>The archive against its history</h2>
+    <p class="section-note">Earliest first. Each node is an era or a dated event; the names beneath are the figures tied to it (<span style="color:var(--gold)">&#9679;</span> a CIA Memorial Wall officer, <span style="color:var(--muted)">&#9679;</span> the wider archive). One figure can appear under several events. Open an event or a name for more.</p>
+    <div class="era-rail" aria-label="Jump to an era">
+      <button data-filter="wwii">WWII</button>
+      <button data-filter="coldwar">Cold War</button>
+      <button data-filter="modern">Modern</button>
+      <button data-filter="all">All eras</button>
+    </div>
     {% assign evs = site.events | sort: "year" %}
     <div class="vtimeline">
       {% for ev in evs %}
@@ -105,12 +118,39 @@ layout: default
   </div>
 </section>
 
-<!-- ================= SOURCING NOTE ================= -->
-<section id="sources">
+<!-- ================= 04 · STATECRAFT ================= -->
+<section id="statecraft" class="band-paper">
   <div class="wrap">
+    <span class="kicker"><span class="n">04</span> Statecraft &amp; Global Affairs</span>
+    <h2>Intelligence as an <span class="it">instrument of statecraft</span></h2>
+    <p class="section-note">The reason this archive exists: to read espionage not as spectacle but as a tool states use to compete, deceive, and protect what they cannot afford to lose. Four threads run through every figure and operation here. <em>(Draft framing, for Kate to make her own.)</em></p>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pk">States, alliances &amp; rivalry</span>
+        <p>Collection, counterintelligence, and covert channels shape how states trust one another, deter rivals, and bargain in a crisis. The operations here sit inside that friction, from major-power competition to regional flashpoints.</p>
+      </div>
+      <div class="pillar">
+        <span class="pk">Diplomacy behind closed doors</span>
+        <p>Embassies, attachés, and backchannels are where diplomacy and intelligence meet. A single success or failure in that space can move a treaty, a negotiation, or a bilateral relationship.</p>
+      </div>
+      <div class="pillar">
+        <span class="pk">Information, secrecy &amp; accountability</span>
+        <p>States guard their sources and methods, which is why some records stay classified or unnamed even decades on. Declassified files, court records, and diplomatic history are what let researchers test competing claims.</p>
+      </div>
+      <div class="pillar">
+        <span class="pk">Geography &amp; strategic corridors</span>
+        <p>Borderlands, maritime chokepoints, capitals, and contested territory turn particular cities into recurring hubs of intelligence and foreign policy, the same places this archive's map keeps returning to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 · METHODOLOGY ================= -->
+<section id="sources" class="band-paper">
+  <div class="wrap narrow">
+    <span class="kicker"><span class="n">05</span> Methodology</span>
     <h2>How this archive works</h2>
-    <p class="section-note">A short statement of method, which is what separates an archive from a fan page.</p>
-    <p class="lead" style="font-size:16px">
+    <p class="lead" style="font-size:17px">
       Every entry is built from the most reliable sources available: declassified documents,
       court records, memoirs, and reporting from established outlets, each linked on the figure's page.
       Where an account is disputed or unproven, the entry says so. The aim is not to glamorize spycraft
@@ -120,9 +160,9 @@ layout: default
 </section>
 
 <!-- ================= ABOUT THE AUTHOR ================= -->
-<section id="author">
+<section id="author" class="band-paper">
   <div class="wrap narrow">
-    <h2>About the author</h2>
+    <span class="kicker">About the author</span>
     <p class="lead" style="font-size:17px">Katherine (Kate) Choi is a high school student in New Jersey interested in international relations, particularly US-China relations and Hong Kong, where she grew up. Wanting to look beyond the headlines and understand how states actually navigate rivalry, she started The Wall of Stars to examine espionage and intelligence officers as a part of diplomatic history. She also covers international affairs for her school newspaper.</p>
   </div>
 </section>
