@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<meta name="theme-color" content="#080A0F">
 {%- capture seo_title -%}{% if page.layout == 'spy' or page.layout == 'event' %}{{ page.name }} · {% elsif page.title %}{{ page.title }} · {% endif %}{{ site.title }}{%- endcapture -%}
 {%- capture seo_desc -%}{% if page.summary %}{{ page.summary | strip_html | truncate: 155 }}{% elsif page.dek %}{{ page.dek | strip_html | truncate: 155 }}{% elsif page.layout == 'spy' or page.layout == 'event' %}{{ content | strip_html | normalize_whitespace | truncate: 155 }}{% else %}{{ site.description }}{% endif %}{%- endcapture -%}
 <title>{{ seo_title | escape }}</title>
