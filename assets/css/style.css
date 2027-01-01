@@ -175,6 +175,22 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 .wstar:hover,.wstar:focus-visible{background:rgba(40,34,22,.07);transform:scale(1.18);outline:none}
 .wstar.profiled:hover,.wstar.profiled:focus-visible{color:#8A6A18}
 .wstar:focus-visible{box-shadow:0 0 0 2px rgba(190,154,58,.85)}
+.wall-figure{max-width:940px;margin:clamp(1.6rem,3.4vw,2.6rem) auto 0;text-align:center}
+.wall-figure-book{max-width:720px;margin-top:clamp(1.8rem,3.6vw,2.8rem)}
+.wall-figure .wf-frame{position:relative;overflow:hidden;border-radius:3px}
+.wall-figure img{display:block;width:100%;height:auto;border-radius:3px;border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.wall-figure figcaption{margin:1rem auto 0;max-width:60ch}
+.wf-kicker{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--kicker);margin-bottom:.55rem}
+.wf-desc{display:block;font-family:var(--sans);font-size:.88rem;line-height:1.6;color:var(--ink);max-width:56ch;margin:0 auto}
+.wall-figure .fig-credit{display:block;margin-top:.5rem;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--kicker);opacity:.85}
+/* editorial scroll reveal for feature photos */
+@media (prefers-reduced-motion:no-preference){
+  .wall-figure img{clip-path:inset(0 0 100% 0 round 3px);transform:scale(1.045);opacity:0;transition:clip-path 1.15s cubic-bezier(.22,.61,.36,1),transform 1.35s cubic-bezier(.22,.61,.36,1),opacity .75s ease}
+  .wall-figure.in img{clip-path:inset(0 0 0 0 round 3px);transform:scale(1);opacity:1}
+  .wall-figure figcaption{opacity:0;transform:translateY(10px);transition:opacity .7s ease .4s,transform .8s cubic-bezier(.22,.61,.36,1) .4s}
+  .wall-figure.in figcaption{opacity:1;transform:none}
+  .wall-figure.in img:hover{transform:scale(1.012);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+}
 .wall-readout{min-height:1.4em;margin:0;font-size:.92rem;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
 .wall-readout strong{color:var(--ink);font-weight:600}
 @media (max-width:860px){.wallfield{grid-template-columns:repeat(10,1fr)}}

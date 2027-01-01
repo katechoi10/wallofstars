@@ -140,8 +140,8 @@
       .catch(function () {});
   }
 
-  // reveal timeline entries on scroll
-  var items = document.querySelectorAll('.vt-item');
+  // reveal timeline entries + feature photos on scroll
+  var items = document.querySelectorAll('.vt-item, .wall-figure');
   if (!items.length) return;
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
