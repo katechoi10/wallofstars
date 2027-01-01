@@ -17,6 +17,8 @@ The posting broadened him in a plainer way too: it left him fluent in German, a 
 
 The lesson there is narrower than the man. Intelligence work is, among other things, an education, in languages, in reading people, in how other societies actually run, and that education does not leave a person when they move into politics.
 
+It may even show in the way he walks. Putin's left arm swings freely while his right stays nearly still at his side. In 2015 a group of neurologists studied videos of him and gave the walk a name: ["gunslinger's gait."](https://www.bmj.com/content/351/bmj.h6141) They had first wondered about Parkinson's disease, but saw no other signs of it. Then they found a KGB training manual that told operatives to keep a weapon in the right hand or against the chest as they moved. Their theory was that the habit outlasted the gun. It is only a theory, drawn from videos and published in the *BMJ*'s lighthearted Christmas issue, and it has a loose end: Dmitry Medvedev walks the same way, with no known KGB training. The authors suggested he might simply be imitating the boss. The [journal article](https://www.bmj.com/content/351/bmj.h6141) includes the video clips, so you can watch the walk and judge for yourself.
+
 ## George H.W. Bush, United States
 
 Bush ran the CIA in 1976 and 1977, and remains the only intelligence director to reach the presidency. The usual reading is that the job left him cautious, process-minded, and unusually fluent in national security. He was known to read his intelligence briefings closely each morning, and he entered office with a deeper grounding in foreign affairs than almost any president before him, having also served as envoy to China and ambassador to the United Nations. His steady handling of the end of the Cold War and the 1991 Gulf War is often credited to that temperament.
@@ -40,6 +42,7 @@ The temptation is to treat the spy background as an explanation for everything t
 ## Sources
 
 - [Fiona Hill and Clifford Gaddy, *Mr. Putin: Operative in the Kremlin*](https://www.brookings.edu/book/mr-putin/) (Brookings Institution Press)
+- On Putin's walk: [Rui Araújo, Joaquim Ferreira, Angelo Antonini, and Bastiaan Bloem, "'Gunslinger's gait': a new cause of unilaterally reduced arm swing," *BMJ* 351 (2015)](https://www.bmj.com/content/351/bmj.h6141) (open access, with video)
 - [CIA, "Bush as Director of Central Intelligence"](https://www.cia.gov/stories/story/bush-as-director-of-central-intelligence)
 - [University of Maryland, "The Foreign Policy Genius of George H.W. Bush"](https://dgi.umd.edu/node/3166)
 - [NPR, obituary of Manuel Noriega](https://www.npr.org/sections/thetwo-way/2017/05/30/530666952/former-panamanian-dictator-manuel-noriega-dies-at-83), and [Al Jazeera, "Profile: Manuel Noriega"](https://www.aljazeera.com/news/2011/12/11/profile-manuel-noriega)
