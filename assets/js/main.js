@@ -1,5 +1,6 @@
 (function () {
   var FIG = [], BY = {}, MARKERS = {}, ORDER = [], map = null, current = null, currentFilter = 'all';
+  var CLUSTERS = {}, CLUSTER_PX = 24;
   var WORLD_PTS = null, resetBtn = null, initZoom = null;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -137,6 +138,7 @@
       }
     });
     WORLD_PTS = pts;
+    map.on('zoomend moveend', recluster);
     if (pts.length) map.fitBounds(pts, { padding: [42, 42] });
 
     // "Reset world view" control, shown once the map is zoomed/panned in
@@ -164,21 +166,65 @@
       nameEl.addEventListener('click', function () { panToRegion(region); });
       nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); panToRegion(region); } });
     });
+    recluster();
   }
 
   // ---------------- map: multi-figure picker + region pan ----------------
+  function grpRow(s) {
+    var g = BY[s], mk = g.memorial ? '\u2605' : '\u25C6';
+    return '<span class="tt-row"><span class="tt-mk ' + (g.memorial ? 'gold' : 'dia') + '">' + mk + '</span>' + esc(g.name) + '<em>' + esc(endash(g.years)) + '</em></span>';
+  }
+  function groupTip(group) {
+    var regs = {}; group.forEach(function (s) { if (BY[s].region) regs[BY[s].region] = 1; });
+    var keys = Object.keys(regs), where = keys.length === 1 ? esc(keys[0]) + ' \u00b7 ' : '';
+    return '<span class="tt-grp">' + where + group.length + ' figures here</span>' + group.map(grpRow).join('');
+  }
   function markerTip(slug) {
     var group = markersNear(slug);
-    if (group.length > 1) {
-      var rows = group.map(function (s) {
-        var g = BY[s], mk = g.memorial ? '\u2605' : '\u25C6';
-        return '<span class="tt-row"><span class="tt-mk ' + (g.memorial ? 'gold' : 'dia') + '">' + mk + '</span>' + esc(g.name) + '<em>' + esc(endash(g.years)) + '</em></span>';
-      }).join('');
-      var where = BY[slug].region ? esc(BY[slug].region) + ' \u00b7 ' : '';
-      return '<span class="tt-grp">' + where + group.length + ' figures here</span>' + rows;
-    }
+    if (group.length > 1) return groupTip(group);
     var f = BY[slug];
     return '<strong>' + esc(f.name) + '</strong><span class="tt-meta">' + esc(endash(f.years)) + (f.years && f.region ? ' \u00b7 ' : '') + esc(f.region || '') + '</span>';
+  }
+  function clusterIcon(n, mem) {
+    var fill = mem ? '#D4AF5A' : '#C8D0DF';
+    return L.divIcon({ className: 'mk mk-cluster ' + (mem ? 'mk-mem' : 'mk-beyond'), html: '<span class="mk-cl" style="background:' + fill + '">' + n + '</span>', iconSize: [28, 28], iconAnchor: [14, 14] });
+  }
+  // collapse overlapping markers (per current filter) into one badge that
+  // carries the count; zooming in splits a badge back into its figures
+  function recluster() {
+    if (!map) return;
+    var keys = Object.keys(MARKERS);
+    keys.forEach(function (s) { if (!matchFig(BY[s], currentFilter) && map.hasLayer(MARKERS[s])) map.removeLayer(MARKERS[s]); });
+    Object.keys(CLUSTERS).forEach(function (id) { if (map.hasLayer(CLUSTERS[id])) map.removeLayer(CLUSTERS[id]); });
+    CLUSTERS = {};
+    var elig = keys.filter(function (s) { return matchFig(BY[s], currentFilter); });
+    var pt = {}; elig.forEach(function (s) { pt[s] = map.latLngToContainerPoint(MARKERS[s].getLatLng()); });
+    var used = {};
+    elig.forEach(function (s) {
+      if (used[s]) return;
+      var group = [s]; used[s] = true;
+      elig.forEach(function (t) {
+        if (used[t]) return;
+        if (Math.abs(pt[t].x - pt[s].x) < CLUSTER_PX && Math.abs(pt[t].y - pt[s].y) < CLUSTER_PX) { group.push(t); used[t] = true; }
+      });
+      if (group.length === 1) { if (!map.hasLayer(MARKERS[s])) MARKERS[s].addTo(map); return; }
+      var lat = 0, lon = 0, anyMem = false;
+      group.forEach(function (g) {
+        var ll = MARKERS[g].getLatLng(); lat += ll.lat; lon += ll.lng;
+        if (BY[g].memorial) anyMem = true;
+        if (map.hasLayer(MARKERS[g])) map.removeLayer(MARKERS[g]);
+      });
+      var pos = L.latLng(lat / group.length, lon / group.length);
+      var badge = L.marker(pos, { icon: clusterIcon(group.length, anyMem), pane: 'markers', keyboard: false });
+      badge.bindTooltip(groupTip(group), { direction: 'top', offset: [0, -10], className: 'spy-tt', opacity: 1 });
+      (function (grp, p) {
+        badge.on('mouseover', function () { grp.forEach(function (x) { highlight(x, true); }); });
+        badge.on('mouseout', function () { grp.forEach(function (x) { highlight(x, false); }); });
+        badge.on('click', function () { openPicker(grp, p); });
+      })(group, pos);
+      badge.addTo(map);
+      CLUSTERS[group.join('|')] = badge;
+    });
   }
   function markersNear(slug) {
     var m0 = MARKERS[slug]; if (!m0 || !map) return [slug];
@@ -241,13 +287,7 @@
     return (el.getAttribute('data-eras') || '').split(' ').indexOf(flt) >= 0;
   }
   function applyFilter(flt) {
-    if (map) {
-      Object.keys(MARKERS).forEach(function (slug) {
-        var m = MARKERS[slug], ok = matchFig(BY[slug], flt);
-        if (ok && !map.hasLayer(m)) m.addTo(map);
-        if (!ok && map.hasLayer(m)) map.removeLayer(m);
-      });
-    }
+    if (map) { currentFilter = flt; recluster(); }
     qsa('.spotlight .spot').forEach(function (spot) {
       var vis = 0;
       qsa('li', spot).forEach(function (li) {

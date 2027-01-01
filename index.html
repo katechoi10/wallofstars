@@ -5,7 +5,7 @@ layout: default
 <!-- ================= HERO ================= -->
 <section id="about" class="hero">
   <div class="wrap">
-    <p class="eyebrow">An independent archive &middot; Est. 2026 &middot; Primary sources only</p>
+    <p class="eyebrow">An independent archive &middot; Est. 2026 &middot; Sourced and cited</p>
     <p class="tagline">Spies, diplomacy, and the <span class="it">records behind them.</span></p>
     <div class="principles">
       <span class="pill">Primary sources</span>
@@ -131,14 +131,22 @@ layout: default
     <span class="kicker"><span class="n">01</span> Named Stars &amp; Beyond</span>
     <div class="beyondfield-wrap">
       <h2 class="wall-h">Beyond the Wall</h2>
-      <p class="section-note">The {{ site.spies | where_exp: "s", "s.memorial != true" | size }} figures beyond the Memorial Wall: agents who survived, and the operatives and adversaries of other states. Hover or focus a diamond to read it; open it for the dossier. Use the era filter above the map to narrow by period.</p>
+      <ul class="note-list">
+        <li>The {{ site.spies | where_exp: "s", "s.memorial != true" | size }} figures beyond the Memorial Wall: agents who survived, and the operatives and adversaries of other states.</li>
+        <li>Hover or focus a diamond to read it; open it for the dossier.</li>
+        <li>Use the era filter above the map to narrow by period.</li>
+      </ul>
       <div class="beyondfield" id="beyondfield" role="group" aria-label="Beyond the Wall figures"></div>
       <p class="wall-readout" id="beyondreadout" aria-live="polite">Hover or focus a diamond to read it.</p>
     </div>
     <div class="roster-cols">
       <div id="officers" class="roster-col">
-        <h2>The named stars</h2>
-        <p class="section-note">The CIA Memorial Wall bears 140 stars; 108 officers are publicly named, 32 remain secret even in death. The wall's stars carry no names, so these are representative. Each opens that officer's page.</p>
+        <h2>CIA Memorial Wall</h2>
+        <ul class="note-list">
+          <li>The Wall bears 140 stars: 108 officers publicly named, 32 secret even in death.</li>
+          <li>The stars carry no names, so those listed here are representative.</li>
+          <li>Each opens that officer's page.</li>
+        </ul>
         <div class="gaprow">
           <button type="button" class="gapbtn" id="gapbtn" aria-pressed="false">Highlight record gaps</button>
         </div>
@@ -156,7 +164,11 @@ layout: default
       </div>
       <div id="archive" class="roster-col">
         <h2>Beyond the Wall</h2>
-        <p class="section-note">The Wall honors CIA officers who died in service. The wider history is larger: agents who survived, and the operatives and adversaries of other states. These carry a plain marker, studied on the same footing.</p>
+        <ul class="note-list">
+          <li>The Wall honors CIA officers who died in service.</li>
+          <li>The wider history is larger: agents who survived, and the operatives and adversaries of other states.</li>
+          <li>These carry a plain marker, studied on the same footing.</li>
+        </ul>
         {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "name" %}
         <div class="fig-index">
           {% for s in archive %}
@@ -177,7 +189,15 @@ layout: default
   <div class="wrap">
     <span class="kicker"><span class="n">02</span> Map &amp; Regions</span>
     <h2>Where the secret conflicts ran</h2>
-    <p class="section-note">Every figure in the archive, placed on the map where they operated or fell, then indexed by region below. <span style="color:var(--gold)">&#9733;</span> marks a CIA Memorial Wall officer, <span style="color:#C8D0DF">&#9670;</span> the wider archive. Click a marker or a name to open that person.</p>
+    <ul class="note-list">
+      <li>Every figure placed on the map where they operated or fell, then indexed by region below:
+        <ul class="note-keys">
+          <li><span class="nk-mk" style="color:var(--gold)">&#9733;</span> a CIA Memorial Wall officer</li>
+          <li><span class="nk-mk" style="color:#C8D0DF">&#9670;</span> the wider archive</li>
+        </ul>
+      </li>
+      <li>Some locations hold more than one figure (the Cambridge Five nearly share London). Hover a marker to see everyone there, then click to choose whom to open.</li>
+    </ul>
     <div class="filterbar" id="filterbar" aria-label="Filter the archive">
       <button class="fb active" data-filter="all">All</button>
       <button class="fb" data-filter="mem">Memorial Wall <span class="fbm">&#9733;</span></button>
@@ -212,7 +232,16 @@ layout: default
   <div class="wrap">
     <span class="kicker"><span class="n">03</span> Chronology</span>
     <h2>The eras that made them</h2>
-    <p class="section-note">Earliest first. Each node is an era or a dated event; the names beneath are the figures tied to it (<span style="color:var(--gold)">&#9733;</span> a CIA Memorial Wall officer, <span style="color:#C8D0DF">&#9670;</span> the wider archive). One figure can appear under several events. Open an event or a name for more.</p>
+    <ul class="note-list">
+      <li>Earliest to latest.</li>
+      <li>Each node is an era or a dated event; the names beneath are the figures tied to it:
+        <ul class="note-keys">
+          <li><span class="nk-mk" style="color:var(--gold)">&#9733;</span> a CIA Memorial Wall officer</li>
+          <li><span class="nk-mk" style="color:#C8D0DF">&#9670;</span> beyond the Wall, part of the wider archive</li>
+        </ul>
+      </li>
+      <li>One figure can appear under several events. Open an event or a name to read more.</li>
+    </ul>
     <div class="era-rail" aria-label="Jump to an era">
       <button data-filter="wwii">WWII</button>
       <button data-filter="coldwar">Cold War</button>
@@ -268,7 +297,7 @@ layout: default
 <!-- ================= 04 · STATECRAFT ================= -->
 <section id="statecraft" class="band-paper">
   <div class="wrap">
-    <span class="kicker"><span class="n">04</span> Statecraft &amp; Global Affairs</span>
+    <span class="kicker"><span class="n">04</span> Statecraft</span>
     <h2>Intelligence as an <span class="it">instrument of statecraft</span></h2>
     <p class="section-note">This archive exists to read espionage not as spectacle but as a tool of foreign policy, one that states use to compete, deceive, and protect what they cannot afford to lose. Four threads run through nearly every figure and operation here.</p>
     <div class="pillars">
@@ -358,7 +387,10 @@ layout: default
   <div class="wrap">
     <span class="kicker">By the numbers</span>
     <h2>The archive, and its <span class="it">readers</span></h2>
-    <p class="section-note">What the collection holds, and how it is being read. The visitor figures are live, counted by a privacy-first service that sets no cookies and keeps no personal data.</p>
+    <ul class="note-list">
+      <li>What the collection holds, and how it is being read.</li>
+      <li>Visitor figures are live, counted by a privacy-first service that sets no cookies and keeps no personal data.</li>
+    </ul>
     <div class="statgrid statgrid-4">
       <div class="stat"><span class="stat-n" data-stat="figures">&#8211;</span><span class="stat-l">Figures archived</span></div>
       <div class="stat"><span class="stat-n" data-stat="stars">&#8211;</span><span class="stat-l">Memorial Wall stars</span></div>
