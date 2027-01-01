@@ -32,14 +32,17 @@ layout: default
 
 <!-- ================= THE WALL (memorial centerpiece) ================= -->
 <section id="wall" class="wallband">
+  <div class="wall-hero">
+    <img class="wall-hero-img" src="/assets/photos/cia-memorial-wall.jpg" width="1600" height="1280" loading="lazy" decoding="async" alt="The CIA Memorial Wall at Agency headquarters: rows of stars carved into white marble beneath the inscription honoring officers who died in service, flanked by the United States and CIA flags.">
+    <div class="wall-hero-scrim" aria-hidden="true"></div>
+    <div class="wall-hero-text">
+      <span class="kicker">The Wall</span>
+      <h2 class="wall-statement">One star for every officer who died in service. <span class="it">Many are still unnamed.</span></h2>
+      <p class="wall-lede">140 stars stand on the CIA Memorial Wall. 108 of those officers are publicly named; 32 remain secret even in death. The {{ site.spies | where: "memorial", true | size }} profiled in this archive are marked in gold and open to a dossier.</p>
+      <span class="wall-hero-credit">Central Intelligence Agency · Public domain</span>
+    </div>
+  </div>
   <div class="wrap">
-    <span class="kicker">The Wall</span>
-    <h2 class="wall-statement">One star for every officer who died in service. <span class="it">Many are still unnamed.</span></h2>
-    <p class="section-note wall-lede">140 stars stand on the CIA Memorial Wall. 108 of those officers are publicly named; 32 remain secret even in death. The {{ site.spies | where: "memorial", true | size }} profiled in this archive are marked in gold and open to a dossier.</p>
-    <figure class="wall-figure">
-      <img src="/assets/photos/cia-memorial-wall.jpg" width="1600" height="1280" loading="lazy" decoding="async" alt="The CIA Memorial Wall at Agency headquarters: rows of stars carved into white marble beneath the inscription honoring officers who died in service, flanked by the United States and CIA flags.">
-      <figcaption><span class="wf-kicker">The Memorial Wall · Langley, Virginia</span><span class="wf-desc">In the lobby of CIA headquarters, each star is cut by hand into the marble, one for every officer who died in the line of duty.</span><span class="fig-credit">Central Intelligence Agency · Public domain</span></figcaption>
-    </figure>
     <div class="wallfield" id="wallfield" role="group" aria-label="The 140 stars of the CIA Memorial Wall"></div>
     <p class="wall-readout" id="wallreadout" aria-live="polite">Hover or focus a star to read it.</p>
     <figure class="wall-figure wall-figure-book">
