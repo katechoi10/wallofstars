@@ -95,6 +95,58 @@
     return gj;
   }
 
+  // living map: connect same-era figures into faint network threads across the globe
+  var ARC_ERAS = ['wwii', 'coldwar', 'modern'];
+  var ARCS = {};
+  function arcPoints(a, b) {
+    var dy = b[0] - a[0], dx = b[1] - a[1];
+    var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    var off = dist * 0.16;
+    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    var cx = mx + (dx / dist) * off, cy = my - (dy / dist) * off;
+    var pts = [];
+    for (var t = 0; t <= 1.0001; t += 1 / 20) { var u = 1 - t; pts.push([u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]); }
+    return pts;
+  }
+  function buildArcs() {
+    if (!map || !window.L) return;
+    map.createPane('arcs'); map.getPane('arcs').style.zIndex = 630;
+    ARC_ERAS.forEach(function (era) {
+      var figs = FIG.filter(function (f) { return f.lat != null && f.lon != null && (f.eras || []).indexOf(era) >= 0; }).sort(function (a, b) { return a.lon - b.lon; });
+      var lines = [];
+      for (var i = 0; i < figs.length - 1; i++) {
+        var pl = L.polyline(arcPoints([figs[i].lat, figs[i].lon], [figs[i + 1].lat, figs[i + 1].lon]), { pane: 'arcs', color: '#6E86A8', weight: 1.1, opacity: 0, interactive: false, className: 'era-arc' });
+        pl.addTo(map); lines.push(pl);
+      }
+      ARCS[era] = lines;
+    });
+    var revealed = false;
+    function reveal() {
+      if (revealed) return; revealed = true;
+      var order = 0;
+      ARC_ERAS.forEach(function (era) {
+        (ARCS[era] || []).forEach(function (pl) {
+          var el = pl._path;
+          if (el && !reduce) {
+            el.style.strokeDasharray = '2600'; el.style.strokeDashoffset = '2600';
+            (function (e, d) { setTimeout(function () { e.style.transition = 'stroke-dashoffset 1.5s ease'; e.style.strokeDashoffset = '0'; }, d * 55); })(el, order++);
+          }
+        });
+      });
+      updateArcs(currentFilter);
+    }
+    if ('IntersectionObserver' in window && mapEl) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { reveal(); io.disconnect(); } }); }, { threshold: 0.18 });
+      io.observe(mapEl);
+    } else { reveal(); }
+  }
+  function updateArcs(flt) {
+    var isEra = (flt === 'wwii' || flt === 'coldwar' || flt === 'modern');
+    ARC_ERAS.forEach(function (era) {
+      var op = flt === 'all' ? 0.2 : (isEra ? (era === flt ? 0.5 : 0) : 0.12);
+      (ARCS[era] || []).forEach(function (pl) { pl.setStyle({ opacity: op }); });
+    });
+  }
   function buildMap() {
     if (!mapEl || !window.L) return;
     map = L.map('starmap', { scrollWheelZoom: false, minZoom: 2, maxZoom: 7, worldCopyJump: false, maxBounds: [[-60, -180], [84, 180]], maxBoundsViscosity: 1.0 }).setView([30, 40], 2);
@@ -138,6 +190,7 @@
       }
     });
     WORLD_PTS = pts;
+    buildArcs();
     map.on('zoomend moveend', recluster);
     if (pts.length) map.fitBounds(pts, { padding: [42, 42] });
 
@@ -357,6 +410,7 @@
     });
     var dr = document.getElementById('dipreset'); if (dr) dr.hidden = !isEra;
     applyFilter(flt);
+    updateArcs(flt);
     updateCounts(flt);
   }
   function wireFilters() {

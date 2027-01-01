@@ -170,3 +170,14 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   window.addEventListener('resize', function () { if (window.innerWidth > 720) close(); });
 })();
+
+// light/dark theme toggle (persisted)
+(function () {
+  var btn = document.getElementById('themetoggle');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) { document.documentElement.removeAttribute('data-theme'); try { localStorage.setItem('wos-theme', 'dark'); } catch (e) {} }
+    else { document.documentElement.setAttribute('data-theme', 'light'); try { localStorage.setItem('wos-theme', 'light'); } catch (e) {} }
+  });
+})();
