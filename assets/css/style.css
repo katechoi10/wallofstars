@@ -105,7 +105,16 @@ header.nav-open .navtoggle .navtoggle-close{display:block}
 }
 
 /* bands + sections */
-section{background:var(--bg);color:var(--ink);padding-block:clamp(52px,7vw,96px);border-bottom:1px solid var(--line);scroll-margin-top:var(--nav-h)}
+section{background:var(--bg);color:var(--ink);padding-block:clamp(52px,7vw,96px);scroll-margin-top:var(--nav-h)}
+/* flowing band transitions (no hard seams; soft dark<->paper fades) */
+.band-paper{position:relative}
+.band-paper::before{content:"";position:absolute;top:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,#080A0F 0%,rgba(8,10,15,0) 100%);pointer-events:none;z-index:0}
+.band-paper::after{content:"";position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,#080A0F 0%,rgba(8,10,15,0) 100%);pointer-events:none;z-index:0}
+.band-paper + .band-paper::before{display:none}
+.band-paper:has(+ .band-paper)::after{display:none}
+.band-paper > *{position:relative;z-index:1}
+/* unifying cartographic graticule: dark = operational field/map, paper archive stays clean */
+section:not(.band-paper){background-image:repeating-linear-gradient(to right,rgba(148,163,184,.05) 0 1px,transparent 1px 92px),repeating-linear-gradient(to bottom,rgba(148,163,184,.05) 0 1px,transparent 1px 92px);background-position:center top}
 .band-paper{background:var(--bg);color:var(--ink)}
 .kicker{font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--kicker);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px;display:block}
 .kicker .n{color:var(--ink);font-weight:600;margin-right:9px}
@@ -194,15 +203,15 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 /* full-bleed Memorial Wall hero with floating text */
 #wall{padding-top:0}
 #wall>.wrap{padding-top:clamp(40px,6vw,76px)}
-.wall-hero{position:relative;width:100%;min-height:clamp(440px,76vh,820px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
-.wall-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.wall-hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,15,.52) 0%,rgba(8,10,15,.20) 28%,rgba(8,10,15,.48) 60%,rgba(8,10,15,.93) 100%)}
-.wall-hero-text{position:relative;z-index:2;text-align:center;max-width:860px;padding:0 clamp(20px,5vw,40px) clamp(42px,7vw,88px)}
+.wall-hero{position:relative;width:100%;min-height:clamp(460px,80vh,860px);display:flex;align-items:flex-start;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.wall-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:contrast(1.16) brightness(1.08) saturate(1.22) sepia(.1)}
+.wall-hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,15,.92) 0%,rgba(8,10,15,.7) 17%,rgba(8,10,15,.34) 37%,rgba(8,10,15,.08) 50%,rgba(8,10,15,0) 68%,rgba(8,10,15,.45) 100%)}
+.wall-hero-text{position:relative;z-index:2;text-align:center;max-width:860px;padding:clamp(34px,7vh,78px) clamp(20px,5vw,40px) 0}
 .wall-hero .kicker{display:inline-block;border-bottom:0;padding-bottom:0;margin-bottom:15px;color:#C7CEDA}
 .wall-hero .wall-statement{color:#F8F6F1;text-shadow:0 2px 26px rgba(0,0,0,.55)}
 .wall-hero .wall-statement .it{color:#D8DCE6}
 .wall-hero .wall-lede{color:#D4D9E3;margin:18px auto 14px;max-width:54ch;text-shadow:0 1px 16px rgba(0,0,0,.55)}
-.wall-hero-credit{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(214,220,230,.72)}
+.wall-hero-credit{position:absolute;z-index:3;bottom:14px;right:clamp(16px,3vw,34px);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(232,236,243,.8);text-shadow:0 1px 12px rgba(0,0,0,.7)}
 @media(max-width:620px){.wall-hero{min-height:clamp(380px,64vh,560px)}}
 /* Apple-style scroll reveals on headings, kickers, callouts */
 @media(prefers-reduced-motion:no-preference){
@@ -329,7 +338,8 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 .spot .dt{color:#C8D0DF;margin-right:7px}
 
 /* statecraft pillars */
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(18px,2.4vw,30px);margin-top:28px}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,40px) clamp(32px,5vw,76px);margin-top:28px;max-width:940px}
+@media(max-width:600px){.pillars{grid-template-columns:1fr}}
 .pillar{border-top:2px solid var(--gold);padding-top:16px}
 .pillar h3{font-family:var(--serif);font-size:1.25rem;line-height:1.25;margin:0 0 9px;color:var(--ink)}
 .pillar .pk{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--kicker);display:block;margin-bottom:9px}
@@ -569,16 +579,15 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 .dp-credit a{color:#8E94A0;text-decoration:underline}
 
 /* ===== analysis / essays ===== */
-.essay-list{display:grid;grid-template-columns:1fr;gap:18px}
-@media(min-width:640px){.essay-list{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.essay-list{grid-template-columns:repeat(3,1fr)}}
-.essay-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--rc);padding:24px 22px 20px;color:var(--ink);transition:border-color .2s,transform .2s}
-.essay-card:hover{border-color:var(--gold);transform:translateY(-2px);color:var(--ink)}
-.essay-tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:12px}
-.essay-h{font-family:var(--serif);font-size:clamp(1.3rem,1.8vw,1.55rem);font-weight:600;line-height:1.18;letter-spacing:-.018em;margin:0 0 10px}
-.essay-sum{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 18px;flex:1 0 auto}
-.essay-read{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--link)}
-.essay-card:hover .essay-read{color:var(--gold)}
+.essay-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.essay-card{display:grid;grid-template-columns:1fr auto;column-gap:clamp(20px,4vw,56px);align-items:start;padding:clamp(20px,2.4vw,30px) 2px;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);transition:background-color .2s ease}
+.essay-card:hover{background:rgba(148,163,184,.055);color:var(--ink)}
+.essay-tag{grid-column:1;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--kicker);margin-bottom:9px}
+.essay-h{grid-column:1;font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.72rem);font-weight:600;line-height:1.16;letter-spacing:-.02em;margin:0 0 8px;transition:color .2s ease}
+.essay-sum{grid-column:1;color:var(--muted);font-size:15px;line-height:1.6;margin:0;max-width:74ch}
+.essay-read{grid-column:2;grid-row:1 / -1;align-self:center;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--kicker);white-space:nowrap}
+.essay-card:hover .essay-read,.essay-card:hover .essay-h{color:var(--gold)}
+@media(max-width:560px){.essay-card{grid-template-columns:1fr}.essay-read{grid-column:1;grid-row:auto;margin-top:12px;align-self:start}}
 
 /* ===== essay (article) page ===== */
 .essay-kicker{color:var(--gold)}
