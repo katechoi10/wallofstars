@@ -53,3 +53,14 @@ layout: default
     {% endif %}
   </div>
 </article>
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"Person",
+"name":{{ page.name | jsonify }},
+"url":{{ page.url | absolute_url | jsonify }},
+"description":{% if page.summary %}{{ page.summary | strip_html | truncate: 300 | jsonify }}{% else %}{{ content | strip_html | normalize_whitespace | truncate: 300 | jsonify }}{% endif %}{% if page.role %},
+"jobTitle":{{ page.role | jsonify }}{% endif %}{% if page.sources %},
+"sameAs":[{% for src in page.sources %}{{ src.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}
+}
+</script>

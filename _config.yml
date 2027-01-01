@@ -3,6 +3,9 @@ description: Spy stories, read through the lens of international relations.
 url: "https://wallofstars.net"
 baseurl: ""
 
+plugins:
+  - jekyll-sitemap
+
 collections:
   spies:
     output: true

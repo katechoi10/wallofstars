@@ -187,10 +187,45 @@
   }
   function clusterIcon(n, mem) {
     var fill = mem ? '#D4AF5A' : '#C8D0DF';
-    return L.divIcon({ className: 'mk mk-cluster ' + (mem ? 'mk-mem' : 'mk-beyond'), html: '<span class="mk-cl" style="background:' + fill + '">' + n + '</span>', iconSize: [28, 28], iconAnchor: [14, 14] });
+    if (mem) return L.divIcon({ className: 'mk mk-cluster mk-mem', html: '<span class="mk-cl mk-cl-circ" style="background:' + fill + '">' + n + '</span>', iconSize: [28, 28], iconAnchor: [14, 14] });
+    return L.divIcon({ className: 'mk mk-cluster mk-beyond', html: '<span class="mk-cl mk-cl-dia" style="background:' + fill + '"><span class="mk-cl-n">' + n + '</span></span>', iconSize: [28, 28], iconAnchor: [14, 14] });
   }
-  // collapse overlapping markers (per current filter) into one badge that
-  // carries the count; zooming in splits a badge back into its figures
+  // greedy pixel clustering within one list of slugs
+  function clusterGroups(list) {
+    var pt = {}; list.forEach(function (s) { pt[s] = map.latLngToContainerPoint(MARKERS[s].getLatLng()); });
+    var used = {}, out = [];
+    list.forEach(function (s) {
+      if (used[s]) return;
+      var group = [s]; used[s] = true;
+      list.forEach(function (t) {
+        if (used[t]) return;
+        if (Math.abs(pt[t].x - pt[s].x) < CLUSTER_PX && Math.abs(pt[t].y - pt[s].y) < CLUSTER_PX) { group.push(t); used[t] = true; }
+      });
+      out.push(group);
+    });
+    return out;
+  }
+  function addBadge(group, mem, placed) {
+    var lat = 0, lon = 0;
+    group.forEach(function (g) { var ll = MARKERS[g].getLatLng(); lat += ll.lat; lon += ll.lng; if (map.hasLayer(MARKERS[g])) map.removeLayer(MARKERS[g]); });
+    var pos = L.latLng(lat / group.length, lon / group.length);
+    // keep a star-cluster and a diamond-cluster at the same spot from stacking
+    var p = map.latLngToContainerPoint(pos), guard = 0;
+    while (guard++ < 8 && placed.some(function (q) { return Math.abs(q.x - p.x) < 30 && Math.abs(q.y - p.y) < 30; })) p = L.point(p.x, p.y + 30);
+    if (guard > 1) pos = map.containerPointToLatLng(p);
+    placed.push(p);
+    var badge = L.marker(pos, { icon: clusterIcon(group.length, mem), pane: 'markers', keyboard: false });
+    badge.bindTooltip(groupTip(group), { direction: 'top', offset: [0, -10], className: 'spy-tt', opacity: 1 });
+    (function (grp, pp) {
+      badge.on('mouseover', function () { grp.forEach(function (x) { highlight(x, true); }); });
+      badge.on('mouseout', function () { grp.forEach(function (x) { highlight(x, false); }); });
+      badge.on('click', function () { openPicker(grp, pp); });
+    })(group, pos);
+    badge.addTo(map);
+    CLUSTERS[(mem ? 'm:' : 'b:') + group.join('|')] = badge;
+  }
+  // collapse overlapping markers into a count badge, keeping stars and
+  // diamonds in separate badges; zooming in splits a badge into its figures
   function recluster() {
     if (!map) return;
     var keys = Object.keys(MARKERS);
@@ -198,32 +233,13 @@
     Object.keys(CLUSTERS).forEach(function (id) { if (map.hasLayer(CLUSTERS[id])) map.removeLayer(CLUSTERS[id]); });
     CLUSTERS = {};
     var elig = keys.filter(function (s) { return matchFig(BY[s], currentFilter); });
-    var pt = {}; elig.forEach(function (s) { pt[s] = map.latLngToContainerPoint(MARKERS[s].getLatLng()); });
-    var used = {};
-    elig.forEach(function (s) {
-      if (used[s]) return;
-      var group = [s]; used[s] = true;
-      elig.forEach(function (t) {
-        if (used[t]) return;
-        if (Math.abs(pt[t].x - pt[s].x) < CLUSTER_PX && Math.abs(pt[t].y - pt[s].y) < CLUSTER_PX) { group.push(t); used[t] = true; }
+    var placed = [];
+    [[elig.filter(function (s) { return BY[s].memorial; }), true],
+     [elig.filter(function (s) { return !BY[s].memorial; }), false]].forEach(function (pair) {
+      clusterGroups(pair[0]).forEach(function (group) {
+        if (group.length === 1) { var m = MARKERS[group[0]]; if (!map.hasLayer(m)) m.addTo(map); }
+        else addBadge(group, pair[1], placed);
       });
-      if (group.length === 1) { if (!map.hasLayer(MARKERS[s])) MARKERS[s].addTo(map); return; }
-      var lat = 0, lon = 0, anyMem = false;
-      group.forEach(function (g) {
-        var ll = MARKERS[g].getLatLng(); lat += ll.lat; lon += ll.lng;
-        if (BY[g].memorial) anyMem = true;
-        if (map.hasLayer(MARKERS[g])) map.removeLayer(MARKERS[g]);
-      });
-      var pos = L.latLng(lat / group.length, lon / group.length);
-      var badge = L.marker(pos, { icon: clusterIcon(group.length, anyMem), pane: 'markers', keyboard: false });
-      badge.bindTooltip(groupTip(group), { direction: 'top', offset: [0, -10], className: 'spy-tt', opacity: 1 });
-      (function (grp, p) {
-        badge.on('mouseover', function () { grp.forEach(function (x) { highlight(x, true); }); });
-        badge.on('mouseout', function () { grp.forEach(function (x) { highlight(x, false); }); });
-        badge.on('click', function () { openPicker(grp, p); });
-      })(group, pos);
-      badge.addTo(map);
-      CLUSTERS[group.join('|')] = badge;
     });
   }
   function markersNear(slug) {
