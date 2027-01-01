@@ -124,8 +124,8 @@
         '<span class="tt-meta">' + esc(endash(f.years)) + (f.years && f.region ? ' \u00b7 ' : '') + esc(f.region || '') + '</span>',
         { direction: 'top', offset: [0, -8], className: 'spy-tt', opacity: 1 });
       m.on('click', function () { pickOrOpen(f.slug); });
-      m.on('mouseover', function () { highlight(f.slug, true); });
-      m.on('mouseout', function () { highlight(f.slug, false); });
+      m.on('mouseover', function () { m.setTooltipContent(markerTip(f.slug)); markersNear(f.slug).forEach(function (s) { highlight(s, true); }); });
+      m.on('mouseout', function () { markersNear(f.slug).forEach(function (s) { highlight(s, false); }); });
       MARKERS[f.slug] = m;
       pts.push([f.lat, f.lon]);
       // route hook: if a figure later gets f.route = [[lat,lon],...], a dashed
@@ -167,6 +167,19 @@
   }
 
   // ---------------- map: multi-figure picker + region pan ----------------
+  function markerTip(slug) {
+    var group = markersNear(slug);
+    if (group.length > 1) {
+      var rows = group.map(function (s) {
+        var g = BY[s], mk = g.memorial ? '\u2605' : '\u25C6';
+        return '<span class="tt-row"><span class="tt-mk ' + (g.memorial ? 'gold' : 'dia') + '">' + mk + '</span>' + esc(g.name) + '<em>' + esc(endash(g.years)) + '</em></span>';
+      }).join('');
+      var where = BY[slug].region ? esc(BY[slug].region) + ' \u00b7 ' : '';
+      return '<span class="tt-grp">' + where + group.length + ' figures here</span>' + rows;
+    }
+    var f = BY[slug];
+    return '<strong>' + esc(f.name) + '</strong><span class="tt-meta">' + esc(endash(f.years)) + (f.years && f.region ? ' \u00b7 ' : '') + esc(f.region || '') + '</span>';
+  }
   function markersNear(slug) {
     var m0 = MARKERS[slug]; if (!m0 || !map) return [slug];
     var p0 = map.latLngToContainerPoint(m0.getLatLng()), near = [];

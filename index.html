@@ -5,7 +5,7 @@ layout: default
 <!-- ================= HERO ================= -->
 <section id="about" class="hero">
   <div class="wrap">
-    <p class="eyebrow">An archive of intelligence &amp; statecraft</p>
+    <p class="eyebrow">An independent archive &middot; Est. 2026 &middot; Primary sources only</p>
     <p class="tagline">Spies, diplomacy, and the <span class="it">records behind them.</span></p>
     <div class="principles">
       <span class="pill">Primary sources</span>
@@ -28,6 +28,17 @@ layout: default
   </div>
   <div class="stage-3d" id="stage" aria-hidden="true"><div class="stage-ring" id="stagering"></div></div>
   <p class="stage-hint">Drag to explore the archive &middot; click a card to open a dossier</p>
+</section>
+
+<!-- ================= THE WALL (memorial centerpiece) ================= -->
+<section id="wall" class="wallband">
+  <div class="wrap">
+    <span class="kicker">The Wall</span>
+    <h2 class="wall-statement">One star for every officer who died in service. <span class="it">Many are still unnamed.</span></h2>
+    <p class="section-note wall-lede">140 stars stand on the CIA Memorial Wall. 108 of those officers are publicly named; 32 remain secret even in death. The {{ site.spies | where: "memorial", true | size }} profiled in this archive are marked in gold and open to a dossier.</p>
+    <div class="wallfield" id="wallfield" role="group" aria-label="The 140 stars of the CIA Memorial Wall"></div>
+    <p class="wall-readout" id="wallreadout" aria-live="polite">Hover or focus a star to read it.</p>
+  </div>
 </section>
 
 <!-- ================= THE IDEA: CONVERGENCE + HOW THE ARCHIVE WORKS ================= -->
@@ -118,12 +129,6 @@ layout: default
 <section id="roster" class="band-paper">
   <div class="wrap">
     <span class="kicker"><span class="n">01</span> Named Stars &amp; Beyond</span>
-    <div class="wallfield-wrap">
-      <h2 class="wall-h">The Memorial Wall</h2>
-      <p class="section-note">140 stars stand on the CIA Memorial Wall: 108 officers publicly named, 32 secret even in death. The {{ site.spies | where: "memorial", true | size }} profiled in this archive are marked in gold and open to a dossier. Hover or focus any star to read it.</p>
-      <div class="wallfield" id="wallfield" role="group" aria-label="The 140 stars of the CIA Memorial Wall"></div>
-      <p class="wall-readout" id="wallreadout" aria-live="polite">Hover or focus a star to read it.</p>
-    </div>
     <div class="beyondfield-wrap">
       <h2 class="wall-h">Beyond the Wall</h2>
       <p class="section-note">The {{ site.spies | where_exp: "s", "s.memorial != true" | size }} figures beyond the Memorial Wall: agents who survived, and the operatives and adversaries of other states. Hover or focus a diamond to read it; open it for the dossier. Use the era filter above the map to narrow by period.</p>
