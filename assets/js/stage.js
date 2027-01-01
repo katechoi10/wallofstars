@@ -66,7 +66,7 @@
         var ao = Math.abs(o);
         var c = cards[i];
         if (ao > VIS) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; c.classList.remove('front'); continue; }
-        var scale = Math.max(0.78, 1 - 0.075 * ao); // 1.0 center -> ~0.78 edges
+        var scale = Math.max(0.64, 1.06 - 0.135 * ao); // center ~1.06 -> ~0.64 edges (stronger center emphasis)
         var x = o * STEP;
         var z = -ao * 24;
         var ry = Math.max(-22, Math.min(22, -o * 4.5));

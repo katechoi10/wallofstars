@@ -7,7 +7,7 @@
 <meta name="description" content="{% if page.summary %}{{ page.summary | strip_html | truncate: 150 }}{% elsif page.dek %}{{ page.dek | strip_html | truncate: 150 }}{% else %}{{ site.description }}{% endif %}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
@@ -16,13 +16,24 @@
 <div id="progress"></div>
 <header>
   <div class="wrap bar">
+    <div class="bar-side bar-l">
+      <span class="count-badge" id="archive-count"></span>
+    </div>
     <a class="brand" href="{{ '/' | relative_url }}">
-      <span class="emblem" aria-hidden="true"><svg viewBox="0 0 40 26" width="34" height="22" fill="none"><rect x="0.75" y="0.75" width="38.5" height="24.5" rx="4" stroke="rgba(255,255,255,0.16)"/><path d="M13 6 L14.70 10.65 L19.66 10.84 L15.76 13.90 L17.11 18.66 L13 15.90 L8.89 18.66 L10.24 13.90 L6.34 10.84 L11.30 10.65 Z" fill="#D4AF5A"/><rect x="26.5" y="9.5" width="7" height="7" transform="rotate(45 30 13)" fill="#C8D0DF"/></svg></span>
-      <span class="brandwrap">
+      <span class="brandtop">
+        <span class="emblem" aria-hidden="true"><svg viewBox="0 0 40 26" width="32" height="21" fill="none"><rect x="0.75" y="0.75" width="38.5" height="24.5" rx="4" stroke="rgba(255,255,255,0.18)"/><path d="M13 6 L14.70 10.65 L19.66 10.84 L15.76 13.90 L17.11 18.66 L13 15.90 L8.89 18.66 L10.24 13.90 L6.34 10.84 L11.30 10.65 Z" fill="#D4AF5A"/><rect x="26.5" y="9.5" width="7" height="7" transform="rotate(45 30 13)" fill="#C8D0DF"/></svg></span>
         <span class="brandname">The Wall of Stars</span>
-        <span class="brandsub">Archive</span>
       </span>
+      <span class="brandsub">Intelligence &amp; Statecraft, from the record</span>
     </a>
+    <div class="bar-side bar-r">
+      <button class="searchbtn" id="searchbtn" aria-label="Search figures, events and regions">
+        <svg class="searchic" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Search</span><kbd>&#8984;K</kbd>
+      </button>
+    </div>
+  </div>
+  <div class="wrap navrow">
     <nav class="navlinks">
       <a href="{{ '/#officers' | relative_url }}">Stars</a>
       <a href="{{ '/#archive' | relative_url }}">Beyond</a>
@@ -32,13 +43,6 @@
       <a href="{{ '/#analysis' | relative_url }}">Analysis</a>
       <a href="{{ '/#training' | relative_url }}">Training</a>
     </nav>
-    <div class="navctl">
-      <span class="count-badge" id="archive-count"></span>
-      <button class="searchbtn" id="searchbtn" aria-label="Search figures, events and regions">
-        <svg class="searchic" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span>Search</span><kbd>&#8984;K</kbd>
-      </button>
-    </div>
   </div>
 </header>
 
