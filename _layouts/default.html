@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- capture seo_title -%}{% if page.name %}{{ page.name }} · {% elsif page.title and page.layout == 'article' %}{{ page.title }} · {% endif %}{{ site.title }}{%- endcapture -%}
+{%- capture seo_title -%}{% if page.layout == 'spy' or page.layout == 'event' %}{{ page.name }} · {% elsif page.title %}{{ page.title }} · {% endif %}{{ site.title }}{%- endcapture -%}
 {%- capture seo_desc -%}{% if page.summary %}{{ page.summary | strip_html | truncate: 155 }}{% elsif page.dek %}{{ page.dek | strip_html | truncate: 155 }}{% elsif page.layout == 'spy' or page.layout == 'event' %}{{ content | strip_html | normalize_whitespace | truncate: 155 }}{% else %}{{ site.description }}{% endif %}{%- endcapture -%}
 <title>{{ seo_title | escape }}</title>
 <meta name="description" content="{{ seo_desc | strip_newlines | escape }}">
@@ -33,6 +33,10 @@
 <header>
   <div class="wrap bar">
     <div class="bar-side bar-l">
+      <button class="navtoggle" id="navtoggle" aria-label="Open menu" aria-expanded="false" aria-controls="navrow">
+        <svg class="navtoggle-open" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="navtoggle-close" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
       <span class="count-badge" id="archive-count"></span>
     </div>
     <a class="brand" href="{{ '/' | relative_url }}">
@@ -49,7 +53,7 @@
       </button>
     </div>
   </div>
-  <div class="wrap navrow">
+  <div class="wrap navrow" id="navrow">
     <nav class="navlinks">
       <a href="{{ '/#roster' | relative_url }}">Stars &amp; Beyond</a>
       <a href="{{ '/#regions' | relative_url }}">Map</a>

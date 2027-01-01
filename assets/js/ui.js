@@ -154,3 +154,19 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 })();
+
+// mobile hamburger menu toggle
+(function () {
+  var header = document.querySelector('header'), btn = document.getElementById('navtoggle');
+  if (!header || !btn) return;
+  function close() { header.classList.remove('nav-open'); btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = header.classList.toggle('nav-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('#navrow .navlinks a').forEach(function (a) { a.addEventListener('click', close); });
+  document.addEventListener('click', function (e) { if (header.classList.contains('nav-open') && !header.contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 720) close(); });
+})();
