@@ -20,6 +20,7 @@ sources:
 doubleExposure:
   cover: "A teenage physics prodigy working on implosion-weapon design at Los Alamos."
   record: "Passed atomic secrets to Soviet intelligence during World War II; his role remained unprosecuted and only became widely known decades later through Venona decrypts and his own later interviews."
+code: "BTW-10"
 ---
 
 At eighteen, the youngest physicist at Los Alamos, who gave the Soviet Union a description of the plutonium bomb. Identified through the Venona decrypts years later, he was never prosecuted and spent his later career in biological research in Britain.

@@ -29,6 +29,7 @@
       buildBeyond();
       wireFilters();
       wireClicks();
+      wireLedger();
       updateCounts('all');
       focusFromURL();
     })
@@ -547,10 +548,17 @@
     var dp = qs('#dportrait');
     var pimg = (window.PORTRAITS || {})[slug];
     var pcred = (window.PORTRAIT_CREDITS || {})[slug] || 'Public domain, via Wikimedia Commons.';
-    dp.innerHTML = pimg
-      ? '<div class="dp-frame"><img class="drawer-portrait" src="' + esc(pimg) + '" alt="' + esc(f.name) + '" loading="lazy"></div>' +
-        '<figcaption class="dp-credit">' + pcred + '</figcaption>'
-      : '';
+    var dmk = f.memorial ? 'star' : 'dia';
+    if (pimg) {
+      dp.innerHTML = '<div class="dp-frame"><img class="drawer-portrait" src="' + esc(pimg) + '" alt="' + esc(f.name) + '" loading="lazy"></div>' +
+        (f.code ? '<div class="dp-code">' + esc(f.code) + '</div>' : '') +
+        '<figcaption class="dp-credit">' + pcred + '</figcaption>';
+    } else {
+      dp.innerHTML = '<div class="dp-nophoto" data-mk="' + dmk + '">' +
+        '<span class="np-mark">' + (dmk === 'star' ? '\u2605' : '\u25C6') + '</span>' +
+        (f.code ? '<span class="np-code">' + esc(f.code) + '</span>' : '') +
+        '<span class="np-note">No portrait on file</span></div>';
+    }
 
     var tabs = [{ k: 'Overview', html: '<p>' + esc(f.overview || 'Overview coming soon.') + '</p>' }];
     if (f.impact) tabs.push({ k: 'Diplomatic Impact', html: '<p>' + esc(f.impact) + '</p>' });
@@ -815,6 +823,37 @@
       if (!BY[slug]) return;
       e.preventDefault();
       openDrawer(slug);
+    });
+  }
+
+  // Shared Table: hovering (or focusing) a roster figure lights others who share
+  // its theater or an era, and dims the rest — across both ledger columns.
+  function wireLedger() {
+    var rows = qsa('.fig-index .idx-row');
+    if (!rows.length) return;
+    var indexes = qsa('.fig-index');
+    function eras(el) { return (el.getAttribute('data-eras') || '').split(' ').filter(Boolean); }
+    function light(row) {
+      var region = row.getAttribute('data-region') || '';
+      var ers = eras(row);
+      rows.forEach(function (r) {
+        var match = r === row ||
+          (region && r.getAttribute('data-region') === region) ||
+          eras(r).some(function (e) { return ers.indexOf(e) >= 0; });
+        r.classList.toggle('lit', match);
+        r.classList.toggle('dim', !match);
+      });
+      indexes.forEach(function (fi) { fi.classList.add('xhl'); });
+    }
+    function clear() {
+      rows.forEach(function (r) { r.classList.remove('lit', 'dim'); });
+      indexes.forEach(function (fi) { fi.classList.remove('xhl'); });
+    }
+    rows.forEach(function (row) {
+      row.addEventListener('mouseenter', function () { light(row); });
+      row.addEventListener('mouseleave', clear);
+      row.addEventListener('focus', function () { light(row); });
+      row.addEventListener('blur', clear);
     });
   }
 

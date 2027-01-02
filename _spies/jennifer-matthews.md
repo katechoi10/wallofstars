@@ -20,6 +20,7 @@ sources:
 doubleExposure:
   cover: "Long-serving CIA counterterrorism officer and former branch chief who had tracked al-Qaeda before September 11."
   record: "Killed in the December 30, 2009 Camp Chapman attack in Khost, Afghanistan, alongside six other CIA personnel and contractors."
+code: "MW-06"
 ---
 
 A veteran counterterrorism officer and chief of base at FOB Chapman in Khost. She was one of seven CIA personnel killed on December 30, 2009 when a Jordanian double agent detonated a suicide vest inside the base.

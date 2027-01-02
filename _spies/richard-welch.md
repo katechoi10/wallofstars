@@ -22,6 +22,7 @@ sources:
 doubleExposure:
   cover: "Served publicly in Athens under diplomatic cover as First Secretary at the U.S. Embassy."
   record: "He was the CIA's Chief of Station in Athens; his identity was exposed in print before he was assassinated outside his home in December 1975."
+code: "MW-09"
 ---
 
 CIA Chief of Station in Athens, assassinated outside his home on December 23, 1975 by the group 17 November. He was the highest-ranking CIA officer killed in the line of duty at the time, and the first station chief murdered in a political assassination; his identity had just been published.

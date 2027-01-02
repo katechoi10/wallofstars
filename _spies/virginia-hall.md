@@ -25,6 +25,7 @@ culture:
 doubleExposure:
   cover: "Moved through Vichy France posing as an American newspaper correspondent (and later as an elderly farmworker)."
   record: "Operated for Britain's SOE and later the U.S. OSS, organizing resistance networks, safe houses, and air drops behind German lines."
+code: "BTW-11"
 ---
 
 An American who ran resistance and sabotage networks in Vichy France, first for Britain's SOE and then the American OSS. The Gestapo called her one of the most dangerous of all Allied spies, and she operated with a prosthetic leg she named Cuthbert. She survived the war and later joined the CIA.

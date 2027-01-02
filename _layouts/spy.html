@@ -7,7 +7,8 @@ layout: default
       <a class="backbtn" href="{{ '/#officers' | relative_url }}">&larr; Back to Archive</a>
       <span class="crumb">Archive <span class="sep">/</span> {% if page.memorial %}Named Stars{% else %}Beyond the Wall{% endif %} <span class="sep">/</span> {{ page.name }}</span>
     </div>
-    <figure class="figurehead" id="figure-portrait" data-slug="{{ page.slug }}" data-name="{{ page.name }}" hidden></figure>
+    <figure class="figurehead" id="figure-portrait" data-slug="{{ page.slug }}" data-name="{{ page.name }}" data-memorial="{{ page.memorial }}" data-code="{{ page.code }}" hidden></figure>
+    {% if page.code %}<div class="catcode">{{ page.code }}</div>{% endif %}
     <div class="meta">{{ page.years | replace: "-", "–" }}{% if page.service %} &middot; {{ page.service }}{% endif %}</div>
     <h1 class="spytitle">{{ page.name }}</h1>
     <div class="omrole">{{ page.role }}</div>

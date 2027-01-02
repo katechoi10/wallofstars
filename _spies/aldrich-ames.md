@@ -32,6 +32,7 @@ culture:
 doubleExposure:
   cover: "Veteran CIA counterintelligence officer assigned to the agency's Soviet division."
   record: "Sold classified secrets and the identities of U.S. intelligence sources to Moscow beginning in 1985 until his arrest by the FBI in 1994."
+code: "BTW-01"
 ---
 
 A career CIA officer whose job was counterintelligence against the Soviets. In April 1985, in debt, he walked into the Soviet Embassy in Washington and offered to sell secrets. He went on to betray nearly every Soviet he knew to be secretly working for the CIA and other Western services, and at least ten were executed. Moscow paid him about $2.5 million before his arrest in 1994. He died in federal prison in 2026.

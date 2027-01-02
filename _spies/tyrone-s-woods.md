@@ -18,6 +18,7 @@ sources:
 doubleExposure:
   cover: "Former Navy SEAL working security in Benghazi, Libya, in 2012."
   record: "Supported CIA annex security during the September 11, 2012 Benghazi attack and was killed while defending personnel there."
+code: "MW-11"
 ---
 
 A former Navy SEAL and CIA security officer, killed on September 12, 2012 defending the CIA annex in Benghazi, Libya. He died in a mortar strike while holding a position on the annex roof.

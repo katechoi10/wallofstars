@@ -173,8 +173,9 @@ layout: default
         {% assign officers = site.spies | where: "memorial", true | sort: "name" %}
         <div class="fig-index">
           {% for s in officers %}
-          <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}">
+          <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-region="{{ s.region }}" data-eras="{{ s.eras | join: ' ' }}">
             <span class="idx-mark">&#9733;</span>
+            <span class="idx-code">{{ s.code }}</span>
             <span class="idx-name">{{ s.name }}</span>
             <span class="idx-meta">{{ s.years | replace: "-", "–" }} &middot; {{ s.region }}</span>
           </a>
@@ -192,8 +193,9 @@ layout: default
         {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "name" %}
         <div class="fig-index">
           {% for s in archive %}
-          <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}">
+          <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-region="{{ s.region }}" data-eras="{{ s.eras | join: ' ' }}">
             <span class="idx-mark dot">&#9670;</span>
+            <span class="idx-code">{{ s.code }}</span>
             <span class="idx-name">{{ s.name }}</span>
             <span class="idx-meta">{{ s.years | replace: "-", "–" }} &middot; {{ s.region }}</span>
           </a>

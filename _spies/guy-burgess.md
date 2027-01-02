@@ -24,6 +24,7 @@ culture:
 doubleExposure:
   cover: "British diplomat and former BBC/Foreign Office official known in London and Washington diplomatic circles."
   record: "Recruited as a Soviet spy in the Cambridge Five; his sudden defection to Moscow with Donald Maclean in 1951 exposed the ring's existence to Western intelligence."
+code: "BTW-04"
 ---
 
 A British diplomat and Soviet double agent, one of the Cambridge Five. His abrupt defection to Moscow in 1951 alongside Donald Maclean caused a serious breach in British and American intelligence trust. He lived out his life in the USSR and died in Moscow in 1963.

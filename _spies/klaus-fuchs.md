@@ -24,6 +24,7 @@ culture:
 doubleExposure:
   cover: "Refugee physicist contributing critical theoretical calculations to the Manhattan Project at Los Alamos."
   record: "Passed technical details of atomic bomb design to Soviet intelligence before his arrest and conviction in Britain in 1950."
+code: "BTW-08"
 ---
 
 A German-born British physicist who worked on the British and American bomb projects, including at Los Alamos, and passed detailed atomic secrets to the Soviet Union from 1941 to 1949. His exposure through the Venona decrypts is thought to have accelerated the Soviet bomb; he was convicted in Britain in 1950 and later moved to East Germany.

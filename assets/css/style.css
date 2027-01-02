@@ -180,8 +180,12 @@ html[data-theme="light"] section{background-image:none}
 .band-paper + .band-paper::before{display:none}
 .band-paper:has(+ .band-paper)::after{display:none}
 .band-paper > *{position:relative;z-index:1}
-.kicker{font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--kicker);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px;display:block}
+/* Horizon Line: every section eyebrow sits on the same hairline datum, marked
+   at its origin by a short gold tick, so one consistent axis runs the site. */
+.kicker{font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--kicker);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px;display:block;position:relative}
 .kicker .n{color:var(--ink);font-weight:600;margin-right:9px}
+.kicker::after{content:"";position:absolute;left:0;bottom:-1px;width:24px;height:2px;background:var(--gold)}
+.wallband .kicker::after,.wall-hero .kicker::after,.mc-prose .kicker::after{display:none}
 h2{font-size:clamp(1.9rem,3.1vw,2.8rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 10px;color:var(--ink)}
 h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 .section-note{color:var(--muted);font-size:clamp(14.5px,0.3vw + 14px,16px);line-height:1.6;margin:0 0 26px;max-width:66ch}
@@ -205,7 +209,8 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 /* slow ambient drift on the carved star, like a held surveillance frame */
 @media(prefers-reduced-motion:no-preference){.hero::before{animation:heroDrift 34s ease-in-out infinite alternate;transform-origin:46% 42%}}
 @keyframes heroDrift{from{transform:scale(1.012)}to{transform:scale(1.05)}}
-.eyebrow{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--kicker);margin:0 0 18px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--kicker);margin:0 0 18px;padding-bottom:13px;border-bottom:1px solid var(--line);position:relative}
+.eyebrow::after{content:"";position:absolute;left:0;bottom:-1px;width:24px;height:2px;background:var(--gold)}
 .tagline{font-family:var(--serif);font-optical-sizing:auto;margin:0 0 26px;font-size:clamp(2.5rem,4.8vw,4.35rem);line-height:1.02;letter-spacing:-.03em;color:var(--ink);max-width:15ch;font-weight:600}
 .tagline .dim{color:var(--muted)}
 .tagline .it{font-style:italic;color:var(--muted);font-weight:500}
@@ -228,7 +233,9 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 @media(min-width:861px){.roster-col + .roster-col{border-left:1px solid var(--line);padding-left:clamp(28px,4vw,48px)}.roster-cols{gap:clamp(28px,3vw,42px)}}
 /* CFR-style figure index (replaces puffy card grid) */
 .fig-index{display:flex;flex-direction:column;margin-top:4px}
-.idx-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:10px 3px;border-bottom:1px solid var(--line);color:var(--ink);transition:background .12s ease,transform .18s cubic-bezier(.22,.61,.36,1)}
+.idx-row{display:grid;grid-template-columns:16px 52px minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:10px 3px;border-bottom:1px solid var(--line);color:var(--ink);transition:background .12s ease,transform .18s cubic-bezier(.22,.61,.36,1)}
+.idx-code{font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:var(--kicker);white-space:nowrap}
+@media(max-width:560px){.idx-row{grid-template-columns:16px minmax(0,1fr) auto}.idx-code{display:none}}
 .idx-row:hover{background:var(--elev);transform:translateX(4px)}
 .idx-mark{color:var(--gold);font-size:13px;line-height:1}
 .idx-mark.dot{color:#C8D0DF;font-size:11px}
@@ -336,12 +343,27 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 .emblem svg{display:block}
 .idx-name{font-family:var(--serif);font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .idx-row:hover .idx-name{color:var(--gold)}
+/* Shared Table cross-highlight: hovering a figure lights others in the same era/theater */
+.fig-index.xhl .idx-row.dim{opacity:.32}
+.fig-index.xhl .idx-row.lit{opacity:1}
+.fig-index.xhl .idx-row.lit:not(:hover) .idx-meta{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.idx-row{transition:opacity .16s ease,background .12s ease,transform .18s cubic-bezier(.22,.61,.36,1)}}
 .idx-meta{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;text-align:right}
-/* figure-page portrait */
+/* figure-page portrait — sharp archival print on a matte (Index Card & Contact Sheet) */
 .figurehead{margin:0 0 20px}
-.figurehead img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);display:block}
+.figurehead img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:2px;border:1px solid var(--line);display:block}
 .figurehead figcaption{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:8px;line-height:1.55}
 .figurehead figcaption a{color:var(--muted);text-decoration:underline}
+.figurehead .fh-code{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.09em;color:var(--kicker);margin-top:7px}
+/* catalog code beside the name/dates */
+.catcode{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.11em;color:var(--kicker);border:1px solid var(--line);border-radius:2px;padding:2px 8px;margin:0 0 10px}
+/* no-photo plate: a designed archival card, not a blank */
+.nophoto{aspect-ratio:3/4;border:1px solid var(--line);border-radius:2px;background:linear-gradient(160deg,var(--panel),var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px}
+.nophoto .np-mark{font-size:34px;line-height:1}
+.nophoto[data-mk="star"] .np-mark{color:var(--gold)}
+.nophoto[data-mk="dia"] .np-mark{color:#9AA3B5;font-size:27px}
+.nophoto .np-code{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
+.nophoto .np-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--kicker);max-width:15ch;line-height:1.5}
 @media(min-width:720px){.figurehead{float:right;width:264px;margin:4px 0 20px 30px}}
 .starwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
 .starcell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center;display:block;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
@@ -719,10 +741,18 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 
 /* drawer portrait: full-frame (uncropped) in an archival mat */
 #dportrait:not(:empty){margin-bottom:16px}
-.dp-frame{background:#0B0F17;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:200px;max-height:420px;overflow:hidden}
-.drawer-portrait{width:auto;height:auto;max-width:100%;max-height:396px;object-fit:contain;object-position:center;border-radius:8px;display:block}
+.dp-frame{background:#0B0F17;border:1px solid rgba(255,255,255,.08);border-radius:2px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:200px;max-height:420px;overflow:hidden}
+.drawer-portrait{width:auto;height:auto;max-width:100%;max-height:396px;object-fit:contain;object-position:center;border-radius:1px;display:block}
 .dp-credit{margin:8px 2px 0;font-family:var(--mono);font-size:10px;color:#8E94A0;line-height:1.5}
 .dp-credit a{color:#8E94A0;text-decoration:underline}
+.dp-code{margin:7px 2px 0;font-family:var(--mono);font-size:10px;letter-spacing:.09em;color:var(--kicker)}
+/* drawer no-photo plate */
+.dp-nophoto{border:1px solid rgba(255,255,255,.08);border-radius:2px;background:linear-gradient(160deg,#10151F,#0A0D14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:30px 18px;min-height:190px}
+.dp-nophoto .np-mark{font-size:30px;line-height:1}
+.dp-nophoto[data-mk="star"] .np-mark{color:var(--gold)}
+.dp-nophoto[data-mk="dia"] .np-mark{color:#9AA3B5;font-size:24px}
+.dp-nophoto .np-code{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#9098A6}
+.dp-nophoto .np-note{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#6E7686;max-width:16ch;line-height:1.5}
 
 /* ===== analysis / essays ===== */
 .essay-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}

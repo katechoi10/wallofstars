@@ -20,6 +20,7 @@ sources:
 doubleExposure:
   cover: "Listed as a political officer at the U.S. Embassy in Beirut."
   record: "He was the CIA's Beirut Station Chief; kidnapped by Hezbollah in 1984, he died in captivity in 1985."
+code: "MW-12"
 ---
 
 CIA Beirut station chief and former Army Special Forces officer. Kidnapped by Hezbollah's Islamic Jihad in March 1984, he was tortured over roughly 15 months and died in captivity, most likely on June 3, 1985. His remains were recovered in 1991.

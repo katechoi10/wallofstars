@@ -20,6 +20,7 @@ sources:
 doubleExposure:
   cover: "Worked in Shanghai as a U.S. businessman exporting supplies."
   record: "He was a CIA paramilitary officer arrested by Chinese authorities in 1951; he died in prison in Shanghai in 1970 after nearly two decades of captivity."
+code: "MW-05"
 ---
 
 Posing as an ice-cream-machinery salesman in Shanghai, he was arrested in 1951 and held in Chinese prisons for about 19 years, enduring torture without ever revealing his CIA ties. He died in prison in 1970; authorities called it suicide, which his family disputed.

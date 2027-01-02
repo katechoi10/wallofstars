@@ -24,6 +24,7 @@ culture:
 doubleExposure:
   cover: "Senior British Foreign Office diplomat who rose to head the American Department in London with access to U.S.-U.K. policy cables."
   record: "A Soviet intelligence agent in the Cambridge Five who passed diplomatic and atomic-related secrets to Moscow before fleeing to the Soviet Union with Guy Burgess in 1951."
+code: "BTW-03"
 ---
 
 A senior British Foreign Office diplomat and member of the Cambridge Five who passed diplomatic and atomic secrets to the Soviet Union. Tipped off that he was about to be unmasked, he fled to Moscow with Guy Burgess in 1951 and lived in the USSR until his death in 1983.

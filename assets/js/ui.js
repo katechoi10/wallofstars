@@ -13,11 +13,21 @@
   var fp = document.getElementById('figure-portrait');
   if (fp) {
     var slug = fp.getAttribute('data-slug');
+    var fcode = fp.getAttribute('data-code') || '';
+    var fmk = fp.getAttribute('data-memorial') === 'true' ? 'star' : 'dia';
     var p = (window.PORTRAITS || {})[slug];
     if (p) {
       var cred = (window.PORTRAIT_CREDITS || {})[slug] || 'Public domain, via Wikimedia Commons.';
       var nm = fp.getAttribute('data-name') || '';
-      fp.innerHTML = '<img src="' + p + '" alt="' + nm + '" loading="lazy"><figcaption>' + cred + '</figcaption>';
+      fp.innerHTML = '<img src="' + p + '" alt="' + nm + '" loading="lazy">' +
+        (fcode ? '<span class="fh-code">' + fcode + '</span>' : '') +
+        '<figcaption>' + cred + '</figcaption>';
+      fp.hidden = false;
+    } else {
+      fp.innerHTML = '<div class="nophoto" data-mk="' + fmk + '">' +
+        '<span class="np-mark">' + (fmk === 'star' ? '\u2605' : '\u25C6') + '</span>' +
+        (fcode ? '<span class="np-code">' + fcode + '</span>' : '') +
+        '<span class="np-note">No portrait on file</span></div>';
       fp.hidden = false;
     }
   }
