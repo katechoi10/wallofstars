@@ -95,7 +95,7 @@
     var cvReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cvActivate = function () {
       cv.classList.add('in');
-      if (!cvReduce) setTimeout(function () { cv.classList.add('live'); }, 1500);
+      if (!cvReduce) setTimeout(function () { cv.classList.add('live'); }, 3300);
     };
     if ('IntersectionObserver' in window) {
       var cio = new IntersectionObserver(function (es) {
@@ -124,12 +124,48 @@
   var statsEl = document.getElementById('stats');
   if (statsEl) {
     var GC = 'wallofstars'; // GoatCounter account subdomain; must match the tracking script in default.html
-    var setStat = function (k, v) { var el = statsEl.querySelector('[data-stat="' + k + '"]'); if (el && v != null && v !== '') el.textContent = v; };
+    var statReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var statsSeen = false, pendingStats = {};
+    var countUp = function (el, target) {
+      var dur = 1100, t0 = null;
+      var step = function (ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * e).toLocaleString();
+        if (p < 1) requestAnimationFrame(step); else el.textContent = target.toLocaleString();
+      };
+      requestAnimationFrame(step);
+    };
+    var setStat = function (k, v) {
+      var el = statsEl.querySelector('[data-stat="' + k + '"]');
+      if (!el || v == null || v === '') return;
+      var num = (typeof v === 'number') ? v : parseInt(('' + v).replace(/[^0-9]/g, ''), 10);
+      if (isNaN(num)) { el.textContent = v; return; }
+      if (!statsSeen) { pendingStats[k] = num; return; }       // hold until the band scrolls into view
+      if (statReduce) { el.textContent = num.toLocaleString(); } else { countUp(el, num); }
+    };
     var countEls = function (sel) { var n = document.querySelectorAll(sel).length; return n ? n : null; };
+    // archive counts are known now; stash them until the band is seen
     setStat('figures', countEls('#roster .idx-row'));
     setStat('stars', countEls('#officers .idx-row'));
     setStat('events', countEls('.vtimeline .vt-item'));
     setStat('essays', countEls('.essay-card'));
+    var flushStats = function () {
+      if (statsSeen) return;
+      statsSeen = true;
+      Object.keys(pendingStats).forEach(function (k) {
+        var el = statsEl.querySelector('[data-stat="' + k + '"]'), num = pendingStats[k];
+        if (!el) return;
+        if (statReduce) el.textContent = num.toLocaleString(); else countUp(el, num);
+      });
+      pendingStats = {};
+    };
+    if ('IntersectionObserver' in window) {
+      var sio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { flushStats(); sio.disconnect(); } });
+      }, { threshold: 0.25 });
+      sio.observe(statsEl);
+    } else { flushStats(); }
     fetch('https://' + GC + '.goatcounter.com/counter/TOTAL.json')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d) { setStat('visits', d.count); setStat('visitors', d.count_unique); } })
@@ -140,8 +176,15 @@
       .catch(function () {});
   }
 
-  // reveal timeline entries, feature photos, headings & callouts on scroll
-  var items = document.querySelectorAll('.vt-item, .wall-figure, section h2, .kicker, .wall-lede, .section-note');
+  // give small fixed groups a stagger index so they cascade in, not pop as a block
+  [['.pillars', '.pillar'], ['.statgrid', '.stat'], ['.essay-list', '.essay-card']].forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (c) {
+      Array.prototype.forEach.call(c.querySelectorAll(g[1]), function (el, i) { el.style.setProperty('--ri', i); });
+    });
+  });
+
+  // reveal timeline entries, feature photos, headings, callouts, rows, cards & star fields on scroll
+  var items = document.querySelectorAll('.vt-item, .wall-figure, section h2, .kicker, .wall-lede, .section-note, .idx-row, .pillar, .essay-card, .stat, .wallfield, .beyondfield');
   if (!items.length) return;
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
