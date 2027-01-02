@@ -315,14 +315,22 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 @media (prefers-reduced-motion:reduce){.wstar{transition:none}.wstar:hover,.wstar:focus-visible{transform:none}}
 /* companion Beyond the Wall field (diamonds) */
 .beyondfield-wrap{margin:.4rem 0 2.4rem}
-.beyondfield{display:flex;flex-direction:column;align-items:center;gap:clamp(5px,.85vw,12px);background:linear-gradient(152deg,#161C28,#0E131D 58%,#121824);border:1px solid rgba(255,255,255,.08);border-radius:3px;box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);padding:clamp(26px,3.4vw,46px) clamp(16px,2.6vw,34px);margin:1.2rem auto .9rem;max-width:940px}
+/* Beyond the Wall keeps the Memorial Wall's shape — same width, crown +
+   inscription + widening rows — but cut in black stone rather than cream
+   marble: an archive set against the wall of honor, not a second memorial. */
+.beyondfield{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.75vw,10px);background:linear-gradient(155deg,#1B1F27 0%,#0B0E13 58%,#13171E 100%);border:1px solid rgba(255,255,255,.13);border-radius:3px;box-shadow:0 26px 58px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.085);padding:clamp(28px,3.8vw,52px) clamp(14px,2.6vw,34px);margin:1.2rem auto .9rem;max-width:940px;overflow-x:auto}
 .beyondfield .wall-inscription{color:rgba(200,208,223,.5)}
-.beyondfield .wall-row{gap:clamp(6px,1vw,16px)}
-.bstar{appearance:none;background:transparent;border:0;padding:5px;font-size:clamp(15px,1.8vw,22px);line-height:1;color:#C8D0DF;cursor:pointer;border-radius:6px;text-shadow:0 1px 1px rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.07);transition:transform .14s ease,color .14s ease,background .14s ease}
+.beyondfield .wall-row{gap:clamp(3px,.9vw,12px)}
+.bstar{appearance:none;background:transparent;border:0;padding:3px;font-size:clamp(13px,1.6vw,20px);line-height:1;color:#C8D0DF;cursor:pointer;border-radius:6px;text-shadow:0 1px 1px rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.06);transition:transform .14s ease,color .14s ease,background .14s ease}
 .bstar:hover,.bstar:focus-visible{background:rgba(255,255,255,.06);transform:scale(1.18);color:#FFFFFF;outline:none}
 .bstar:focus-visible{box-shadow:0 0 0 2px rgba(200,208,223,.85)}
-.bstar.dim{opacity:.3}
+.bstar.dim{opacity:.35}
+/* empty engraved place, waiting to be filled as the roster grows */
+.bslot{display:inline-block;padding:3px;font-size:clamp(13px,1.6vw,20px);line-height:1;color:rgba(200,208,223,.15);text-shadow:0 1px 1px rgba(0,0,0,.5);user-select:none;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.bstar{transition:none}.bstar:hover,.bstar:focus-visible{transform:none}}
+/* Beyond the Wall disclaimer: record, not tribute */
+.archive-note{max-width:940px;margin:1rem auto .2rem;border-left:2px solid var(--gold);padding:4px 0 4px 16px;font-size:clamp(14px,.4vw + 13px,15.5px);line-height:1.66;color:var(--muted)}
+.archive-note strong{color:var(--ink);font-weight:600}
 /* masthead emblem (star + diamond) */
 .emblem{display:flex;align-items:center;flex:0 0 auto}
 .emblem svg{display:block}
@@ -405,13 +413,26 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 .gaprow{margin:.1rem 0 .85rem}
 .gapbtn{font:600 .7rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer;transition:border-color .15s ease,color .15s ease}
 .gapbtn:hover,.gapbtn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
-.gapnote{display:none;background:#E4DEC9;border:1px solid var(--line);border-left:3px solid #7C8596;border-radius:6px;padding:12px 15px;font-size:.92rem;line-height:1.55;color:#3A4152;margin:0 0 1.1rem}
-.gapnote .gapmark{color:#7C8596;margin-right:6px}
+.gapnote{display:none;background:var(--elev);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:12px 15px;font-size:.92rem;line-height:1.55;color:var(--ink);margin:0 0 1.1rem}
+.gapnote .gapmark{color:var(--accent);margin-right:6px}
 .show-gaps .gapnote{display:block}
 .drawer-gap{display:block;background:#1B2333;border:1px solid #2A3346;border-left:3px solid #7C8596;border-radius:6px;padding:11px 13px;font-size:13px;line-height:1.5;color:#C7CEDC;margin:0 0 18px}
 .drawer-gap .gapmark{color:#9AA3B4;margin-right:6px}
 .page-gap{background:var(--elev);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:12px 15px;font-size:.95rem;line-height:1.55;color:var(--ink);margin:0 0 1.4rem}
 .page-gap .gapmark{color:#7C8596;margin-right:6px}
+/* Shared context: verified overlaps with other figures (same operations, same theater) */
+.shared{margin:1.5rem 0 .2rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.shared-h{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--kicker);margin-bottom:.7rem}
+.shared-row{display:grid;grid-template-columns:minmax(118px,176px) 1fr;gap:8px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.shared-row:last-child{border-bottom:0;padding-bottom:0}
+.shared-lbl{font-family:var(--serif);font-size:13.5px;color:var(--muted);line-height:1.5}
+.shared-names{line-height:1.7}
+.shared-names a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s ease,border-color .15s ease;font-size:14px;white-space:nowrap}
+.shared-names a:hover{color:var(--gold);border-bottom-color:var(--line)}
+.shared-names .mk-gold{color:var(--gold);margin-right:4px;font-size:11px}
+.shared-names .mk-dia{color:#8892A6;margin-right:4px;font-size:10px}
+.shared-names a + a::before{content:"\00B7";color:var(--line);margin:0 9px;font-size:12px}
+@media(max-width:620px){.shared-row{grid-template-columns:1fr;gap:3px;padding:10px 0}}
 .rec-link{appearance:none;background:transparent;border:none;padding:0;color:inherit;font:inherit;cursor:pointer;border-bottom:1px dashed rgba(212,175,90,.5);transition:color .15s ease,border-color .15s ease}
 .rec-link:hover,.rec-link:focus-visible{color:var(--gold);border-bottom-color:var(--gold);outline:none}
 

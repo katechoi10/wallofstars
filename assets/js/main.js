@@ -30,6 +30,7 @@
       wireFilters();
       wireClicks();
       updateCounts('all');
+      focusFromURL();
     })
     .catch(function () { /* interactive layer unavailable; links still navigate */ });
 
@@ -335,6 +336,18 @@
     map.fitBounds(rp, { padding: [60, 60], maxZoom: 5, animate: !reduce });
     if (resetBtn) resetBtn.hidden = false;
     scrollToId('regions');
+  }
+
+  // Arriving from a full dossier page's location link (/?focus=<slug>#regions):
+  // reveal the map and zoom to that figure's theater, exactly as the preview
+  // drawer's Theater link does.
+  function focusFromURL() {
+    var mt = /[?&]focus=([^&#]+)/.exec(window.location.search);
+    if (!mt) return;
+    var f = BY[decodeURIComponent(mt[1])];
+    if (!f || !f.region) return;
+    scrollToId('regions');
+    setTimeout(function () { panToRegion(f.region); }, 520);
   }
 
   // ---------------- filter ----------------
@@ -705,13 +718,26 @@
       b.addEventListener('blur', clearRead);
       dbtns.push(b);
     });
-    // same layout as the Memorial Wall: a crown, an inscription, then widening rows
-    var BROWS = pyramidRows(dbtns.length);
+    // Same layout as the Memorial Wall: a crown of five above the engraved
+    // inscription, then rows that widen as they descend. The roster is still
+    // being filled out, so the named figures take the top places and the rest
+    // are left as blank engraved slots waiting to be filled.
+    var BROWS = [5, 6, 7, 8]; // crown of 5 + three widening rows = 26 places
     var bi = 0;
     BROWS.forEach(function (n, ri) {
       var row = document.createElement('div');
       row.className = 'wall-row' + (ri === 0 ? ' wall-crown' : '');
-      for (var k = 0; k < n && bi < dbtns.length; k++) row.appendChild(dbtns[bi++]);
+      for (var k = 0; k < n; k++) {
+        if (bi < dbtns.length) {
+          row.appendChild(dbtns[bi++]);
+        } else {
+          var slot = document.createElement('span');
+          slot.className = 'bslot';
+          slot.textContent = '\u25C7'; // hollow diamond: an empty place
+          slot.setAttribute('aria-hidden', 'true');
+          row.appendChild(slot);
+        }
+      }
       field.appendChild(row);
       if (ri === 0) {
         var ins = document.createElement('div');
@@ -721,7 +747,13 @@
         field.appendChild(ins);
       }
     });
-    while (bi < dbtns.length) field.lastChild.appendChild(dbtns[bi++]);
+    // if the roster ever outgrows the layout, fold the overflow into a final row
+    if (bi < dbtns.length) {
+      var extra = document.createElement('div');
+      extra.className = 'wall-row';
+      while (bi < dbtns.length) extra.appendChild(dbtns[bi++]);
+      field.appendChild(extra);
+    }
     field.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { clearRead(); if (document.activeElement && field.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur(); }
     });

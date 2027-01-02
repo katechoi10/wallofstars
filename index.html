@@ -140,33 +140,6 @@ layout: default
       </div>
       <p class="converge-note">When memory, negotiation, and human judgment meet between states, espionage rarely stays on the margins.</p>
     </div>
-
-    <div class="nodefield" aria-label="How the archive is built">
-      <div class="nnode">
-        <span class="nsq"></span>
-        <span class="ntag">&lt;.01 ARCHIVES&gt;</span>
-        <span class="ntitle">The Wall &amp; the wider archive</span>
-        <span class="nstatus"><span class="sdot">&#9679;</span> Primary record</span>
-      </div>
-      <div class="nnode">
-        <span class="nsq"></span>
-        <span class="ntag">&lt;.02 PRIMARY RECORDS&gt;</span>
-        <span class="ntitle">Declassified files &amp; court records</span>
-        <span class="nstatus"><span class="sdot">&#9679;</span> Public record</span>
-      </div>
-      <div class="nnode">
-        <span class="nsq"></span>
-        <span class="ntag">&lt;.03 EMBASSIES&gt;</span>
-        <span class="ntitle">Capitals, borderlands, flashpoints</span>
-        <span class="nstatus"><span class="sdot">&#9679;</span> Statecraft</span>
-      </div>
-      <div class="nnode">
-        <span class="nsq"></span>
-        <span class="ntag">&lt;.04 COVERT CHANNELS&gt;</span>
-        <span class="ntitle">Spycraft read as statecraft</span>
-        <span class="nstatus"><span class="sdot">&#9679;</span> Analysis</span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -183,6 +156,7 @@ layout: default
       </ul>
       <div class="beyondfield" id="beyondfield" role="group" aria-label="Beyond the Wall figures"></div>
       <p class="wall-readout" id="beyondreadout" aria-live="polite">Hover or focus a diamond to read it.</p>
+      <p class="archive-note">Beyond the Wall documents the broader history of intelligence alongside the CIA Memorial Wall. It includes operatives, defectors, and figures from across competing nations and services. A complete account of espionage includes both sides, and recording a life does not necessarily mean endorsing or honoring it.</p>
     </div>
     <div class="roster-cols">
       <div id="officers" class="roster-col">
@@ -214,6 +188,7 @@ layout: default
           <li>The wider history is larger: agents who survived, and the operatives and adversaries of other states.</li>
           <li>These carry a plain marker, studied on the same footing.</li>
         </ul>
+        <div class="gapnote" id="beyondgap"><span class="gapmark">&#9671;</span> These are a selection, not a census. The wider world of intelligence holds far more; the figures here are the ones with a documented, checkable record. Many others stay fragmentary, disputed, or classified.</div>
         {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "name" %}
         <div class="fig-index">
           {% for s in archive %}
