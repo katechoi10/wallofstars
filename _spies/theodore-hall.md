@@ -1,5 +1,5 @@
 ---
-name: "Theodore Hall"
+name: 'Theodore "Ted" Hall'
 slug: "theodore-hall"
 years: "1925-1999"
 role: "Manhattan Project physicist · Los Alamos"

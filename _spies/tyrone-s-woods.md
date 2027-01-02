@@ -1,5 +1,5 @@
 ---
-name: "Tyrone S. Woods"
+name: 'Tyrone "Rone" Woods'
 slug: "tyrone-s-woods"
 years: "1971-2012"
 role: "Security officer · Benghazi"

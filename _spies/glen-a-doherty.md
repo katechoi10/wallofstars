@@ -1,5 +1,5 @@
 ---
-name: "Glen A. Doherty"
+name: 'Glen "Bub" Doherty'
 slug: "glen-a-doherty"
 years: "1970-2012"
 role: "Security officer · Benghazi"

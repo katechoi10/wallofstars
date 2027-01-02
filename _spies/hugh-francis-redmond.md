@@ -1,5 +1,5 @@
 ---
-name: "Hugh Francis Redmond"
+name: "Hugh Redmond"
 slug: "hugh-francis-redmond"
 years: "1919-1970"
 role: "Officer · China"

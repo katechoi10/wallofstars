@@ -1,5 +1,5 @@
 ---
-name: "Kim Philby"
+name: 'Harold "Kim" Philby'
 slug: "kim-philby"
 years: "1912-1988"
 role: "MI6 / Soviet mole · United Kingdom"

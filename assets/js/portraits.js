@@ -51,5 +51,6 @@ window.PORTRAITS = {
 */
 window.PORTRAIT_CREDITS = {
   "glen-a-doherty": 'Glen Doherty: Glen Doherty Memorial Foundation, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons.',
-  "aldrich-ames": 'Aldrich Ames: <a href="https://commons.wikimedia.org/wiki/File:Aldrich_Ames_mugshot.jpg" target="_blank" rel="noopener">staff, Federal Bureau of Investigation</a>, Public domain, via Wikimedia Commons.'
+  "aldrich-ames": 'Aldrich Ames: <a href="https://commons.wikimedia.org/wiki/File:Aldrich_Ames_mugshot.jpg" target="_blank" rel="noopener">staff, Federal Bureau of Investigation</a>, Public domain, via Wikimedia Commons.',
+  "mike-spann": 'Mike Spann (detail): <a href="https://commons.wikimedia.org/wiki/File:CIA_Team_Alpha.jpg" target="_blank" rel="noopener">Central Intelligence Agency</a>, Public domain, via Wikimedia Commons.'
 };

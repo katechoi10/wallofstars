@@ -5,7 +5,10 @@ layout: default
 <!-- ================= HERO ================= -->
 <section id="about" class="hero">
   <div class="wrap">
-    <p class="eyebrow">An independent archive &middot; Est. 2026 &middot; Sourced and cited</p>
+    <div class="hero-datum">
+      <span class="hd-premise">An independent archive &middot; Est. 2026 &middot; Sourced and cited</span>
+      <span class="hd-count"><span class="hc-g">108&#8201;&#9733;</span> &middot; <span class="hc-s">32&#8201;&#9734;</span> &middot; <span class="hc-d">11&#8201;&#9670;</span></span>
+    </div>
     <p class="tagline">Spies, diplomacy, and the <span class="it">records behind them.</span></p>
     <div class="principles">
       <span class="pill">Primary sources</span>
@@ -170,7 +173,7 @@ layout: default
           <button type="button" class="gapbtn" id="gapbtn" aria-pressed="false">Highlight record gaps</button>
         </div>
         <div class="gapnote" id="wallgap"><span class="gapmark">&#9734;</span> 32 of the Wall's 140 stars are never named; those officers stay secret even in death, so no page can stand for them individually. The 108 named here represent all 140.</div>
-        {% assign officers = site.spies | where: "memorial", true | sort: "name" %}
+        {% assign officers = site.spies | where: "memorial", true | sort: "code" %}
         <div class="fig-index">
           {% for s in officers %}
           <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-region="{{ s.region }}" data-eras="{{ s.eras | join: ' ' }}">
@@ -190,7 +193,7 @@ layout: default
           <li>These carry a plain marker, studied on the same footing.</li>
         </ul>
         <div class="gapnote" id="beyondgap"><span class="gapmark">&#9671;</span> These are a selection, not a census. The wider world of intelligence holds far more; the figures here are the ones with a documented, checkable record. Many others stay fragmentary, disputed, or classified.</div>
-        {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "name" %}
+        {% assign archive = site.spies | where_exp: "s", "s.memorial != true" | sort: "code" %}
         <div class="fig-index">
           {% for s in archive %}
           <a class="idx-row" href="{{ s.url | relative_url }}" data-slug="{{ s.slug }}" data-region="{{ s.region }}" data-eras="{{ s.eras | join: ' ' }}">

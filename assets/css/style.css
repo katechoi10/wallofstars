@@ -209,7 +209,17 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 /* slow ambient drift on the carved star, like a held surveillance frame */
 @media(prefers-reduced-motion:no-preference){.hero::before{animation:heroDrift 34s ease-in-out infinite alternate;transform-origin:46% 42%}}
 @keyframes heroDrift{from{transform:scale(1.012)}to{transform:scale(1.05)}}
-.eyebrow{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--kicker);margin:0 0 18px;padding-bottom:13px;border-bottom:1px solid var(--line);position:relative}
+.eyebrow{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--kicker);margin:0 0 18px;padding-bottom:13px;border-bottom:1px solid var(--line);position:relative;width:fit-content;max-width:100%}
+/* Split-Baseline hero datum: premise on the left, the silent count on the right,
+   both held on one hairline that stops clear of the star. */
+.hero-datum{display:flex;justify-content:space-between;align-items:baseline;gap:22px;max-width:min(580px,92%);margin:0 0 22px;padding-bottom:13px;border-bottom:1px solid var(--line);position:relative;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--kicker)}
+.hero-datum::after{content:"";position:absolute;left:0;bottom:-1px;width:24px;height:2px;background:var(--gold)}
+.hd-premise{min-width:0}
+.hd-count{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.hd-count .hc-g{color:var(--gold)}
+.hd-count .hc-s{color:#8892A6}
+.hd-count .hc-d{color:#C8D0DF}
+@media(max-width:600px){.hero-datum{flex-direction:column;gap:9px;max-width:100%}}
 .eyebrow::after{content:"";position:absolute;left:0;bottom:-1px;width:24px;height:2px;background:var(--gold)}
 .tagline{font-family:var(--serif);font-optical-sizing:auto;margin:0 0 26px;font-size:clamp(2.5rem,4.8vw,4.35rem);line-height:1.02;letter-spacing:-.03em;color:var(--ink);max-width:15ch;font-weight:600}
 .tagline .dim{color:var(--muted)}
@@ -357,6 +367,8 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 .figurehead .fh-code{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.09em;color:var(--kicker);margin-top:7px}
 /* catalog code beside the name/dates */
 .catcode{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.11em;color:var(--kicker);border:1px solid var(--line);border-radius:2px;padding:2px 8px;margin:0 0 10px}
+/* margin coordinates: the exact placement, tucked under the theater */
+.rec-coord{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--kicker);margin-top:4px;font-variant-numeric:tabular-nums}
 /* no-photo plate: a designed archival card, not a blank */
 .nophoto{aspect-ratio:3/4;border:1px solid var(--line);border-radius:2px;background:linear-gradient(160deg,var(--panel),var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px}
 .nophoto .np-mark{font-size:34px;line-height:1}
@@ -445,16 +457,18 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 /* Shared context: verified overlaps with other figures (same operations, same theater) */
 .shared{margin:1.5rem 0 .2rem;border-top:1px solid var(--line);padding-top:1.1rem}
 .shared-h{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--kicker);margin-bottom:.7rem}
-.shared-row{display:grid;grid-template-columns:minmax(118px,176px) 1fr;gap:8px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.shared-grid{display:grid;grid-template-columns:fit-content(260px) 1fr}
+.shared-row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;column-gap:24px;row-gap:0;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+@supports not (grid-template-columns:subgrid){.shared-grid{display:block}.shared-row{grid-template-columns:fit-content(200px) 1fr}}
 .shared-row:last-child{border-bottom:0;padding-bottom:0}
-.shared-lbl{font-family:var(--serif);font-size:13.5px;color:var(--muted);line-height:1.5}
-.shared-names{line-height:1.7}
+.shared-lbl{font-family:var(--serif);font-size:13.5px;color:var(--muted);line-height:1.55}
+.shared-names{line-height:1.55}
 .shared-names a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s ease,border-color .15s ease;font-size:14px;white-space:nowrap}
 .shared-names a:hover{color:var(--gold);border-bottom-color:var(--line)}
 .shared-names .mk-gold{color:var(--gold);margin-right:4px;font-size:11px}
 .shared-names .mk-dia{color:#8892A6;margin-right:4px;font-size:10px}
 .shared-names a + a::before{content:"\00B7";color:var(--line);margin:0 9px;font-size:12px}
-@media(max-width:620px){.shared-row{grid-template-columns:1fr;gap:3px;padding:10px 0}}
+@media(max-width:620px){.shared-grid{grid-template-columns:1fr}.shared-row{grid-template-columns:subgrid;column-gap:0;row-gap:3px;padding:10px 0}}
 /* Double Exposure: Cover | Record — the public story vs the documented record */
 .dex{margin:0 0 22px}
 .dex-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
@@ -570,8 +584,12 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
 .crumb .sep{color:#394152;margin:0 6px}
 @media(max-width:640px){.crumb{display:none}.returnbar{min-height:auto;padding:4px 0 14px;margin-bottom:22px}}
 /* dossier drop cap */
-.profilebody > p:first-of-type::first-letter{font-family:var(--serif);font-optical-sizing:auto;font-size:3rem;line-height:.68;float:left;margin:8px 11px -2px 0;color:var(--ink);font-weight:600}
-@media (prefers-reduced-motion: reduce){.profilebody > p:first-of-type::first-letter{margin-top:6px}}
+.profilebody > p:first-of-type::first-letter,
+.drawer-body > p.dov::first-letter{font-family:var(--serif);font-optical-sizing:auto;font-weight:600;color:var(--ink);float:left;font-size:3.1em;line-height:.6;margin:.05em .12em 0 0}
+@supports (initial-letter:2) or (-webkit-initial-letter:2){
+  .profilebody > p:first-of-type::first-letter,
+  .drawer-body > p.dov::first-letter{float:none;font-size:inherit;line-height:normal;margin:0 .14em 0 0;-webkit-initial-letter:2;initial-letter:2}
+}
 .meta{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px}
 .spytitle{font-family:var(--serif);font-optical-sizing:auto;font-size:clamp(2.15rem,3.7vw,3.25rem);margin:0 0 4px;letter-spacing:-.028em;line-height:1.04}
 .omrole{color:var(--gold);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-family:var(--mono);margin:8px 0 18px}
@@ -623,6 +641,11 @@ body.no-scroll{overflow:hidden}
 .drawer-close{font-size:19px;line-height:1;padding:5px 13px}
 .drawer-meta{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#8E94A0}
 .drawer-name{font-family:var(--serif);font-size:29px;font-weight:600;margin:8px 0 2px;line-height:1.08;letter-spacing:-.02em;color:#F6F4EF}
+/* typography as redaction: the unnamed carry a recessed name over an empty baseline */
+.drawer-name.is-void{color:rgba(200,208,223,.5);letter-spacing:.05em}
+.drawer-name .name-void{display:block;height:1px;background:rgba(200,208,223,.2);width:150px;margin:13px 0 2px}
+/* dual-surface portraits: matte border on obsidian, a clean print on paper */
+html[data-theme="light"] .figurehead img{border-color:transparent;box-shadow:0 2px 7px rgba(40,34,22,.16)}
 .dname-link{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s ease,color .15s ease}
 .dname-link:hover,.dname-link:focus-visible{color:var(--gold);border-bottom-color:var(--gold);outline:none}
 .drawer-meta .meta-mk.gold,.mk-gold{color:var(--gold)}
@@ -716,6 +739,10 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 .col-block p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0}
 .col-block p a{color:var(--accent)}
 .colophon-foot{display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+/* colophon meta: typefaces, last-updated, return-to-top — a fine-press ending */
+.colophon-meta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 22px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--kicker)}
+.colophon-meta .cm-top{color:var(--kicker);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s ease,border-color .15s ease}
+.colophon-meta .cm-top:hover{color:var(--gold);border-bottom-color:var(--line)}
 @media(max-width:760px){.colophon{grid-template-columns:1fr;gap:26px}}
 
 /* hero 3D stage */

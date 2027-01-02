@@ -1,5 +1,5 @@
 ---
-name: "William Francis Buckley"
+name: 'William "Bill" Buckley'
 slug: "william-francis-buckley"
 years: "1928-1985"
 role: "Station chief · Beirut"

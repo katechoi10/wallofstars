@@ -35,7 +35,7 @@ layout: default
     <div class="rec-head"><span>Record &amp; Context</span><button class="copylink" type="button" data-url="{{ page.url | absolute_url }}">Copy link</button></div>
     <dl class="record">
       <div class="rec-row"><dt>Years</dt><dd><a href="{{ '/#timeline' | relative_url }}">{{ page.years | replace: "-", "–" }}</a></dd></div>
-      {% if page.region %}<div class="rec-row"><dt>Theater</dt><dd><a href="{{ '/' | relative_url }}?focus={{ page.slug }}#regions">{{ page.region }}</a></dd></div>{% endif %}
+      {% if page.region %}<div class="rec-row"><dt>Theater</dt><dd><a href="{{ '/' | relative_url }}?focus={{ page.slug }}#regions">{{ page.region }}</a>{% if page.lat and page.lon %}<span class="rec-coord">{{ page.lat | abs }}&deg; {% if page.lat >= 0 %}N{% else %}S{% endif %} &middot; {{ page.lon | abs }}&deg; {% if page.lon >= 0 %}E{% else %}W{% endif %}</span>{% endif %}</dd></div>{% endif %}
       {% if page.service %}<div class="rec-row"><dt>Service</dt><dd>{{ page.service }}</dd></div>{% endif %}
       <div class="rec-row"><dt>Status</dt><dd>{% if page.memorial %}<a href="{{ '/#officers' | relative_url }}"><span class="mk-gold">&#9733;</span> Memorial Wall officer</a>{% else %}<a href="{{ '/#roster' | relative_url }}"><span class="mk-dia">&#9670;</span> Beyond the Wall</a>{% endif %}</dd></div>
       {% if page.sources %}<div class="rec-row"><dt>Sources</dt><dd>{{ page.sources | size }} linked</dd></div>{% endif %}
@@ -65,7 +65,7 @@ layout: default
     {%- if sharedTrim != "" -%}
     <div class="shared" aria-label="Shared context">
       <div class="shared-h">Shared context</div>
-      {{ sharedRows }}
+      <div class="shared-grid">{{ sharedRows }}</div>
     </div>
     {%- endif -%}
 

@@ -1,5 +1,5 @@
 ---
-name: "Virginia Hall"
+name: 'Virginia "Dindy" Hall'
 slug: "virginia-hall"
 years: "1906-1982"
 role: "SOE / OSS / CIA · France"

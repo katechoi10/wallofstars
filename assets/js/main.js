@@ -11,6 +11,10 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function endash(s) { return String(s || '').replace('-', '\u2013'); }
+  function fmtCoord(lat, lon) {
+    function part(v, pos, neg) { return Math.abs(v).toFixed(2) + '\u00b0 ' + (v >= 0 ? pos : neg); }
+    return part(lat, 'N', 'S') + ' \u00b7 ' + part(lon, 'E', 'W');
+  }
   function scrollToId(id) { var t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 
   var mapEl = document.getElementById('starmap');
@@ -512,7 +516,8 @@
   // minimal drawer for the 32 unnamed stars: only the honest Cover / Record
   function openUnnamed(f) {
     qs('#dmeta').innerHTML = '<span class="meta-mk slate">\u2606</span> Unnamed Memorial Wall star';
-    qs('#dname').textContent = 'An unnamed star';
+    qs('#dname').innerHTML = 'An unnamed star<span class="name-void" aria-hidden="true"></span>';
+    qs('#dname').classList.add('is-void');
     drawerSections().forEach(function (el) { if (el) el.hidden = true; });
     var dex = qs('#dex'); if (dex) { dex.innerHTML = dexMarkup(f.cover, f.record); dex.hidden = false; }
     qs('#drawer').classList.add('open'); qs('#drawer').setAttribute('aria-hidden', 'false');
@@ -524,6 +529,7 @@
     current = slug;
     if (f.unnamed) { openUnnamed(f); return; }
     drawerSections().forEach(function (el) { if (el) el.hidden = false; });
+    qs('#dname').classList.remove('is-void');
     qs('#dmeta').innerHTML = f.memorial ? '<span class="meta-mk gold">\u2605</span> Memorial Wall officer' : '<span class="meta-mk dia">\u25C6</span> Beyond the Wall';
     qs('#dname').innerHTML = '<a class="dname-link" href="' + esc(f.url) + '">' + esc(f.name) + '</a>';
     qs('#drole').textContent = f.role || '';
@@ -533,6 +539,9 @@
     var recRows = [['Years', endash(f.years), 'period'], ['Theater', f.region, 'post'], f.service ? ['Service', f.service, ''] : null, ['Sources', (f.sources || []).length ? (f.sources.length + ' linked') : 'On page', '']].filter(Boolean);
     qs('#drecord').innerHTML = recRows.map(function (r) {
       var dd = r[2] && r[1] ? '<button type="button" class="rec-link" data-act="' + r[2] + '">' + esc(r[1]) + '</button>' : esc(r[1] || '\u2014');
+      if (r[0] === 'Theater' && f.lat != null && f.lon != null) {
+        dd += '<span class="rec-coord">' + fmtCoord(f.lat, f.lon) + '</span>';
+      }
       return '<div class="rec-row"><dt>' + r[0] + '</dt><dd>' + dd + '</dd></div>';
     }).join('');
     qsa('#drecord .rec-link').forEach(function (b) {
@@ -560,7 +569,7 @@
         '<span class="np-note">No portrait on file</span></div>';
     }
 
-    var tabs = [{ k: 'Overview', html: '<p>' + esc(f.overview || 'Overview coming soon.') + '</p>' }];
+    var tabs = [{ k: 'Overview', html: '<p class="dov">' + esc(f.overview || 'Overview coming soon.') + '</p>' }];
     if (f.impact) tabs.push({ k: 'Diplomatic Impact', html: '<p>' + esc(f.impact) + '</p>' });
     var srcs = (f.sources || []).map(function (s) {
       return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a></li>';

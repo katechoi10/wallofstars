@@ -1,5 +1,5 @@
 ---
-name: "Mike Spann"
+name: 'Johnny "Mike" Spann'
 slug: "mike-spann"
 years: "1969-2001"
 role: "Paramilitary officer · Afghanistan"

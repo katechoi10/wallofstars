@@ -1,5 +1,5 @@
 ---
-name: "Robert Ames"
+name: 'Robert "Bob" Ames'
 slug: "robert-ames"
 years: "1934-1983"
 role: "Near East chief · Beirut"

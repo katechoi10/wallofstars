@@ -1,5 +1,5 @@
 ---
-name: "Aldrich Ames"
+name: 'Aldrich "Rick" Ames'
 slug: "aldrich-ames"
 years: "1941-2026"
 role: "CIA officer / Soviet mole · United States"
