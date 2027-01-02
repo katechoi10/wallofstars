@@ -22,6 +22,9 @@ culture:
   - work: "Spy Sorge (2003)"
     note: "Masahiro Shinoda's Japanese film about Sorge's Tokyo network, his final feature."
     url: "https://www.imdb.com/title/tt0316665/"
+doubleExposure:
+  cover: "Nazi Party member and respected German journalist in Tokyo with close access to the German ambassador."
+  record: "A Soviet military intelligence officer who ran a spy ring inside Japan and warned Moscow before the German invasion of the Soviet Union and of Japan's decision not to attack Siberia."
 ---
 
 A German-born Soviet military intelligence officer who ran a spy ring in Tokyo under cover as a journalist. He warned Moscow of Germany's coming invasion and reported that Japan would not attack the USSR, freeing Soviet forces to defend Moscow. Japan arrested him in 1941 and executed him in 1944.

@@ -34,6 +34,30 @@
     })
     .catch(function () { /* interactive layer unavailable; links still navigate */ });
 
+  // ---------------- Double Exposure: Cover | Record -----------------
+  // Delegated toggle: works in the drawer and on standalone dossier pages.
+  function dexMarkup(cover, record) {
+    return '<div class="dex-seg" role="group" aria-label="Cover or record">' +
+      '<button type="button" class="dex-btn" data-dex-state="cover" aria-pressed="true">Cover</button>' +
+      '<button type="button" class="dex-btn" data-dex-state="record" aria-pressed="false">Record</button>' +
+      '</div><div class="dex-panels">' +
+      '<p class="dex-panel" data-dex-panel="cover" data-active="true"><span class="dex-k">The cover</span>' + esc(cover) + '</p>' +
+      '<p class="dex-panel" data-dex-panel="record" data-active="false" aria-hidden="true"><span class="dex-k">The record</span>' + esc(record) + '</p>' +
+      '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.dex-btn') : null;
+    if (!btn) return;
+    var root = btn.closest('.dex'); if (!root) return;
+    var state = btn.getAttribute('data-dex-state');
+    qsa('.dex-btn', root).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    qsa('.dex-panel', root).forEach(function (p) {
+      var on = p.getAttribute('data-dex-panel') === state;
+      p.setAttribute('data-active', on ? 'true' : 'false');
+      p.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+  });
+
   // ---------------- map ----------------
   function markerIcon(f) {
     var mem = !!f.memorial, fill = mem ? '#D4AF5A' : '#C8D0DF';
@@ -452,6 +476,7 @@
       '<div class="drawer-meta" id="dmeta"></div>' +
       '<h2 class="drawer-name" id="dname"></h2>' +
       '<div class="drawer-role" id="drole"></div>' +
+      '<div id="dex" class="dex" hidden></div>' +
       '<div class="rec-head"><span>Record &amp; Context</span><button class="copylink" type="button" id="dcopy">Copy link</button></div>' +
       '<dl class="drawer-record" id="drecord"></dl>' +
       '<div id="dgap"></div>' +
@@ -478,14 +503,32 @@
     if (!reduce) { body.style.opacity = '0'; body.style.transition = 'opacity .16s ease'; requestAnimationFrame(function () { body.style.opacity = '1'; }); }
     else { body.style.opacity = '1'; }
   }
+  function drawerSections() {
+    return [qs('#drole'), qs('#drawer .rec-head'), qs('#drecord'), qs('#dgap'),
+            qs('#dportrait'), qs('#dtabs'), qs('#dbody'), qs('#dcompare'),
+            qs('#drawer .drawer-step'), qs('#dfull')];
+  }
+  // minimal drawer for the 32 unnamed stars: only the honest Cover / Record
+  function openUnnamed(f) {
+    qs('#dmeta').innerHTML = '<span class="meta-mk slate">\u2606</span> Unnamed Memorial Wall star';
+    qs('#dname').textContent = 'An unnamed star';
+    drawerSections().forEach(function (el) { if (el) el.hidden = true; });
+    var dex = qs('#dex'); if (dex) { dex.innerHTML = dexMarkup(f.cover, f.record); dex.hidden = false; }
+    qs('#drawer').classList.add('open'); qs('#drawer').setAttribute('aria-hidden', 'false');
+    qs('#dbackdrop').classList.add('open'); document.body.classList.add('no-scroll');
+  }
   function openDrawer(slug) {
     var f = BY[slug]; if (!f) return;
     if (compareA !== null && slug !== compareA) { openCompare(compareA, slug); return; }
     current = slug;
+    if (f.unnamed) { openUnnamed(f); return; }
+    drawerSections().forEach(function (el) { if (el) el.hidden = false; });
     qs('#dmeta').innerHTML = f.memorial ? '<span class="meta-mk gold">\u2605</span> Memorial Wall officer' : '<span class="meta-mk dia">\u25C6</span> Beyond the Wall';
     qs('#dname').innerHTML = '<a class="dname-link" href="' + esc(f.url) + '">' + esc(f.name) + '</a>';
     qs('#drole').textContent = f.role || '';
     qs('#dfull').setAttribute('href', f.url);
+    var dex = qs('#dex');
+    if (dex) { if (f.cover && f.record) { dex.innerHTML = dexMarkup(f.cover, f.record); dex.hidden = false; } else { dex.innerHTML = ''; dex.hidden = true; } }
     var recRows = [['Years', endash(f.years), 'period'], ['Theater', f.region, 'post'], f.service ? ['Service', f.service, ''] : null, ['Sources', (f.sources || []).length ? (f.sources.length + ' linked') : 'On page', '']].filter(Boolean);
     qs('#drecord').innerHTML = recRows.map(function (r) {
       var dd = r[2] && r[1] ? '<button type="button" class="rec-link" data-act="' + r[2] + '">' + esc(r[1]) + '</button>' : esc(r[1] || '\u2014');
@@ -653,12 +696,17 @@
       b.addEventListener('blur', clearRead);
       buttons.push(b);
     }
+    // one shared entry behind all 32 unnamed stars: the honest Cover / Record
+    BY['__unnamed__'] = { name: 'An unnamed star', memorial: true, unnamed: true,
+      cover: 'Blank marble stars carved into the CIA Memorial Wall with no name, date, or public biography.',
+      record: 'Public record ends here. The identities and operations behind these 32 stars remain classified, even in death.' };
     for (i = 0; i < SLATE; i++) {
       b = document.createElement('button');
       b.type = 'button';
-      b.className = 'wstar slate';
+      b.className = 'wstar slate profiled';
       b.textContent = '\u2606';
-      b.setAttribute('aria-label', NOTE_SLATE);
+      b.setAttribute('data-slug', '__unnamed__');
+      b.setAttribute('aria-label', 'An unnamed Memorial Wall star \u2014 open its record.');
       b.addEventListener('mouseenter', function () { setRead(NOTE_SLATE); });
       b.addEventListener('focus', function () { setRead(NOTE_SLATE); });
       b.addEventListener('mouseleave', clearRead);

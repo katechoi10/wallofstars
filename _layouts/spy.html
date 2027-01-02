@@ -18,6 +18,19 @@ layout: default
       {% for t in page.tags %}{% unless t == page.region %}<span class="tag">{{ t }}</span>{% endunless %}{% endfor %}
     </div>
 
+    {% if page.doubleExposure %}
+    <div class="dex">
+      <div class="dex-seg" role="group" aria-label="Cover or record">
+        <button type="button" class="dex-btn" data-dex-state="cover" aria-pressed="true">Cover</button>
+        <button type="button" class="dex-btn" data-dex-state="record" aria-pressed="false">Record</button>
+      </div>
+      <div class="dex-panels">
+        <p class="dex-panel" data-dex-panel="cover" data-active="true"><span class="dex-k">The cover</span>{{ page.doubleExposure.cover }}</p>
+        <p class="dex-panel" data-dex-panel="record" data-active="false" aria-hidden="true"><span class="dex-k">The record</span>{{ page.doubleExposure.record }}</p>
+      </div>
+    </div>
+    {% endif %}
+
     <div class="rec-head"><span>Record &amp; Context</span><button class="copylink" type="button" data-url="{{ page.url | absolute_url }}">Copy link</button></div>
     <dl class="record">
       <div class="rec-row"><dt>Years</dt><dd><a href="{{ '/#timeline' | relative_url }}">{{ page.years | replace: "-", "–" }}</a></dd></div>

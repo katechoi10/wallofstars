@@ -21,6 +21,9 @@ culture:
   - work: "Oppenheimer (2023)"
     note: "Played by Christopher Denham as the British delegation's physicist who turns out to be a Soviet spy."
     url: "https://www.imdb.com/title/tt15398776/"
+doubleExposure:
+  cover: "Refugee physicist contributing critical theoretical calculations to the Manhattan Project at Los Alamos."
+  record: "Passed technical details of atomic bomb design to Soviet intelligence before his arrest and conviction in Britain in 1950."
 ---
 
 A German-born British physicist who worked on the British and American bomb projects, including at Los Alamos, and passed detailed atomic secrets to the Soviet Union from 1941 to 1949. His exposure through the Venona decrypts is thought to have accelerated the Soviet bomb; he was convicted in Britain in 1950 and later moved to East Germany.

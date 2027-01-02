@@ -21,6 +21,9 @@ culture:
   - work: "Angels in America (2003)"
     note: "Tony Kushner's HBO miniseries, in which Ethel Rosenberg (Meryl Streep) returns as a ghost to Roy Cohn, who helped condemn her."
     url: "https://www.imdb.com/title/tt0318997/"
+doubleExposure:
+  cover: "New York couple tried and publicly convicted in the early 1950s as ringleaders of an atomic espionage network in the United States."
+  record: "Declassified Soviet cables (Venona) and post-Cold War archival releases confirmed Julius's espionage role for the Soviet Union, while historical debate and archival evidence around Ethel's exact degree of involvement remain closely scrutinized."
 ---
 
 An American couple convicted of conspiracy to pass atomic and military secrets to the Soviet Union. Julius ran a spy ring that recruited Manhattan Project sources; both were executed at Sing Sing in 1953. Ethel's role was far smaller, and her conviction remains widely disputed.

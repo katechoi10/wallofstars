@@ -27,6 +27,9 @@ culture:
   - work: "Tinker Tailor Soldier Spy (2011)"
     note: "The film version, with Gary Oldman as George Smiley and Colin Firth as Haydon."
     url: "https://www.imdb.com/title/tt1340800/"
+doubleExposure:
+  cover: "Decorated British SIS (MI6) officer and Washington liaison trusted to coordinate Allied intelligence against the Soviet Union."
+  record: "A Soviet mole recruited as part of the Cambridge Five who passed sensitive British and American intelligence to Moscow before defecting in 1963."
 ---
 
 A senior British MI6 officer and the most prominent of the Cambridge Five, who passed secrets to the Soviet Union for decades from inside British intelligence. Exposed in 1963, he defected to the USSR, where he lived until his death in 1988.

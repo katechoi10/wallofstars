@@ -17,6 +17,9 @@ sources:
     url: "https://www.cia.gov/legacy/honoring-heroes/heroes/douglas-s-mackiernan/"
   - label: "Wikipedia"
     url: "https://en.wikipedia.org/wiki/Douglas_Mackiernan"
+doubleExposure:
+  cover: "Officially posted as a U.S. State Department vice consul at the consulate in Urumqi, Xinjiang."
+  record: "He was a CIA officer operating near China's nuclear and political frontier; killed while fleeing across the Tibetan border in 1950, he became the first CIA officer killed in the line of duty."
 ---
 
 The first CIA officer killed in the line of duty. Working under State Department cover in western China, he helped detect the Soviet Union's first atomic test, then set out on a nearly 1,000-mile trek toward India. Tibetan border guards shot him on April 29, 1950, before word of his safe passage reached them.

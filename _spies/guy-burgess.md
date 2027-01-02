@@ -21,6 +21,9 @@ culture:
   - work: "An Englishman Abroad (1983)"
     note: "Alan Bennett's BBC film, with Alan Bates as the exiled Burgess meeting actress Coral Browne in Moscow."
     url: "https://www.imdb.com/title/tt0085492/"
+doubleExposure:
+  cover: "British diplomat and former BBC/Foreign Office official known in London and Washington diplomatic circles."
+  record: "Recruited as a Soviet spy in the Cambridge Five; his sudden defection to Moscow with Donald Maclean in 1951 exposed the ring's existence to Western intelligence."
 ---
 
 A British diplomat and Soviet double agent, one of the Cambridge Five. His abrupt defection to Moscow in 1951 alongside Donald Maclean caused a serious breach in British and American intelligence trust. He lived out his life in the USSR and died in Moscow in 1963.

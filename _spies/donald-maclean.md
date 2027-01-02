@@ -21,6 +21,9 @@ culture:
   - work: "Cambridge Spies (2003)"
     note: "The BBC miniseries on the ring, with Rupert Penry-Jones as Maclean."
     url: "https://www.imdb.com/title/tt0346223/"
+doubleExposure:
+  cover: "Senior British Foreign Office diplomat who rose to head the American Department in London with access to U.S.-U.K. policy cables."
+  record: "A Soviet intelligence agent in the Cambridge Five who passed diplomatic and atomic-related secrets to Moscow before fleeing to the Soviet Union with Guy Burgess in 1951."
 ---
 
 A senior British Foreign Office diplomat and member of the Cambridge Five who passed diplomatic and atomic secrets to the Soviet Union. Tipped off that he was about to be unmasked, he fled to Moscow with Guy Burgess in 1951 and lived in the USSR until his death in 1983.
