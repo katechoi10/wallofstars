@@ -31,4 +31,4 @@ culture:
     url: "https://www.imdb.com/title/tt0174454/"
 ---
 
-A career CIA officer whose job was counterintelligence against the Soviets. In April 1985, in debt, he walked into the Soviet Embassy in Washington and offered to sell secrets. He went on to identify nearly every Soviet agent he knew of, and at least ten were executed. Moscow paid him about $2.5 million before his arrest in 1994. He died in federal prison in 2026.
+A career CIA officer whose job was counterintelligence against the Soviets. In April 1985, in debt, he walked into the Soviet Embassy in Washington and offered to sell secrets. He went on to betray nearly every Soviet he knew to be secretly working for the CIA and other Western services, and at least ten were executed. Moscow paid him about $2.5 million before his arrest in 1994. He died in federal prison in 2026.
