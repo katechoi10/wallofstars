@@ -172,12 +172,8 @@
     FIG.forEach(function (f) {
       if (f.lat == null || f.lon == null) return;
       var m = L.marker([f.lat, f.lon], { icon: markerIcon(f), pane: 'markers', keyboard: false }).addTo(map);
-      m.bindTooltip(
-        '<strong>' + esc(f.name) + '</strong>' +
-        '<span class="tt-meta">' + esc(endash(f.years)) + (f.years && f.region ? ' \u00b7 ' : '') + esc(f.region || '') + '</span>',
-        { direction: 'top', offset: [0, -8], className: 'spy-tt', opacity: 1 });
       m.on('click', function () { pickOrOpen(f.slug); });
-      m.on('mouseover', function () { m.setTooltipContent(markerTip(f.slug)); markersNear(f.slug).forEach(function (s) { highlight(s, true); }); });
+      m.on('mouseover', function () { markersNear(f.slug).forEach(function (s) { highlight(s, true); }); });
       m.on('mouseout', function () { markersNear(f.slug).forEach(function (s) { highlight(s, false); }); });
       MARKERS[f.slug] = m;
       pts.push([f.lat, f.lon]);
@@ -268,7 +264,6 @@
     if (guard > 1) pos = map.containerPointToLatLng(p);
     placed.push(p);
     var badge = L.marker(pos, { icon: clusterIcon(group.length, mem), pane: 'markers', keyboard: false });
-    badge.bindTooltip(groupTip(group), { direction: 'top', offset: [0, -10], className: 'spy-tt', opacity: 1 });
     (function (grp, pp) {
       badge.on('mouseover', function () { grp.forEach(function (x) { highlight(x, true); }); });
       badge.on('mouseout', function () { grp.forEach(function (x) { highlight(x, false); }); });

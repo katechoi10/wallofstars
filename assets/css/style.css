@@ -43,7 +43,7 @@ html[data-theme="light"] .band-paper{
 }
 /* in light mode the photo sections go light too (light overlays, dark text) */
 html[data-theme="light"] #about,html[data-theme="light"] #wall{--bg:#EAE4D6;--panel:#F3EEE2;--elev:#E4DDCC;--line:#CFC7B6;--ink:#14171D;--muted:#474D59;--gold:#9A7B33;--accent:#3F5A82;--kicker:#6E7686;--link:#3A4452}
-html[data-theme="light"] .hero::before{background:linear-gradient(180deg,rgba(244,240,230,.55) 52%,#EAE4D6 100%),linear-gradient(100deg,rgba(244,240,230,.94) 0 30%,rgba(244,240,230,.72) 46%,rgba(244,240,230,.32) 64%,rgba(244,240,230,.12) 84%,rgba(244,240,230,.4) 100%),url('/assets/memorial-wall.jpg');background-size:cover;background-position:center,center,54% 29%}
+html[data-theme="light"] .hero::before{background:linear-gradient(180deg,rgba(244,240,230,.55) 52%,#EAE4D6 100%),linear-gradient(100deg,rgba(244,240,230,.94) 0 30%,rgba(244,240,230,.72) 46%,rgba(244,240,230,.32) 64%,rgba(244,240,230,.12) 84%,rgba(244,240,230,.4) 100%),url('/assets/memorial-wall.jpg');background-size:cover;background-position:center,center,40% 29%}
 html[data-theme="light"] .wall-hero-img{filter:contrast(1.04) brightness(1.14) saturate(1.06)}
 html[data-theme="light"] .wall-hero-scrim{background:linear-gradient(180deg,rgba(244,240,230,.84) 0%,rgba(244,240,230,.82) 24%,rgba(244,240,230,.56) 38%,rgba(244,240,230,.18) 50%,rgba(244,240,230,0) 64%,rgba(244,240,230,.32) 100%)}
 html[data-theme="light"] .wall-hero .wall-statement{text-shadow:0 1px 16px rgba(244,240,230,.85)}
@@ -167,6 +167,12 @@ header.nav-open .navtoggle .navtoggle-close{display:block}
 
 /* bands + sections */
 section{background-color:var(--bg);color:var(--ink);padding-block:clamp(64px,8.5vw,128px);scroll-margin-top:var(--nav-h)}
+/* the chart ground: one continuous constellation sits behind every dark section
+   (named stars gold, unnamed faint, a few threads between them) — the site's unifying idea */
+section{background-image:url('/assets/starfield.svg');background-repeat:no-repeat;background-size:cover;background-position:center;background-attachment:fixed}
+#about,#wall{background-image:none}
+html[data-theme="light"] section{background-image:none}
+@media(max-width:760px){section{background-attachment:scroll}}
 /* crisp section seams: distinct plates divided by a hairline rule, not blended gradients */
 .band-paper{position:relative;background-color:var(--bg);color:var(--ink)}
 .band-paper::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:rgba(255,255,255,.07);pointer-events:none;z-index:2}
@@ -194,10 +200,10 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
     linear-gradient(180deg,transparent 52%,#080A0F 100%),
     linear-gradient(100deg,rgba(8,10,15,.98) 0 30%,rgba(8,10,15,.82) 46%,rgba(8,10,15,.42) 64%,rgba(8,10,15,.16) 84%,rgba(8,10,15,.4) 100%),
     url('/assets/memorial-wall.jpg');
-  background-size:cover;background-position:center,center,54% 29%}
+  background-size:cover;background-position:center,center,40% 29%}
 .hero>*{position:relative;z-index:1}
 /* slow ambient drift on the carved star, like a held surveillance frame */
-@media(prefers-reduced-motion:no-preference){.hero::before{animation:heroDrift 34s ease-in-out infinite alternate;transform-origin:64% 42%}}
+@media(prefers-reduced-motion:no-preference){.hero::before{animation:heroDrift 34s ease-in-out infinite alternate;transform-origin:46% 42%}}
 @keyframes heroDrift{from{transform:scale(1.012)}to{transform:scale(1.05)}}
 .eyebrow{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--kicker);margin:0 0 18px}
 .tagline{font-family:var(--serif);font-optical-sizing:auto;margin:0 0 26px;font-size:clamp(2.5rem,4.8vw,4.35rem);line-height:1.02;letter-spacing:-.03em;color:var(--ink);max-width:15ch;font-weight:600}
@@ -479,6 +485,18 @@ h2 .it{font-style:italic;color:var(--muted);font-weight:500}
   .vt-item:nth-child(odd)::before{left:auto;right:-44px}
   .vt-item:nth-child(even)::before{left:-44px}
 }
+/* scroll-linked centre rail: a progress fill + a travelling, swirling marker (Historia-style) */
+.vt-fill{position:absolute;top:6px;left:14px;width:2px;height:0;background:linear-gradient(180deg,rgba(212,175,90,.95),rgba(212,175,90,.6));box-shadow:0 0 10px rgba(212,175,90,.45);pointer-events:none;z-index:1}
+.vt-marker{position:absolute;top:0;left:15px;width:14px;height:14px;background:var(--gold);border-radius:2px;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 5px var(--bg),0 0 18px 3px rgba(212,175,90,.55);pointer-events:none;z-index:4;will-change:top,transform}
+@media(min-width:860px){
+  .vt-fill{left:50%;transform:translateX(-50%)}
+  .vt-marker{left:50%}
+  /* entries assemble toward the line instead of all rising the same way */
+  .js .vt-item:nth-child(odd){transform:translateX(-26px)}
+  .js .vt-item:nth-child(even){transform:translateX(26px)}
+  .js .vt-item.in{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.vt-marker{box-shadow:0 0 0 5px var(--bg)}}
 
 /* spy / event page */
 .backlink{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;margin:0 0 22px}
@@ -634,12 +652,13 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:760px){.colophon{grid-template-columns:1fr;gap:26px}}
 
 /* hero 3D stage */
-.stage-3d{display:none;position:relative;height:300px;margin:42px auto 0;max-width:var(--maxw);perspective:1100px}
+.stage-3d{display:none;position:relative;height:368px;margin:42px auto 0;max-width:var(--maxw);perspective:1180px}
 .stage-3d.ready{display:block}
 .stage-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .stage-ring:active{cursor:grabbing}
-.scard{position:absolute;width:130px;height:174px;left:-65px;top:-87px;border-radius:16px;border:1px solid #232B3B;background:#101520;overflow:hidden;backface-visibility:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45);will-change:transform,opacity;user-select:none;-webkit-user-select:none}
+.scard{position:absolute;width:146px;height:194px;left:-73px;top:-97px;border-radius:16px;border:1px solid #232B3B;background:#101520;overflow:hidden;backface-visibility:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45);will-change:transform,opacity;user-select:none;-webkit-user-select:none}
 .scard:hover{border-color:var(--gold)}
+.scard.front{border-color:rgba(212,175,90,.55);box-shadow:0 28px 62px rgba(0,0,0,.62)}
 .scard-img{position:absolute;inset:0;background-size:cover;background-position:center top;filter:grayscale(100%) contrast(1.06);transition:filter .35s ease}
 .scard:hover .scard-img,.scard.front .scard-img{filter:none}
 .scard-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,15,.94) 0%,rgba(8,10,15,.55) 55%,transparent 100%)}
@@ -825,3 +844,38 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 .method-list li:last-child{margin-bottom:0}
 .method-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .method-list strong{color:var(--ink);font-weight:600}
+
+/* ===================== MISSION: constellation + statement ===================== */
+#mission{overflow:hidden}
+.mission-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,78px)}
+/* left: constellation stage, sticky so it holds while the statement scrolls past */
+.mc-stage{position:sticky;top:calc(var(--nav-h) + 26px);height:min(72vh,544px);min-height:408px}
+.mc-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0}
+.mc-lines line{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .45s ease}
+.mc-lines line.lit{stroke:rgba(212,175,90,.6)}
+.mc-node{position:absolute;display:flex;align-items:center;gap:13px;transform:translate(-50%,-50%);z-index:2;opacity:.45;transition:opacity .45s ease}
+.mc-node.active,.mc-node.past{opacity:1}
+.mc-frame{flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--muted);box-shadow:0 10px 26px rgba(0,0,0,.4);transition:border-color .45s ease,color .45s ease,transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease}
+.mc-frame svg{width:32px;height:32px}
+.mc-node.active .mc-frame{border-color:var(--gold);color:var(--gold);transform:scale(1.08);box-shadow:0 16px 36px rgba(0,0,0,.5),0 0 0 4px rgba(212,175,90,.09)}
+.mc-node.past .mc-frame{border-color:rgba(212,175,90,.42);color:var(--ink)}
+.mc-label{display:flex;flex-direction:column;gap:3px;white-space:nowrap}
+.mc-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--kicker);transition:color .45s ease}
+.mc-node.active .mc-tag{color:var(--gold)}
+.mc-sub{font-family:var(--serif);font-size:14.5px;color:var(--muted);transition:color .45s ease}
+.mc-node.active .mc-sub{color:var(--ink)}
+/* the travelling marker */
+.mc-dot{position:absolute;left:0;top:0;width:13px;height:13px;border-radius:2px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 5px var(--bg),0 0 16px 2px rgba(212,175,90,.55);z-index:3;pointer-events:none;transition:left .6s cubic-bezier(.5,0,.2,1),top .6s cubic-bezier(.5,0,.2,1)}
+/* right: the statement */
+.mc-prose .kicker{border-bottom:0;padding-bottom:0;margin-bottom:14px}
+.mc-prose h2{margin:0 0 30px}
+.mc-p{color:var(--muted);font-size:clamp(16px,0.4vw + 15px,18.5px);line-height:1.66;margin:0 0 clamp(28px,6vh,66px);max-width:48ch;transition:color .45s ease}
+.mc-p:last-child{margin-bottom:0}
+.mc-p.active{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.mc-dot{transition:none}}
+@media(max-width:820px){
+  .mission-grid{grid-template-columns:1fr;gap:30px}
+  .mc-stage{display:none}
+  .mc-p{max-width:none;margin-bottom:22px}
+  .mc-p.active,.mc-p{color:var(--ink)}
+}

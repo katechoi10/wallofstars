@@ -54,7 +54,7 @@
     // and Windows renders the same curve as macOS. STEP (px between neighbors)
     // stays wider than the card so adjacent cards never collide.
     var VIS = 4, IDLE = reduce ? 0 : 4;             // visible half-window; idle deg/sec (no idle spin under reduced motion)
-    function fitStep() { var w = host.clientWidth || 960; return Math.max(126, Math.min(150, w / 5)); }
+    function fitStep() { var w = host.clientWidth || 960; return Math.max(154, Math.min(188, w / 4.4)); }
     var STEP = fitStep();
     window.addEventListener('resize', function () { STEP = fitStep(); });
     var rot = 0, vel = IDLE, dragging = false, moved = 0, lastX = 0, lastDX = 0, prevT = 0, raf = null;
@@ -66,7 +66,7 @@
         var ao = Math.abs(o);
         var c = cards[i];
         if (ao > VIS) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; c.classList.remove('front'); continue; }
-        var scale = Math.max(0.64, 1.06 - 0.135 * ao); // center ~1.06 -> ~0.64 edges (stronger center emphasis)
+        var scale = Math.max(0.6, 1.36 - 0.24 * ao); // center ~1.36 (prominent) -> ~0.6 edges
         var x = o * STEP;
         var z = -ao * 24;
         var ry = Math.max(-22, Math.min(22, -o * 4.5));

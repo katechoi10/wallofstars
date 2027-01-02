@@ -214,6 +214,71 @@
   window.addEventListener('resize', function () { if (window.innerWidth > 720) close(); });
 })();
 
+// mission: a constellation whose dot travels node to node as the statement scrolls
+(function () {
+  var sec = document.getElementById('mission');
+  if (!sec) return;
+  var nodes = Array.prototype.slice.call(sec.querySelectorAll('.mc-node'));
+  var paras = Array.prototype.slice.call(sec.querySelectorAll('.mc-p'));
+  var dot = sec.querySelector('.mc-dot');
+  var svg = sec.querySelector('.mc-lines');
+  if (!nodes.length || !paras.length) return;
+  var pos = nodes.map(function (n) { return { x: parseFloat(n.style.left), y: parseFloat(n.style.top) }; });
+  var NS = 'http://www.w3.org/2000/svg', lines = [];
+  for (var i = 0; i < pos.length - 1; i++) {
+    var ln = document.createElementNS(NS, 'line');
+    ln.setAttribute('x1', pos[i].x); ln.setAttribute('y1', pos[i].y);
+    ln.setAttribute('x2', pos[i + 1].x); ln.setAttribute('y2', pos[i + 1].y);
+    if (svg) svg.appendChild(ln); lines.push(ln);
+  }
+  var cur = -1;
+  function setActive(idx) {
+    if (idx === cur) return; cur = idx;
+    nodes.forEach(function (n, i) { n.classList.toggle('active', i === idx); n.classList.toggle('past', i < idx); });
+    paras.forEach(function (p, i) { p.classList.toggle('active', i === idx); });
+    lines.forEach(function (l, i) { l.classList.toggle('lit', i < idx); });
+    if (dot && pos[idx]) { dot.style.left = pos[idx].x + '%'; dot.style.top = pos[idx].y + '%'; }
+  }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var mid = (window.innerHeight || document.documentElement.clientHeight) * 0.5, best = 0, bestD = Infinity;
+    paras.forEach(function (p, i) { var r = p.getBoundingClientRect(); var d = Math.abs(r.top + r.height / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+    setActive(best);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
+// timeline: a travelling, swirling marker + a progress fill down the centre rail
+(function () {
+  var tl = document.querySelector('.vtimeline');
+  if (!tl) return;
+  var reduceTl = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fill = document.createElement('span'); fill.className = 'vt-fill';
+  var mark = document.createElement('span'); mark.className = 'vt-marker';
+  tl.appendChild(fill); tl.appendChild(mark);
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var rect = tl.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var h = tl.offsetHeight;
+    var p = (vh * 0.5 - rect.top) / h;            // 0..1 as the viewport middle passes down the rail
+    p = Math.max(0, Math.min(1, p));
+    var y = 6 + p * (h - 12);                      // stay within the rail's 6px top/bottom insets
+    fill.style.height = Math.max(0, y - 6) + 'px';
+    mark.style.top = y + 'px';
+    mark.style.transform = 'translate(-50%,-50%) rotate(' + (reduceTl ? 45 : 45 + p * 900) + 'deg)';
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
 // light/dark theme toggle (persisted)
 (function () {
   var btn = document.getElementById('themetoggle');
