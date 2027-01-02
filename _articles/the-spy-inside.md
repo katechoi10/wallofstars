@@ -35,6 +35,8 @@ There are, broadly, two routes.
 
 **Route one: turn someone who is already there.** You find a serving officer in the enemy's service and persuade them to work for you, whether through genuine conviction, money, blackmail, or wounded pride. Intelligence officers sometimes sum up those motives with a blunt acronym, MICE: Money, Ideology, Coercion, and Ego. And if you catch one of the enemy's spies and flip them, you have created a textbook double agent, now feeding their old masters whatever you choose.
 
+Sometimes you do not even have to go looking. <a href="/spies/aldrich-ames/" data-slug="aldrich-ames">Aldrich Ames</a> had been a CIA officer for years, working in counterintelligence against the Soviets, when he walked into the Soviet Embassy in Washington in 1985 and offered to sell secrets. He needed money to pay his debts. No one had planted him or groomed him. Moscow simply gained a spy who was already in the right chair, and at least ten of the agents he betrayed were executed.
+
 **Route two: raise your own and send them in.** This is the long game, and it is the more patient and more dangerous of the two. You spot a promising young believer before they have access to anything, recruit them, and then help them climb into a sensitive post over many years. The classic example is <a href="/spies/kim-philby/" data-slug="kim-philby">Kim Philby</a> and the Cambridge Five: Soviet intelligence recruited them as idealistic Cambridge students in the 1930s, long before any of them held a single secret. Philby was recruited in 1934 with a strikingly patient assignment, to penetrate British intelligence no matter how long it took, and he only joined Britain's foreign intelligence service years later, during the Second World War, rising to a senior position while secretly loyal to Moscow the entire time. He has his own profile in this archive.
 
 The two routes have different strengths. Turning an insider buys you access right now. Raising your own buys you something rarer: an agent whose loyalty was never in question and whose cover is flawless, because there is nothing to uncover. They were your spy before they were ever the enemy's officer.
@@ -55,6 +57,7 @@ Many of the figures collected in these pages are moles, the officers who hunted 
 
 - [Sun Tzu, *The Art of War*, Chapter 13 ("The Use of Spies"), Lionel Giles translation (1910, public domain)](https://en.wikisource.org/wiki/The_Art_of_War_%28Sun%29/Section_XIII): the five classes of spies and the primacy of the "converted spy"
 - On Kim Philby and the Cambridge Five: [TIME, "The Communist in MI6"](https://time.com/archive/6631228/world-the-communist-in-m-i-6); [the UK National Archives, "Confessions from the Cambridge Five"](https://www.nationalarchives.gov.uk/explore-the-collection/the-collection-blog/confessions-from-the-cambridge-five/); and [EBSCO](https://www.ebsco.com/research-starters/history/kim-philby). Philby was recruited by Soviet intelligence in 1934 and tasked with penetrating British intelligence, which he joined (the SIS, or MI6) during the Second World War.
+- On Aldrich Ames: [FBI, "Aldrich Ames"](https://www.fbi.gov/history/famous-cases/aldrich-ames); [U.S. Senate Select Committee on Intelligence, *An Assessment of the Aldrich H. Ames Espionage Case* (1994)](https://irp.fas.org/congress/1994_rpt/ssci_ames.htm)
 
 ## Further reading
 

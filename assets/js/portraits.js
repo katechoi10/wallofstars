@@ -38,7 +38,10 @@ window.PORTRAITS = {
   // "john-cairncross":           "/assets/portraits/john-cairncross.jpg",
   "klaus-fuchs":                  "/assets/portraits/klaus-fuchs.jpg",
   "julius-and-ethel-rosenberg":   "/assets/portraits/julius-and-ethel-rosenberg.jpg",
-  "theodore-hall":                "/assets/portraits/theodore-hall.png"
+  "theodore-hall":                "/assets/portraits/theodore-hall.png",
+  // Hotlink test (public domain, FBI): loads straight from Wikimedia, not from this repo.
+  // Commons page: https://commons.wikimedia.org/wiki/File:Aldrich_Ames_mugshot.jpg
+  "aldrich-ames":                 "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Aldrich_Ames_mugshot.jpg/500px-Aldrich_Ames_mugshot.jpg"
 };
 
 /*
@@ -47,5 +50,6 @@ window.PORTRAITS = {
   "glen-a-doherty": 'Glen Doherty: Glen Doherty Memorial Foundation, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons',
 */
 window.PORTRAIT_CREDITS = {
-  "glen-a-doherty": 'Glen Doherty: Glen Doherty Memorial Foundation, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons.'
+  "glen-a-doherty": 'Glen Doherty: Glen Doherty Memorial Foundation, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons.',
+  "aldrich-ames": 'Aldrich Ames: <a href="https://commons.wikimedia.org/wiki/File:Aldrich_Ames_mugshot.jpg" target="_blank" rel="noopener">staff, Federal Bureau of Investigation</a>, Public domain, via Wikimedia Commons.'
 };
