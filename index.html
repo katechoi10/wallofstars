@@ -41,7 +41,7 @@ layout: default
         <span class="mc-label"><span class="mc-tag">&lt;.01 THE ARCHIVE&gt;</span><span class="mc-sub">read as history, not thriller</span></span>
       </div>
       <div class="mc-node" data-i="1" style="left:62%;top:33%">
-        <span class="mc-frame"><svg viewBox="0 0 34 34"><path d="M14 8.5 L15.53 12.9 L20.18 12.99 L16.47 15.8 L17.82 20.26 L14 17.6 L10.18 20.26 L11.53 15.8 L7.82 12.99 L12.47 12.9 Z" fill="currentColor"/><path d="M24 19 L27 22 L24 25 L21 22 Z" fill="currentColor" opacity=".78"/></svg></span>
+        <span class="mc-frame"><svg viewBox="0 0 40 26" preserveAspectRatio="xMidYMid meet"><path d="M13 6 L14.70 10.65 L19.66 10.84 L15.76 13.90 L17.11 18.66 L13 15.90 L8.89 18.66 L10.24 13.90 L6.34 10.84 L11.30 10.65 Z" fill="#D4AF5A"/><rect x="26.5" y="9.5" width="7" height="7" transform="rotate(45 30 13)" fill="#C8D0DF"/></svg></span>
         <span class="mc-label"><span class="mc-tag">&lt;.02 THE FIGURES&gt;</span><span class="mc-sub">the stars, and the wider world</span></span>
       </div>
       <div class="mc-node" data-i="2" style="left:20%;top:59%">
@@ -321,7 +321,7 @@ layout: default
     {% assign evs = site.events | sort: "year" %}
     <div class="vtimeline">
       {% for ev in evs %}
-      <div class="vt-item {{ ev.kind }}" data-era="{{ ev.era }}">
+      <div class="vt-item {{ ev.kind }}" data-era="{{ ev.era }}" data-year="{{ ev.year }}">
         <div class="vt-when">{{ ev.when | replace: "-", "–" }}{% if ev.kind == "era" %} &middot; era{% endif %}</div>
         <h3 class="vt-title"><a href="{{ ev.url | relative_url }}">{{ ev.name }}</a></h3>
         <p class="vt-blurb">{{ ev.content | strip_html | strip_newlines | strip }}</p>

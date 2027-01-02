@@ -252,6 +252,31 @@
   update();
 })();
 
+// timeline: mark each entry by focus (Memorial vs beyond) and space entries by how close they sit in time
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.vtimeline .vt-item'));
+  if (!items.length) return;
+  // focus marker: gold star if mostly Memorial Wall figures, silver diamond if mostly beyond
+  items.forEach(function (it) {
+    var spies = it.querySelectorAll('.vt-spy');
+    if (!spies.length) return;
+    var mem = 0, bey = 0;
+    Array.prototype.forEach.call(spies, function (s) { (s.getAttribute('data-mem') === 'true') ? mem++ : bey++; });
+    if (mem > bey) it.classList.add('focus-mem');
+    else if (bey > mem) it.classList.add('focus-beyond');
+  });
+  // proximity spacing: the vertical gap before each entry grows with the years since the previous one
+  var ys = items.map(function (it) { return parseFloat(it.getAttribute('data-year')); });
+  if (ys.every(function (y) { return !isNaN(y); })) {
+    for (var i = 1; i < items.length; i++) {
+      items[i - 1].style.marginBottom = '0';
+      var gap = Math.max(0, ys[i] - ys[i - 1]);
+      items[i].style.marginTop = Math.round(Math.max(8, Math.min(132, 10 + gap * 2.4))) + 'px';
+    }
+    items[items.length - 1].style.marginBottom = '0';
+  }
+})();
+
 // timeline: a travelling, swirling marker + a progress fill down the centre rail
 (function () {
   var tl = document.querySelector('.vtimeline');

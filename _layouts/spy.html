@@ -13,17 +13,17 @@ layout: default
     <div class="omrole">{{ page.role }}</div>
 
     <div class="tags">
-      {% if page.memorial %}<span class="tag mem">CIA Memorial Wall</span>{% endif %}
-      {% if page.region %}<span class="tag">{{ page.region }}</span>{% endif %}
+      {% if page.memorial %}<a class="tag mem" href="{{ '/#officers' | relative_url }}">CIA Memorial Wall</a>{% endif %}
+      {% if page.region %}<a class="tag" href="{{ '/#regions' | relative_url }}">{{ page.region }}</a>{% endif %}
       {% for t in page.tags %}{% unless t == page.region %}<span class="tag">{{ t }}</span>{% endunless %}{% endfor %}
     </div>
 
     <div class="rec-head"><span>Record &amp; Context</span><button class="copylink" type="button" data-url="{{ page.url | absolute_url }}">Copy link</button></div>
     <dl class="record">
-      <div class="rec-row"><dt>Years</dt><dd>{{ page.years | replace: "-", "–" }}</dd></div>
-      {% if page.region %}<div class="rec-row"><dt>Theater</dt><dd>{{ page.region }}</dd></div>{% endif %}
+      <div class="rec-row"><dt>Years</dt><dd><a href="{{ '/#timeline' | relative_url }}">{{ page.years | replace: "-", "–" }}</a></dd></div>
+      {% if page.region %}<div class="rec-row"><dt>Theater</dt><dd><a href="{{ '/#regions' | relative_url }}">{{ page.region }}</a></dd></div>{% endif %}
       {% if page.service %}<div class="rec-row"><dt>Service</dt><dd>{{ page.service }}</dd></div>{% endif %}
-      <div class="rec-row"><dt>Status</dt><dd>{% if page.memorial %}<span class="mk-gold">&#9733;</span> Memorial Wall officer{% else %}<span class="mk-dia">&#9670;</span> Beyond the Wall{% endif %}</dd></div>
+      <div class="rec-row"><dt>Status</dt><dd>{% if page.memorial %}<a href="{{ '/#officers' | relative_url }}"><span class="mk-gold">&#9733;</span> Memorial Wall officer</a>{% else %}<a href="{{ '/#roster' | relative_url }}"><span class="mk-dia">&#9670;</span> Beyond the Wall</a>{% endif %}</dd></div>
       {% if page.sources %}<div class="rec-row"><dt>Sources</dt><dd>{{ page.sources | size }} linked</dd></div>{% endif %}
     </dl>
     {% if page.recordGap %}<div class="page-gap"><span class="gapmark">&#9734;</span> {{ page.recordGap }}</div>{% endif %}

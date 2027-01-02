@@ -615,7 +615,7 @@
     var officers = FIG.filter(function (f) { return f.memorial; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
     var NOTE_NAMED = 'Named on the Memorial Wall; individual dossier not included in this archive.';
     var NOTE_SLATE = 'Unnamed star \u2014 this officer remains secret even in death.';
-    var frag = document.createDocumentFragment();
+    var buttons = [];
     var i, b, of;
     for (i = 0; i < NAMED; i++) {
       of = officers[i];
@@ -638,7 +638,7 @@
       }
       b.addEventListener('mouseleave', clearRead);
       b.addEventListener('blur', clearRead);
-      frag.appendChild(b);
+      buttons.push(b);
     }
     for (i = 0; i < SLATE; i++) {
       b = document.createElement('button');
@@ -650,12 +650,37 @@
       b.addEventListener('focus', function () { setRead(NOTE_SLATE); });
       b.addEventListener('mouseleave', clearRead);
       b.addEventListener('blur', clearRead);
-      frag.appendChild(b);
+      buttons.push(b);
     }
-    field.appendChild(frag);
+    // lay the 140 stars out like the real Memorial Wall: a crown of 5 above the
+    // engraved inscription, then six rows that each widen as they descend
+    var ROWS = [5, 20, 21, 22, 23, 24, 25]; // sums to 140
+    var ridx = 0;
+    ROWS.forEach(function (n, ri) {
+      var row = document.createElement('div');
+      row.className = 'wall-row' + (ri === 0 ? ' wall-crown' : '');
+      for (var k = 0; k < n && ridx < buttons.length; k++) row.appendChild(buttons[ridx++]);
+      field.appendChild(row);
+      if (ri === 0) {
+        var ins = document.createElement('div');
+        ins.className = 'wall-inscription';
+        ins.setAttribute('aria-hidden', 'true');
+        ins.innerHTML = 'In honor of those members<br>of the Central Intelligence Agency<br>who gave their lives in the service of their country';
+        field.appendChild(ins);
+      }
+    });
+    while (ridx < buttons.length) field.lastChild.appendChild(buttons[ridx++]); // safety
     field.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { clearRead(); if (document.activeElement && field.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur(); }
     });
+  }
+
+  // widening-pyramid row sizes for an arbitrary count: crown of 1, then each row one wider
+  function pyramidRows(total) {
+    var rows = [], n = 1, sum = 0;
+    while (sum + n <= total) { rows.push(n); sum += n; n++; }
+    if (total - sum > 0) rows[rows.length - 1] += (total - sum); // fold remainder into the widest row
+    return rows.length ? rows : [total];
   }
 
   // ---------------- companion Beyond the Wall field (diamonds) ----------------
@@ -667,7 +692,7 @@
     function setRead(m) { if (readout) readout.innerHTML = m; }
     function clearRead() { if (readout) readout.textContent = DEFAULT; }
     var figs = FIG.filter(function (f) { return !f.memorial; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
-    var frag = document.createDocumentFragment();
+    var dbtns = [];
     figs.forEach(function (f) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'bstar'; b.textContent = '\u25C6';
@@ -678,9 +703,25 @@
       b.addEventListener('focus', function () { setRead(msg); });
       b.addEventListener('mouseleave', clearRead);
       b.addEventListener('blur', clearRead);
-      frag.appendChild(b);
+      dbtns.push(b);
     });
-    field.appendChild(frag);
+    // same layout as the Memorial Wall: a crown, an inscription, then widening rows
+    var BROWS = pyramidRows(dbtns.length);
+    var bi = 0;
+    BROWS.forEach(function (n, ri) {
+      var row = document.createElement('div');
+      row.className = 'wall-row' + (ri === 0 ? ' wall-crown' : '');
+      for (var k = 0; k < n && bi < dbtns.length; k++) row.appendChild(dbtns[bi++]);
+      field.appendChild(row);
+      if (ri === 0) {
+        var ins = document.createElement('div');
+        ins.className = 'wall-inscription';
+        ins.setAttribute('aria-hidden', 'true');
+        ins.innerHTML = 'Beyond the wall, the wider record<br>of spies, defectors, and double agents<br>whose work shaped the secret life of states';
+        field.appendChild(ins);
+      }
+    });
+    while (bi < dbtns.length) field.lastChild.appendChild(dbtns[bi++]);
     field.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { clearRead(); if (document.activeElement && field.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur(); }
     });
